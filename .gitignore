@@ -33,3 +33,7 @@ venv/
 *.pem
 
 rocm_upgrade_*/
+
+official_flash4dgs/
+*.partial
+*.partial.npy

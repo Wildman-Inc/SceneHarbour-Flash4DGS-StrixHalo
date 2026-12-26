@@ -1,0 +1,319 @@
+{
+  "sources": {
+    "paper": "https://arxiv.org/html/2612.30011v1",
+    "upstream_4dgs": "https://arxiv.org/html/2310.10642v3",
+    "official_checkpoint": "https://huggingface.co/laputazz/Flash4DGS",
+    "hf_revision": "e3b55447047da5dac0a9a9bc1637cf1a39217664",
+    "implementation_format_reference": "https://github.com/BinCVER/Flash4DGS",
+    "implementation_commit": "627a3b14a735cfcad916acc5a17e947bd8d48f32",
+    "dataset": "https://github.com/facebookresearch/Neural_3D_Video/releases/tag/v1.0"
+  },
+  "hardware": "Ryzen AI Max+395, Radeon 8060S gfx1151, MS-S1 Max",
+  "software": "Windows PyTorch 2.15.0+rocm10.2.0, HIP 7.17.26434",
+  "resolution": [
+    1352,
+    1014
+  ],
+  "camera": "cam00",
+  "timestamps": "frame/299; 300 test frames",
+  "policy": "NC research only; no pickle, no upstream code execution, no raw data/models distributed",
+  "timing_note": "GPU stream interval includes count-readback host stalls; E2E includes render-call and per-frame event synchronization/launch overhead. Neither includes input decode, output transfer, setup, nor display. Negative scan event readings are invalid and should not be interpreted as times.",
+  "scenes": {
+    "coffee_martini": {
+      "checkpoint": {
+        "gaussians": 665116,
+        "sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85"
+      },
+      "paper": {
+        "psnr": 28.84,
+        "fps": 1671
+      },
+      "results": {
+        "baseline_v2": {
+          "mean_psnr_db": 28.75882573287143,
+          "mean_per_channel_psnr_db": 28.786070615493177,
+          "mean_quantized_psnr_db": 28.75481004702642,
+          "mean_rgb_mse": 0.0013315912887143593,
+          "gpu_stream_fps": 305.7588656588556,
+          "e2e_fps": 293.4617558532737,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            306.0123273713276,
+            303.76616546657635,
+            305.8174845939202,
+            307.462215053951
+          ],
+          "e2e_per_pass_fps": [
+            293.93032854494726,
+            290.8227607351838,
+            293.59428074277525,
+            295.5390074163929
+          ],
+          "stage_profile_ms_median": {
+            "project": 0.6721499860286713,
+            "tile_count": 0.5721299946308136,
+            "scan": -0.01986000034958124,
+            "emit": 0.8216999769210815,
+            "sort": 0.10142000019550323,
+            "compose": 0.8055299818515778,
+            "host_count_readback_wait_ms": 1.2854499509558082
+          }
+        },
+        "corrected_baseline": {
+          "mean_psnr_db": 28.75882623253139,
+          "mean_per_channel_psnr_db": 28.786071102738116,
+          "mean_quantized_psnr_db": 28.754810544897232,
+          "mean_rgb_mse": 0.0013315911354341854,
+          "gpu_stream_fps": 353.63719758788744,
+          "e2e_fps": 335.5186841677005,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            332.0981740658005,
+            359.966092338374,
+            361.89054643284646,
+            362.5074939359925
+          ],
+          "e2e_per_pass_fps": [
+            309.4394007368727,
+            343.05590161204225,
+            345.9480682870364,
+            346.6678917997929
+          ],
+          "parity": {
+            "reference": "single-predicate sentinel corrected baseline",
+            "frames": 300,
+            "max_delta": 0.0,
+            "max_rmse": 0.0,
+            "quality_pass": true,
+            "historical_baseline_max_delta": 0.03878495469689369,
+            "historical_baseline_max_rmse": 6.169311382109299e-05,
+            "historical_baseline_differing_frames": 17
+          },
+          "stage_profile_ms_median": {
+            "project": 0.6792500019073486,
+            "tile_count": 0.2013999968767166,
+            "scan": -0.024939999915659428,
+            "emit": 0.6322499811649323,
+            "sort": 0.18923000246286392,
+            "compose": 0.8135799765586853,
+            "host_count_readback_wait_ms": 0.9199000196531415
+          }
+        },
+        "optimized_indexed": {
+          "mean_psnr_db": 28.75882623253139,
+          "mean_per_channel_psnr_db": 28.786071102738116,
+          "mean_quantized_psnr_db": 28.754810544897232,
+          "mean_rgb_mse": 0.0013315911354341854,
+          "gpu_stream_fps": 413.9308512598614,
+          "e2e_fps": 390.6170935729668,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            419.55004594651115,
+            417.267121203133,
+            415.7282839611372,
+            403.55446324579634
+          ],
+          "e2e_per_pass_fps": [
+            397.7495358785909,
+            395.2212958909703,
+            393.364579275485,
+            376.8375557612008
+          ],
+          "parity": {
+            "reference": "single-predicate sentinel corrected baseline",
+            "frames": 300,
+            "max_delta": 0.0,
+            "max_rmse": 0.0,
+            "quality_pass": true,
+            "historical_baseline_max_delta": 0.03878495469689369,
+            "historical_baseline_max_rmse": 6.169311382109299e-05,
+            "historical_baseline_differing_frames": 17
+          },
+          "stage_profile_ms_median": {
+            "project": 0.5978000164031982,
+            "tile_count": 0.0004799999878741801,
+            "scan": -0.046059999614953995,
+            "emit": 0.5537000000476837,
+            "sort": 0.19123999774456024,
+            "compose": 0.8131899833679199,
+            "host_count_readback_wait_ms": 0.6467000348493457
+          },
+          "temporal_bins": 128,
+          "candidate_gaussians_min": 208163,
+          "candidate_gaussians_median": 211335.5,
+          "candidate_gaussians_max": 217533,
+          "index_setup_seconds": 0.27169389999471605,
+          "median_valid_pairs": 568454.5,
+          "median_sort_candidates": 747083.5
+        }
+      },
+      "comparison": {
+        "psnr_difference_db": -0.08117376746860927,
+        "gpu_fps_over_paper": 0.24771445317765495,
+        "e2e_fps_over_paper": 0.23376247371212852,
+        "memory_bandwidth_ratio_target_fps": 424.3809523809524,
+        "user_bandwidth_sensitivity_target_fps": 452.5625,
+        "gpu_fps_over_bandwidth_target": 0.9753756593870163,
+        "e2e_speedup_vs_initial": 1.3310664363647753,
+        "gpu_speedup_vs_initial": 1.3537820084723122
+      }
+    },
+    "sear_steak": {
+      "checkpoint": {
+        "gaussians": 450886,
+        "sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077"
+      },
+      "paper": {
+        "psnr": 34.17,
+        "fps": 1930
+      },
+      "results": {
+        "baseline_v2": {
+          "mean_psnr_db": 34.12986398780447,
+          "mean_per_channel_psnr_db": 34.72667230146487,
+          "mean_quantized_psnr_db": 34.11519818843713,
+          "mean_rgb_mse": 0.0003880417769930015,
+          "gpu_stream_fps": 352.2090050559205,
+          "e2e_fps": 336.3264643017098,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            352.727401533149,
+            352.5074636343934,
+            352.93524364982244,
+            350.6751296381135
+          ],
+          "e2e_per_pass_fps": [
+            335.95560829064044,
+            336.8608138906946,
+            337.4996044014153,
+            335.0004144036268
+          ],
+          "stage_profile_ms_median": {
+            "project": 0.45669999718666077,
+            "tile_count": 0.5726099908351898,
+            "scan": -0.014309999998658895,
+            "emit": 0.8224499821662903,
+            "sort": 0.06909999996423721,
+            "compose": 0.6369699835777283,
+            "host_count_readback_wait_ms": 1.0894999140873551
+          }
+        },
+        "corrected_baseline": {
+          "mean_psnr_db": 34.12986499103493,
+          "mean_per_channel_psnr_db": 34.72667337633649,
+          "mean_quantized_psnr_db": 34.115199242772526,
+          "mean_rgb_mse": 0.00038804169055462503,
+          "gpu_stream_fps": 454.7741122559842,
+          "e2e_fps": 430.6492312836715,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            456.8793632643694,
+            456.1119323018815,
+            454.06767745742144,
+            452.0683940461002
+          ],
+          "e2e_per_pass_fps": [
+            433.03918135516096,
+            433.17204544439403,
+            428.3840449622407,
+            428.05720977202776
+          ],
+          "parity": {
+            "reference": "single-predicate sentinel corrected baseline",
+            "frames": 300,
+            "max_delta": 0.0,
+            "max_rmse": 0.0,
+            "quality_pass": true,
+            "historical_baseline_max_delta": 0.01986515522003174,
+            "historical_baseline_max_rmse": 3.230938091292046e-05,
+            "historical_baseline_differing_frames": 9
+          },
+          "stage_profile_ms_median": {
+            "project": 0.48045000433921814,
+            "tile_count": 0.0939599983394146,
+            "scan": -0.019749999977648258,
+            "emit": 0.6427499949932098,
+            "sort": 0.09843000024557114,
+            "compose": 0.6443399786949158,
+            "host_count_readback_wait_ms": 0.6052498938515782
+          }
+        },
+        "optimized_indexed": {
+          "mean_psnr_db": 34.12986499103493,
+          "mean_per_channel_psnr_db": 34.72667337633649,
+          "mean_quantized_psnr_db": 34.115199242772526,
+          "mean_rgb_mse": 0.00038804169055462503,
+          "gpu_stream_fps": 504.4802090023373,
+          "e2e_fps": 472.03514358810907,
+          "frames": 300,
+          "timed_frames": 1156,
+          "passes": 4,
+          "discard_first": 11,
+          "gpu_stream_per_pass_fps": [
+            502.637282658269,
+            510.016621904886,
+            504.0265458658349,
+            501.3274775613737
+          ],
+          "e2e_per_pass_fps": [
+            471.3576813768864,
+            479.8288422294542,
+            471.76464135439875,
+            465.41139790903065
+          ],
+          "parity": {
+            "reference": "single-predicate sentinel corrected baseline",
+            "frames": 300,
+            "max_delta": 0.0,
+            "max_rmse": 0.0,
+            "quality_pass": true,
+            "historical_baseline_max_delta": 0.01986515522003174,
+            "historical_baseline_max_rmse": 3.230938091292046e-05,
+            "historical_baseline_differing_frames": 9
+          },
+          "stage_profile_ms_median": {
+            "project": 0.3881249874830246,
+            "tile_count": 0.0004799999878741801,
+            "scan": -0.023699999786913395,
+            "emit": 0.5935999751091003,
+            "sort": 0.09568999707698822,
+            "compose": 0.6426900029182434,
+            "host_count_readback_wait_ms": 0.4314000252634287
+          },
+          "temporal_bins": 128,
+          "candidate_gaussians_min": 136011,
+          "candidate_gaussians_median": 142412.0,
+          "candidate_gaussians_max": 149328,
+          "index_setup_seconds": 0.20816690009087324,
+          "median_valid_pairs": 428016.5,
+          "median_sort_candidates": 555655.5
+        }
+      },
+      "comparison": {
+        "psnr_difference_db": -0.04013500896507338,
+        "gpu_fps_over_paper": 0.2613887093276359,
+        "e2e_fps_over_paper": 0.24457779460523785,
+        "memory_bandwidth_ratio_target_fps": 490.1587301587302,
+        "user_bandwidth_sensitivity_target_fps": 522.7083333333334,
+        "gpu_fps_over_bandwidth_target": 1.0292180429775664,
+        "e2e_speedup_vs_initial": 1.4035028274333432,
+        "gpu_speedup_vs_initial": 1.4323319442733742
+      }
+    }
+  }
+}

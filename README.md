@@ -3,9 +3,20 @@
 **Independent 4D Gaussian reconstruction and HIP rasterization on AMD Ryzen AI Max+ 395 (Strix Halo / RDNA 3.5).**
 Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour spatial capture research.
 
-> **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not use the authors' source code or pretrained weights. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
+> **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
-## Current Stage 3 / ROCm SDK 10.2 (2026-12-27 JST)
+## Official numeric CPS interoperability (2026-12-27 JST)
+
+We separately evaluated the authors' published numeric CPS checkpoints for Coffee Martini and Sear Steak using our independent rectangular HIP renderer, without loading executable pickle files or distributing checkpoints. Full 1352×1014, held-out cam00 × 300 frames, four timed passes excluding the first 11 frames of each.
+
+| Scene | RTX 4090 paper PSNR / FPS | RDNA3.5 PSNR | GPU stream FPS | Sync E2E FPS |
+|---|---:|---:|---:|---:|
+| Coffee Martini | 28.84 / 1,671 | 28.759 | 413.93 | 390.62 |
+| Sear Steak | 34.17 / 1,930 | 34.130 | 504.48 | 472.04 |
+
+The corrected sentinel single-predicate tile emission removes a rare historical two-pass count/emit overwrite. Conservative temporal indexing (128 bins) is bit-identical to the corrected reference on all 300 held-out frames per scene. FPS includes projection, sort and rasterization; no file I/O/display/preparation. These are official-weight interoperability tests, **not independent training results**. The paper's 32.34 dB/1,841 FPS refers to six-scene means. See [CPS setup](README_OFFICIAL_CPS.md), [results (JP)](RESULTS_OFFICIAL_CPS_JA.md) and [aggregate data](reports/evidence/official_cps/summary.json).
+
+## Historical Stage 3 / ROCm SDK 10.2 (2026-12-27 JST)
 
 Stage 3 was trained on the same noncommercial Sear Steak sequence and fixed camera split, at 224×224. Training-only importance pruning reduced 24,576 to 14,336 Gaussians; held-out cam00 PSNR increased from Stage 2's 20.37 dB to 22.17 dB at the same 224×224 audit resolution. See [Stage 3 training protocol](RESULTS_STAGE3.md).
 
@@ -110,7 +121,7 @@ python render_neu3d_local.py neu3d_sear_steak_full sear_steak_full
 python make_neu3d_local_video.py neu3d_sear_steak_full sear_steak_full
 ```
 
-The independent pipeline uses LLFF pose conversion, SIFT triangulation, depth-completed training-image initialization, time-indexed Gaussians, tiled differentiable rasterization, and an explicit hold-out. It does not fetch author code or checkpoints. The independent NPZ format is not a standard PLY/CPS interchange format.
+The independent pipeline uses LLFF pose conversion, SIFT triangulation, depth-completed training-image initialization, time-indexed Gaussians, tiled differentiable rasterization, and an explicit hold-out. The independent training path does not fetch author code or initialize from author checkpoints. The optional CPS interoperability benchmark is separate. The independent NPZ format is not a standard PLY/CPS interchange format.
 
 ## Roadmap
 
