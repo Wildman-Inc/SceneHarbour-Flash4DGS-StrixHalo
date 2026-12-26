@@ -31,3 +31,5 @@ venv/
 *.log
 *.key
 *.pem
+
+rocm_upgrade_*/
