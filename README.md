@@ -176,3 +176,8 @@ Sear Steak 1352×1014, 300 held-out frames: 32.6836 dB / 324.80 GPU FPS / 310.53
 ## Stages 8–9: generalization and compaction
 
 Coverage/MSE refinement improves internal validation but regresses cam00; 32.5006 dB / 320.69 GPU FPS / 304.25 E2E FPS. None of the tested compactions or alternative render modes met both train-side quality and repeatable throughput gates. See [reproduction](README_STAGE8_9.md), [Japanese results](RESULTS_STAGE8_9_JA.md), [Stage 8](reports/evidence/stage8/), [Stage 9](reports/evidence/stage9/).
+
+
+## Stage 10: camera-coherent angular SH cache
+
+No retraining. Fixed-position cam00 GPU FPS: Stage 6 402.91 (32.6011 dB), Stage 7 361.22 (32.6836 dB), Stage 8 354.54 (32.5006 dB). Same-session gains +17.3–27.4%, FP32 parity over all 300 frames. Cache rebuild every frame reduces moving-view throughput; not a general interactive speedup. The joint 34.13 dB / 500 FPS goal remains unmet. [Reproduction](README_STAGE10.md), [JP results](RESULTS_STAGE10_JA.md), [safe aggregate](reports/evidence/stage10/).
