@@ -5,9 +5,37 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not use the authors' source code or pretrained weights. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
-## Headline measurements
+## Current Stage 3 / ROCm SDK 10.2 (2026-12-27 JST)
 
-Measured on MS-S1 Max, Radeon 8060S (gfx1151, wave32), Windows 11, HIP/ROCm 7.14 and PyTorch 2.13.0a0 ROCm. FPS includes projection, pair counting/emission, sorting and rasterization; no display presentation or file I/O. Compare only within each unchanged scene and renderer workload. Three batch median; see the numerical records in [reports/evidence](reports/evidence/).
+Stage 3 was trained on the same noncommercial Sear Steak sequence and fixed camera split, at 224×224. Training-only importance pruning reduced 24,576 to 14,336 Gaussians; held-out cam00 PSNR increased from Stage 2's 20.37 dB to 22.17 dB at the same 224×224 audit resolution. See [Stage 3 training protocol](RESULTS_STAGE3.md).
+
+The system Python environment was then upgraded using the [official AMD PyTorch wheels](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html?rocm-ver=10.2.0): ROCm SDK **10.2.0**, PyTorch **2.15.0+rocm10.2.0**, ROCm device-gfx1151, torchvision 0.29.2 and torchaudio 2.11.1. The HIP component reports **7.17.26434**, which is distinct from the encompassing SDK version. Previous 7.14/7.15 packages were removed from the active Python environment; all retained renderer variants were rebuilt with the new compiler.
+
+| Same Stage 3 checkpoint / 1014² | Central FPS | Full timeline FPS |
+|---|---:|---:|
+| Before (SDK 7.14, α1e-5) | 506.54 | 564.57 |
+| Immediately after SDK 10.2 (α1e-5) | 532.37 | 586.36 |
+| Before (SDK 7.14, α1e-4) | 688.59 | 783.98 |
+| Immediately after SDK 10.2 (α1e-4) | 652.50 | 749.05 |
+| SDK 10.2, wave32 B64 dynamic | 685.42 | 789.27 |
+| SDK 10.2, wave32 B64 + whole-frame HIP Graph | **705.41** | **809.58** |
+
+All rows above pass the renderer parity gate; the same checkpoint's 224-square held-out PSNR was 22.173479 dB before and after. The last configuration records steady-state graph replay for prescribed timestamps, immutable geometry and fixed evaluated camera. Capturing 40 graphs took 1.33 s, excluded from steady-state timing; interactive unseen times use dynamic rendering and camera/model changes invalidate graph caches. We do not claim identical performance for arbitrary camera movement or production-scale scenes. The new ROCm baseline had a 5.24% loss in the fastest accepted old central configuration; the later optimization recovered it, with +2.44% central and +3.27% full-interval FPS compared with the old best.
+
+[Detailed before/after report (JP)](RESULTS_ROCM10_2_JA.md) and [raw numerical benchmark records](reports/evidence/stage3/). Historical Stage 1 and 2 results below are retained unchanged. To reproduce the new graph/mode tests after following the Stage 3 training recipe, rebuild using the official SDK, then run:
+
+\`\`\`powershell
+New-Item -ItemType Directory -Force rocm_upgrade_10_2
+.\build.ps1
+python -u stage3_evaluate.py stage3_pruned_14336_cost6
+python -u stage3_mode_tuning_10.py
+python -u stage3_graph_10.py
+python -u stage3_graph_tuned_10.py
+\`\`\`
+
+## Historical Stage 2 headline measurements
+
+Historical Stage 2 measurements were collected on MS-S1 Max, Radeon 8060S (gfx1151, wave32), Windows 11, HIP/ROCm 7.14 and PyTorch 2.13.0a0 ROCm. FPS includes projection, pair counting/emission, sorting and rasterization; no display presentation or file I/O. Compare only within each unchanged scene and renderer workload. Three batch median; see the numerical records in [reports/evidence](reports/evidence/).
 
 | Workload | v5 | v8 | alpha 1e-5 | alpha 5e-5 |
 |---|---:|---:|---:|---:|
@@ -86,7 +114,7 @@ The independent pipeline uses LLFF pose conversion, SIFT triangulation, depth-co
 
 ## Roadmap
 
-- High-resolution and full-aspect-ratio reconstruction; more stable geometric optimization and high-density adaptive point growth/pruning.
+- Further high-resolution and full-aspect-ratio reconstruction; improved geometric stability and high-density adaptive growth beyond the Stage 3 pruning experiment.
 - GPU tile-local backward accumulation; profile register pressure, LDS, occupancy, bandwidth and sorting.
 - Exact matched model/quality/workload comparison on RTX 4090, and AMD discrete GPUs, rather than extrapolated FPS.
 - Keep source footage and derived artifacts local; use separately rights-cleared SceneHarbour footage for commercial evaluation.
