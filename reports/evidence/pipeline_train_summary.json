@@ -1,0 +1,43 @@
+{
+  "gpu": {
+    "gpu": {
+      "start": 1798294763.0649345,
+      "end": 1798294775.1640036,
+      "seconds": 12.099069118499756,
+      "backend": "7.14.60850",
+      "steps": 240,
+      "train_seconds": 8.834395099896938,
+      "PSNR": 26.23156946475826,
+      "active_fraction": 0.0
+    },
+    "combined_s": 12.099069118499756
+  },
+  "gpu+npu": {
+    "gpu": {
+      "start": 1798294780.1446843,
+      "end": 1798294793.5767832,
+      "seconds": 13.432098865509033,
+      "backend": "7.14.60850",
+      "steps": 240,
+      "train_seconds": 9.698078399989754,
+      "PSNR": 26.23156946475826,
+      "active_fraction": 0.0
+    },
+    "npu": {
+      "start": 1798294780.1439378,
+      "end": 1798294784.7340677,
+      "seconds": 4.590129852294922,
+      "images": 9180,
+      "images_per_s": 1999.9434210799693,
+      "provider": [
+        "VitisAIExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "profile_providers": {
+        "VitisAIExecutionProvider": 27702
+      }
+    },
+    "combined_s": 13.4328453540802,
+    "overlap_s": 4.589383363723755
+  }
+}

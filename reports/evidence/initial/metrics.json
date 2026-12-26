@@ -1,0 +1,317 @@
+{
+  "verified": {
+    "variant": "verified",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 96,
+    "resolution": 48,
+    "train_views": 54,
+    "test_views": 16,
+    "steps": 160,
+    "seconds": 7.779255899833515,
+    "mean_PSNR_dB": 27.94252350649368,
+    "mean_MSE": 0.00162394924700493,
+    "level_counts": [
+      5,
+      12,
+      79,
+      0,
+      0,
+      0
+    ],
+    "active_non_dc_fraction": 0.14804964539007093,
+    "coefficient_rows": 764,
+    "dense_rows": 4608,
+    "checkpoint_bytes": 18182,
+    "compact_render_fps": 213.65181687972265,
+    "dense_eval_fps": 282.3582565129944,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 0.0,
+    "events": [
+      {
+        "step": 30,
+        "band": 1,
+        "candidates": 67,
+        "accepted": true,
+        "check_before": 0.028054598718881607,
+        "check_after": 0.028020687401294708,
+        "audit_before": 0.028910716995596886,
+        "audit_after": 0.02890760637819767,
+        "probe": [
+          45,
+          34,
+          16,
+          33,
+          6,
+          10,
+          47,
+          14
+        ],
+        "check": [
+          13,
+          40
+        ],
+        "audit": [
+          26,
+          28
+        ]
+      },
+      {
+        "step": 45,
+        "band": 2,
+        "candidates": 52,
+        "accepted": true,
+        "check_before": 0.024565385654568672,
+        "check_after": 0.024536151438951492,
+        "audit_before": 0.030758660286664963,
+        "audit_after": 0.030717020854353905,
+        "probe": [
+          33,
+          52,
+          18,
+          11,
+          49,
+          25,
+          15,
+          26
+        ],
+        "check": [
+          20,
+          16
+        ],
+        "audit": [
+          41,
+          28
+        ]
+      },
+      {
+        "step": 60,
+        "band": 3,
+        "candidates": 26,
+        "accepted": false,
+        "check_before": 0.027542192488908768,
+        "check_after": 0.027497529983520508,
+        "audit_before": 0.026205040514469147,
+        "audit_after": 0.02621285989880562,
+        "probe": [
+          8,
+          23,
+          21,
+          51,
+          42,
+          15,
+          3,
+          16
+        ],
+        "check": [
+          1,
+          38
+        ],
+        "audit": [
+          12,
+          47
+        ]
+      },
+      {
+        "step": 75,
+        "band": 1,
+        "candidates": 24,
+        "accepted": true,
+        "check_before": 0.026433762162923813,
+        "check_after": 0.026348216459155083,
+        "audit_before": 0.02729029767215252,
+        "audit_after": 0.02720416523516178,
+        "probe": [
+          49,
+          8,
+          41,
+          14,
+          7,
+          13,
+          36,
+          28
+        ],
+        "check": [
+          17,
+          45
+        ],
+        "audit": [
+          48,
+          27
+        ]
+      },
+      {
+        "step": 90,
+        "band": 2,
+        "candidates": 27,
+        "accepted": false,
+        "check_before": 0.02734619565308094,
+        "check_after": 0.02734328620135784,
+        "audit_before": 0.025572456419467926,
+        "audit_after": 0.025591431185603142,
+        "probe": [
+          47,
+          5,
+          27,
+          8,
+          6,
+          7,
+          26,
+          29
+        ],
+        "check": [
+          13,
+          17
+        ],
+        "audit": [
+          22,
+          1
+        ]
+      },
+      {
+        "step": 105,
+        "band": 3,
+        "candidates": 23,
+        "accepted": false,
+        "check_before": 0.02456248551607132,
+        "check_after": 0.0245622918009758,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          36,
+          10,
+          51,
+          7,
+          43,
+          27,
+          0,
+          9
+        ],
+        "check": [
+          45,
+          19
+        ],
+        "audit": [
+          5,
+          23
+        ]
+      },
+      {
+        "step": 120,
+        "band": 1,
+        "candidates": 3,
+        "accepted": false,
+        "check_before": 0.023706836625933647,
+        "check_after": 0.023703794926404953,
+        "audit_before": 0.02231193706393242,
+        "audit_after": 0.02231460250914097,
+        "probe": [
+          26,
+          0,
+          28,
+          52,
+          40,
+          44,
+          35,
+          17
+        ],
+        "check": [
+          1,
+          43
+        ],
+        "audit": [
+          32,
+          16
+        ]
+      },
+      {
+        "step": 135,
+        "band": 2,
+        "candidates": 27,
+        "accepted": true,
+        "check_before": 0.022992592304944992,
+        "check_after": 0.022925343364477158,
+        "audit_before": 0.022591371089220047,
+        "audit_after": 0.022547397762537003,
+        "probe": [
+          26,
+          42,
+          41,
+          27,
+          39,
+          35,
+          21,
+          20
+        ],
+        "check": [
+          32,
+          19
+        ],
+        "audit": [
+          23,
+          36
+        ]
+      },
+      {
+        "step": 150,
+        "band": 3,
+        "candidates": 59,
+        "accepted": false,
+        "check_before": 0.027669673785567284,
+        "check_after": 0.02770792320370674,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          1,
+          4,
+          49,
+          21,
+          47,
+          38,
+          23,
+          16
+        ],
+        "check": [
+          35,
+          30
+        ],
+        "audit": [
+          42,
+          19
+        ]
+      }
+    ]
+  },
+  "uniform": {
+    "variant": "uniform",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 96,
+    "resolution": 48,
+    "train_views": 54,
+    "test_views": 16,
+    "steps": 160,
+    "seconds": 2.1410993000026792,
+    "mean_PSNR_dB": 26.093297582594975,
+    "mean_MSE": 0.002476751324138604,
+    "level_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    "active_non_dc_fraction": 1.0,
+    "coefficient_rows": 4608,
+    "dense_rows": 4608,
+    "checkpoint_bytes": 64310,
+    "compact_render_fps": 206.52636218866132,
+    "dense_eval_fps": 285.3787105383297,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 0.0,
+    "events": []
+  }
+}

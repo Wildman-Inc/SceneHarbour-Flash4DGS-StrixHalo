@@ -1,0 +1,22 @@
+{
+  "tuned_full": {
+    "foreground_PSNR_dB": 18.548011779785156,
+    "foreground_MSE": 0.01410426665097475,
+    "temporal_change_MAG_MAE": 0.00606113113462925
+  },
+  "tuned_pruned": {
+    "foreground_PSNR_dB": 17.307825088500977,
+    "foreground_MSE": 0.019036661833524704,
+    "temporal_change_MAG_MAE": 0.006508348044008017
+  },
+  "tuned_conservative": {
+    "foreground_PSNR_dB": 17.042888641357422,
+    "foreground_MSE": 0.02004345692694187,
+    "temporal_change_MAG_MAE": 0.006335305981338024
+  },
+  "high_quality": {
+    "foreground_PSNR_dB": 21.008342742919922,
+    "foreground_MSE": 0.008042551577091217,
+    "temporal_change_MAG_MAE": 0.00525952223688364
+  }
+}

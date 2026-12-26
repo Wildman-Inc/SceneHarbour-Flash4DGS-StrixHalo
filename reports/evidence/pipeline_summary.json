@@ -1,0 +1,91 @@
+{
+  "gpu": {
+    "gpu": {
+      "start": 1798294521.1967413,
+      "end": 1798294522.298526,
+      "seconds": 1.1017847061157227,
+      "frames": 4000,
+      "gpu_fps": 3630.4733382093905,
+      "backend": "7.14.60850"
+    },
+    "combined_s": 1.1017847061157227
+  },
+  "cpu": {
+    "cpu": {
+      "start": 1798294524.016286,
+      "end": 1798294524.3586912,
+      "seconds": 0.3424053192138672,
+      "images": 5400,
+      "images_per_s": 15770.78303689303,
+      "provider": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "combined_s": 0.3424053192138672
+  },
+  "npu": {
+    "npu": {
+      "start": 1798294526.340952,
+      "end": 1798294529.1150973,
+      "seconds": 2.7741453647613525,
+      "images": 5400,
+      "images_per_s": 1946.5454365130352,
+      "provider": [
+        "VitisAIExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "profile_providers": {
+        "VitisAIExecutionProvider": 16362
+      }
+    },
+    "combined_s": 2.7741453647613525
+  },
+  "gpu+cpu": {
+    "gpu": {
+      "start": 1798294536.1648526,
+      "end": 1798294537.276192,
+      "seconds": 1.1113393306732178,
+      "frames": 4000,
+      "gpu_fps": 3599.2607204650208,
+      "backend": "7.14.60850"
+    },
+    "cpu": {
+      "start": 1798294536.1621642,
+      "end": 1798294536.490536,
+      "seconds": 0.3283717632293701,
+      "images": 5400,
+      "images_per_s": 16444.77572277754,
+      "provider": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "combined_s": 1.114027738571167,
+    "overlap_s": 0.3256833553314209
+  },
+  "gpu+npu": {
+    "gpu": {
+      "start": 1798294543.7099876,
+      "end": 1798294544.8140345,
+      "seconds": 1.1040468215942383,
+      "frames": 4000,
+      "gpu_fps": 3623.0347497618077,
+      "backend": "7.14.60850"
+    },
+    "npu": {
+      "start": 1798294543.7148366,
+      "end": 1798294546.216694,
+      "seconds": 2.5018575191497803,
+      "images": 5400,
+      "images_per_s": 2158.3962950196747,
+      "provider": [
+        "VitisAIExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "profile_providers": {
+        "VitisAIExecutionProvider": 16362
+      }
+    },
+    "combined_s": 2.506706476211548,
+    "overlap_s": 1.0991978645324707
+  }
+}

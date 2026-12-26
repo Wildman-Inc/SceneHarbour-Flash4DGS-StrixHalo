@@ -1,0 +1,709 @@
+{
+  "verified": {
+    "variant": "verified",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 384,
+    "resolution": 96,
+    "train_views": 54,
+    "test_views": 16,
+    "steps": 480,
+    "seconds": 14.79020810010843,
+    "mean_PSNR_dB": 27.295423900411173,
+    "mean_MSE": 0.0018880206043832004,
+    "level_counts": [
+      148,
+      236,
+      0,
+      0,
+      0,
+      0
+    ],
+    "active_non_dc_fraction": 0.03922872340425532,
+    "coefficient_rows": 1092,
+    "dense_rows": 18432,
+    "checkpoint_bytes": 40838,
+    "compact_render_fps": 135.6480543373923,
+    "dense_eval_fps": 185.125405087481,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 0.0,
+    "events": [
+      {
+        "step": 40,
+        "band": 1,
+        "candidates": 248,
+        "accepted": false,
+        "check_before": 0.02904539182782173,
+        "check_after": 0.028962930664420128,
+        "audit_before": 0.026476211845874786,
+        "audit_after": 0.0265139602124691,
+        "probe": [
+          11,
+          20,
+          52,
+          46,
+          23,
+          38,
+          5,
+          19
+        ],
+        "check": [
+          47,
+          43
+        ],
+        "audit": [
+          15,
+          8
+        ]
+      },
+      {
+        "step": 60,
+        "band": 1,
+        "candidates": 256,
+        "accepted": false,
+        "check_before": 0.03306806832551956,
+        "check_after": 0.033061280846595764,
+        "audit_before": 0.02717488817870617,
+        "audit_after": 0.027200093492865562,
+        "probe": [
+          8,
+          23,
+          21,
+          51,
+          42,
+          15,
+          3,
+          16
+        ],
+        "check": [
+          1,
+          38
+        ],
+        "audit": [
+          12,
+          47
+        ]
+      },
+      {
+        "step": 80,
+        "band": 1,
+        "candidates": 236,
+        "accepted": false,
+        "check_before": 0.029434192925691605,
+        "check_after": 0.029463237151503563,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          52,
+          46,
+          14,
+          39,
+          11,
+          48,
+          26,
+          42
+        ],
+        "check": [
+          20,
+          35
+        ],
+        "audit": [
+          0,
+          25
+        ]
+      },
+      {
+        "step": 100,
+        "band": 1,
+        "candidates": 261,
+        "accepted": false,
+        "check_before": 0.02461695857346058,
+        "check_after": 0.024588558822870255,
+        "audit_before": 0.02655186504125595,
+        "audit_after": 0.026571283116936684,
+        "probe": [
+          4,
+          7,
+          15,
+          26,
+          17,
+          28,
+          34,
+          9
+        ],
+        "check": [
+          13,
+          25
+        ],
+        "audit": [
+          1,
+          42
+        ]
+      },
+      {
+        "step": 120,
+        "band": 1,
+        "candidates": 250,
+        "accepted": false,
+        "check_before": 0.024902354925870895,
+        "check_after": 0.024883516132831573,
+        "audit_before": 0.025569740682840347,
+        "audit_after": 0.0255807563662529,
+        "probe": [
+          26,
+          0,
+          28,
+          52,
+          40,
+          44,
+          35,
+          17
+        ],
+        "check": [
+          1,
+          43
+        ],
+        "audit": [
+          32,
+          16
+        ]
+      },
+      {
+        "step": 140,
+        "band": 1,
+        "candidates": 253,
+        "accepted": false,
+        "check_before": 0.02222396992146969,
+        "check_after": 0.02232757955789566,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          9,
+          41,
+          5,
+          21,
+          46,
+          37,
+          12,
+          29
+        ],
+        "check": [
+          16,
+          15
+        ],
+        "audit": [
+          14,
+          34
+        ]
+      },
+      {
+        "step": 160,
+        "band": 1,
+        "candidates": 272,
+        "accepted": false,
+        "check_before": 0.02388915792107582,
+        "check_after": 0.023826634511351585,
+        "audit_before": 0.02111821249127388,
+        "audit_after": 0.021158037707209587,
+        "probe": [
+          21,
+          29,
+          11,
+          33,
+          12,
+          8,
+          22,
+          52
+        ],
+        "check": [
+          41,
+          42
+        ],
+        "audit": [
+          15,
+          4
+        ]
+      },
+      {
+        "step": 180,
+        "band": 1,
+        "candidates": 268,
+        "accepted": false,
+        "check_before": 0.02856852114200592,
+        "check_after": 0.028507787734270096,
+        "audit_before": 0.02538149431347847,
+        "audit_after": 0.02541775070130825,
+        "probe": [
+          9,
+          16,
+          38,
+          49,
+          5,
+          32,
+          14,
+          26
+        ],
+        "check": [
+          27,
+          41
+        ],
+        "audit": [
+          37,
+          12
+        ]
+      },
+      {
+        "step": 200,
+        "band": 1,
+        "candidates": 268,
+        "accepted": false,
+        "check_before": 0.029085487127304077,
+        "check_after": 0.02911689132452011,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          28,
+          13,
+          53,
+          42,
+          27,
+          33,
+          46,
+          10
+        ],
+        "check": [
+          45,
+          25
+        ],
+        "audit": [
+          18,
+          37
+        ]
+      },
+      {
+        "step": 220,
+        "band": 1,
+        "candidates": 269,
+        "accepted": false,
+        "check_before": 0.02881212905049324,
+        "check_after": 0.028804834932088852,
+        "audit_before": 0.030986428260803223,
+        "audit_after": 0.031054027378559113,
+        "probe": [
+          20,
+          52,
+          33,
+          31,
+          39,
+          44,
+          5,
+          4
+        ],
+        "check": [
+          1,
+          40
+        ],
+        "audit": [
+          10,
+          27
+        ]
+      },
+      {
+        "step": 240,
+        "band": 1,
+        "candidates": 224,
+        "accepted": false,
+        "check_before": 0.023035548627376556,
+        "check_after": 0.023036032915115356,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          50,
+          19,
+          12,
+          10,
+          47,
+          22,
+          40,
+          0
+        ],
+        "check": [
+          25,
+          14
+        ],
+        "audit": [
+          21,
+          23
+        ]
+      },
+      {
+        "step": 260,
+        "band": 1,
+        "candidates": 247,
+        "accepted": false,
+        "check_before": 0.021456517279148102,
+        "check_after": 0.021639641374349594,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          49,
+          47,
+          40,
+          5,
+          19,
+          23,
+          45,
+          41
+        ],
+        "check": [
+          14,
+          15
+        ],
+        "audit": [
+          30,
+          18
+        ]
+      },
+      {
+        "step": 280,
+        "band": 1,
+        "candidates": 218,
+        "accepted": false,
+        "check_before": 0.026730429381132126,
+        "check_after": 0.02667078748345375,
+        "audit_before": 0.020669516175985336,
+        "audit_after": 0.020721953362226486,
+        "probe": [
+          5,
+          7,
+          50,
+          41,
+          9,
+          53,
+          26,
+          40
+        ],
+        "check": [
+          36,
+          29
+        ],
+        "audit": [
+          8,
+          22
+        ]
+      },
+      {
+        "step": 300,
+        "band": 1,
+        "candidates": 230,
+        "accepted": false,
+        "check_before": 0.026922913268208504,
+        "check_after": 0.026950035244226456,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          46,
+          3,
+          52,
+          24,
+          41,
+          32,
+          27,
+          43
+        ],
+        "check": [
+          36,
+          10
+        ],
+        "audit": [
+          23,
+          14
+        ]
+      },
+      {
+        "step": 320,
+        "band": 1,
+        "candidates": 277,
+        "accepted": false,
+        "check_before": 0.023200295865535736,
+        "check_after": 0.02324182726442814,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          28,
+          25,
+          51,
+          44,
+          21,
+          0,
+          37,
+          1
+        ],
+        "check": [
+          9,
+          22
+        ],
+        "audit": [
+          6,
+          49
+        ]
+      },
+      {
+        "step": 340,
+        "band": 1,
+        "candidates": 226,
+        "accepted": false,
+        "check_before": 0.020316792652010918,
+        "check_after": 0.02036425657570362,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          38,
+          20,
+          35,
+          47,
+          4,
+          42,
+          8,
+          2
+        ],
+        "check": [
+          14,
+          48
+        ],
+        "audit": [
+          16,
+          9
+        ]
+      },
+      {
+        "step": 360,
+        "band": 1,
+        "candidates": 233,
+        "accepted": false,
+        "check_before": 0.019724711775779724,
+        "check_after": 0.01977415569126606,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          42,
+          35,
+          24,
+          32,
+          21,
+          0,
+          38,
+          33
+        ],
+        "check": [
+          5,
+          25
+        ],
+        "audit": [
+          14,
+          47
+        ]
+      },
+      {
+        "step": 380,
+        "band": 1,
+        "candidates": 323,
+        "accepted": false,
+        "check_before": 0.01976786181330681,
+        "check_after": 0.019806917756795883,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          34,
+          23,
+          35,
+          37,
+          39,
+          36,
+          38,
+          27
+        ],
+        "check": [
+          21,
+          15
+        ],
+        "audit": [
+          3,
+          48
+        ]
+      },
+      {
+        "step": 400,
+        "band": 1,
+        "candidates": 293,
+        "accepted": false,
+        "check_before": 0.026333529502153397,
+        "check_after": 0.026276228949427605,
+        "audit_before": 0.02823769301176071,
+        "audit_after": 0.028340555727481842,
+        "probe": [
+          16,
+          17,
+          22,
+          18,
+          28,
+          49,
+          47,
+          23
+        ],
+        "check": [
+          19,
+          46
+        ],
+        "audit": [
+          27,
+          30
+        ]
+      },
+      {
+        "step": 420,
+        "band": 1,
+        "candidates": 242,
+        "accepted": false,
+        "check_before": 0.02619016543030739,
+        "check_after": 0.026177510619163513,
+        "audit_before": 0.026310209184885025,
+        "audit_after": 0.026324819773435593,
+        "probe": [
+          32,
+          27,
+          51,
+          7,
+          6,
+          1,
+          18,
+          53
+        ],
+        "check": [
+          33,
+          47
+        ],
+        "audit": [
+          45,
+          46
+        ]
+      },
+      {
+        "step": 440,
+        "band": 1,
+        "candidates": 299,
+        "accepted": false,
+        "check_before": 0.02516017109155655,
+        "check_after": 0.025213118642568588,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          6,
+          20,
+          29,
+          19,
+          48,
+          31,
+          4,
+          30
+        ],
+        "check": [
+          42,
+          27
+        ],
+        "audit": [
+          8,
+          46
+        ]
+      },
+      {
+        "step": 460,
+        "band": 1,
+        "candidates": 237,
+        "accepted": false,
+        "check_before": 0.022739050909876823,
+        "check_after": 0.022754617035388947,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          6,
+          17,
+          48,
+          36,
+          4,
+          7,
+          3,
+          18
+        ],
+        "check": [
+          22,
+          29
+        ],
+        "audit": [
+          41,
+          0
+        ]
+      },
+      {
+        "step": 480,
+        "band": 1,
+        "candidates": 236,
+        "accepted": true,
+        "check_before": 0.02073543518781662,
+        "check_after": 0.0206739641726017,
+        "audit_before": 0.025667712092399597,
+        "audit_after": 0.025568224489688873,
+        "probe": [
+          14,
+          33,
+          49,
+          16,
+          5,
+          38,
+          50,
+          46
+        ],
+        "check": [
+          4,
+          51
+        ],
+        "audit": [
+          37,
+          32
+        ]
+      }
+    ]
+  },
+  "uniform": {
+    "variant": "uniform",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 384,
+    "resolution": 96,
+    "train_views": 54,
+    "test_views": 16,
+    "steps": 480,
+    "seconds": 9.223073899978772,
+    "mean_PSNR_dB": 24.23134902762463,
+    "mean_MSE": 0.0038893255550647154,
+    "level_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      384
+    ],
+    "active_non_dc_fraction": 1.0,
+    "coefficient_rows": 18432,
+    "dense_rows": 18432,
+    "checkpoint_bytes": 248918,
+    "compact_render_fps": 127.4540378215411,
+    "dense_eval_fps": 203.23254060480375,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 0.0,
+    "events": []
+  }
+}
