@@ -166,3 +166,8 @@ Sear Steak 1352×1014, all 300 held-out frames: 32.4392 dB / 364.41 GPU FPS / 34
 ## Stage 6: independent fine-tuning
 
 Sear Steak native 1352×1014, 300 held-out frames: 32.6011 dB / 365.45 GPU FPS / 343.61 E2E FPS. The original Stage 4 quality gap is reduced by 52.96%, with 1.5288 dB remaining and lower throughput than the official-checkpoint benchmark. See [Stage 6 reproduction](README_STAGE6.md), [Japanese results](RESULTS_STAGE6_JA.md), [safe aggregate metrics](reports/evidence/stage6/).
+
+
+## Stage 7: independent spatiotemporal densification
+
+Sear Steak 1352×1014, 300 held-out frames: 32.6836 dB / 324.80 GPU FPS / 310.53 synchronous E2E FPS. Stage 4 quality gap reduced by 55.5%, remaining 1.4462 dB; marginal quality gain with throughput regression. See [Stage 7 recipe](README_STAGE7.md), [Japanese results](RESULTS_STAGE7_JA.md), [aggregate evidence](reports/evidence/stage7/).
