@@ -1,0 +1,137 @@
+{
+  "source": "our independent SIFT/MVS initialization; trained only cam01-20; no official checkpoint initial weights",
+  "selected_checkpoint": "best_4dgs.npz",
+  "selected_step": 2000,
+  "training_best_internal": {
+    "step": 2000,
+    "psnr": 31.778634437820436,
+    "mse": 0.0013601261809526477,
+    "internal_render_timing": {
+      "camera": "cam01",
+      "gpu_stream_fps": 360.4492290663916,
+      "e2e_fps": 332.75310709652996,
+      "frames": 1156,
+      "index_setup_s": 0.18435570015572011,
+      "N": 340000,
+      "level_hist": [
+        0,
+        0,
+        0,
+        196298,
+        0,
+        143702
+      ]
+    }
+  },
+  "resolution": [
+    1352,
+    1014
+  ],
+  "holdout": "cam00, all 300 frames",
+  "model": {
+    "gaussians": 340000,
+    "static": 196298,
+    "dynamic": 143702,
+    "levels": [
+      0,
+      0,
+      0,
+      196298,
+      0,
+      143702
+    ],
+    "coeff_rows": 10038464
+  },
+  "latency_percentiles": {
+    "e2e": {
+      "mean_ms": 2.9102829584775085,
+      "mean_fps": 343.60920029684746,
+      "p50_ms": 2.8503499999999997,
+      "p95_ms": 3.191675,
+      "p95_latency_equivalent_fps": 313.3151088378359,
+      "per_frame_fps_p95": 374.2970235012452
+    },
+    "gpu_stream": {
+      "mean_ms": 2.736331566807308,
+      "mean_fps": 365.4527880065274,
+      "p50_ms": 2.6839500665664673,
+      "p95_ms": 2.9678249955177307,
+      "p95_latency_equivalent_fps": 336.9470913919411,
+      "per_frame_fps_p95": 388.93104239522006
+    }
+  },
+  "parity": {
+    "frames": 300,
+    "max_delta": 0.0,
+    "max_rmse": 0.0,
+    "quality_pass": true
+  },
+  "coverage_at_selected_checkpoint": {
+    "selected_step_limit": 2000,
+    "logged_steps": 2000,
+    "unique_camera_time_observations": 4437,
+    "sampled_pixels_with_repeats": 3407872000,
+    "unique_pixels_exact_union": 2637993872,
+    "unique_pixel_coverage_6000_frames": 0.3207065909612564,
+    "unique_pixel_coverage_5960_gradient_eligible_frames": 0.3228589841891843,
+    "tiles_touched_16x16_exact_union": 10413128,
+    "tiles_touched_fraction_6000_frames": 0.3190296568627451,
+    "equivalent_full_4view_iterations": 621.4534971931422,
+    "fraction_of_7000_full4view_pixels": 0.08877907102759174
+  },
+  "coverage_all_iterations": {
+    "selected_step_limit": 2000,
+    "logged_steps": 2000,
+    "unique_camera_time_observations": 4437,
+    "sampled_pixels_with_repeats": 3407872000,
+    "unique_pixels_exact_union": 2637993872,
+    "unique_pixel_coverage_6000_frames": 0.3207065909612564,
+    "unique_pixel_coverage_5960_gradient_eligible_frames": 0.3228589841891843,
+    "tiles_touched_16x16_exact_union": 10413128,
+    "tiles_touched_fraction_6000_frames": 0.3190296568627451,
+    "equivalent_full_4view_iterations": 621.4534971931422,
+    "fraction_of_7000_full4view_pixels": 0.08877907102759174
+  },
+  "official_paper": {
+    "psnr_db": 34.17,
+    "fps": 1930
+  },
+  "official_weights_independent_hip": {
+    "psnr_db": 34.12986499103493,
+    "gpu_stream_fps": 504.4802090023373,
+    "e2e_fps": 472.03514358810907
+  },
+  "temporal_index": {
+    "bins": 128,
+    "setup_seconds": 0.21128719998523593,
+    "median_candidates": 242496.5
+  },
+  "torch": "2.15.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "timing": {
+    "passes": 4,
+    "discard_first": 11,
+    "frames_included": 1156,
+    "e2e_fps": 343.60920029684746,
+    "gpu_stream_fps": 365.4527880065274,
+    "e2e_per_pass_fps": [
+      354.1309931769128,
+      354.00879436241604,
+      352.26572683633447,
+      317.0814985030242
+    ],
+    "gpu_stream_per_pass_fps": [
+      373.43697675011543,
+      372.1310190389102,
+      371.11078496967593,
+      346.54123220860214
+    ],
+    "median_pairs": 893744.0
+  },
+  "quality": {
+    "frames": 300,
+    "mean_psnr_db": 32.60108118361904,
+    "mean_rgb_mse": 0.0005513752876625706,
+    "mean_channel_psnr": 32.68942173694
+  }
+}
