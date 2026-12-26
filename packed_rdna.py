@@ -9,14 +9,14 @@ class Packed(Runner):
         self.query=d.rdna_sort_workspace;self.query.argtypes=[P,P,S];self.query.restype=S
         self.sort=d.rdna_sort_packed;self.sort.argtypes=[P,S,P,P,S,P];self.sort.restype=I
         self.comp=d.rdna_compose_packed;self.comp.argtypes=[P,P,ct.c_longlong,P,I,I,P,I,P];self.comp.restype=I
-        self.capacity=0;self.scratchcap=0
+        self.capacity=0;self.scratchcap=0;self.focal=2.45
     def render(self,t,tile=16):
         p=lambda x:x.data_ptr();st=torch.cuda.current_stream().cuda_stream;N=self.n;h=self.h;w=self.w
         def check(e):
             if e:raise RuntimeError(f'HIP error {e}')
         nt=((h+tile-1)//tile)*((w+tile-1)//tile)
         assert N<=2**20 and nt<=8192
-        check(self.project(p(self.G),p(self.C),p(self.O),p(self.cam),p(self.R),t,2.45,N,h,p(self.proj),p(self.depth),st))
+        check(self.project(p(self.G),p(self.C),p(self.O),p(self.cam),p(self.R),t,self.focal,N,h,p(self.proj),p(self.depth),st))
         check(self.count(p(self.proj),N,h,w,tile,p(self.counts),st))
         cum=self.counts.cumsum(0);n=int(cum[-1].item());self.pairs=n
         assert n<=32_000_000
