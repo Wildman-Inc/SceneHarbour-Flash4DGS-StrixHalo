@@ -5,6 +5,18 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
+## Current Stage 4: independent full-resolution pixel training (2026-12-27 JST)
+
+Stage 4 starts from **190,000 independently initialized Gaussians**, not official CPS or Stage 3 weights, and uses the original Sear Steak training videos, 20 cameras and 300 timestamps. Images are decoded to full-aspect 1352×1014; each update uses four actual 512×512 pixel patches, not rescaled thumbnails. The run completes 7,000 updates (73.47 minutes), with 7.34B sampled pixels and 48.62% exact unique pixel coverage. This is only 19.12% of the paper's 7,000 full-image four-view update pixel budget, so the training schedules are not equivalent. The independent train-side selection chooses step 7,000; cam00 never enters training or selection. All experimental non-DC band proposals were rejected, leaving DC-only appearance.
+
+| Sear Steak, cam00 × 300, 1352×1014 | PSNR (dB) | GPU stream FPS | Sync E2E FPS |
+|---|---:|---:|---:|
+| Original paper (RTX 4090) | 34.17 | 1,930 (reported) | not reported |
+| Same official CPS, independent HIP renderer | 34.130 | 504.48 | 472.04 |
+| **Stage 4, independently trained** | **30.880** | **696.99** | **640.33** |
+
+The Stage 4 render uses the corrected sentinel and conservative 128-bin temporal index; pixel parity versus the corrected unindexed reference is exact across all 300 frames. P95 GPU stream latency is 1.565 ms; sync E2E 1.742 ms. The independently trained model is 3.25 dB below our official weight rendering benchmark while 38.2% faster on the same hardware. The smaller/less expressive model makes this a **quality–throughput tradeoff**, not a claim of performance superiority at matched quality. See [Stage 4 reproduction](README_STAGE4.md), [Japanese report](RESULTS_STAGE4_JA.md), and [aggregate measurements](reports/evidence/stage4/).
+
 ## Official numeric CPS interoperability (2026-12-27 JST)
 
 We separately evaluated the authors' published numeric CPS checkpoints for Coffee Martini and Sear Steak using our independent rectangular HIP renderer, without loading executable pickle files or distributing checkpoints. Full 1352×1014, held-out cam00 × 300 frames, four timed passes excluding the first 11 frames of each.

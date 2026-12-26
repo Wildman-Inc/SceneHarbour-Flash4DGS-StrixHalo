@@ -1,0 +1,766 @@
+{
+  "run_info": {
+    "source": "independent full-view MVS train-only; no official CPS initial weights",
+    "args": {
+      "name": "stage4_fullres_190k_512_7k",
+      "points": 190000,
+      "steps": 7000,
+      "patch": 512,
+      "batch": 4,
+      "warmup": 250,
+      "checkpoint_every": 100,
+      "resume_every": 250,
+      "opacity_init": 0.3,
+      "ssim": 0.2,
+      "lr_color": 0.005,
+      "lr_opacity": 0.002,
+      "lr_mu": 0.00012,
+      "lr_cov": 0.0003,
+      "lr_vel": 0.00018,
+      "lr_time": 0.0003,
+      "pilot": false,
+      "band_growth": true
+    },
+    "N": 190000,
+    "static": 95000,
+    "dynamic": 95000,
+    "train_images": 6000,
+    "holdout": "cam00 never loaded by trainer",
+    "resolution": [
+      1352,
+      1014
+    ],
+    "sample_pixels_per_step": 1048576,
+    "full4view_pixels": 5483712,
+    "internal_val": [
+      [
+        0,
+        255
+      ],
+      [
+        1,
+        213
+      ],
+      [
+        2,
+        139
+      ],
+      [
+        3,
+        240
+      ],
+      [
+        4,
+        137
+      ],
+      [
+        5,
+        97
+      ],
+      [
+        6,
+        257
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        8,
+        227
+      ],
+      [
+        9,
+        138
+      ],
+      [
+        10,
+        94
+      ],
+      [
+        11,
+        203
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        24
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        15,
+        115
+      ],
+      [
+        16,
+        69
+      ],
+      [
+        17,
+        140
+      ],
+      [
+        18,
+        247
+      ],
+      [
+        19,
+        99
+      ]
+    ],
+    "internal_probe_val": [
+      [
+        0,
+        250
+      ],
+      [
+        1,
+        294
+      ],
+      [
+        2,
+        138
+      ],
+      [
+        3,
+        262
+      ],
+      [
+        4,
+        210
+      ],
+      [
+        5,
+        69
+      ],
+      [
+        6,
+        54
+      ],
+      [
+        7,
+        100
+      ],
+      [
+        8,
+        215
+      ],
+      [
+        9,
+        104
+      ],
+      [
+        10,
+        284
+      ],
+      [
+        11,
+        114
+      ],
+      [
+        12,
+        207
+      ],
+      [
+        13,
+        191
+      ],
+      [
+        14,
+        240
+      ],
+      [
+        15,
+        290
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        17,
+        171
+      ],
+      [
+        18,
+        222
+      ],
+      [
+        19,
+        46
+      ]
+    ],
+    "torch": "2.15.0+rocm10.2.0",
+    "hip": "7.17.26434"
+  },
+  "curves": [
+    {
+      "step": 0,
+      "psnr": 20.914741456016646,
+      "mse": 0.00928935648407787
+    },
+    {
+      "step": 100,
+      "psnr": 21.462745801375387,
+      "mse": 0.008400854212231934
+    },
+    {
+      "step": 200,
+      "psnr": 21.7210147241262,
+      "mse": 0.008015769359190017
+    },
+    {
+      "step": 300,
+      "psnr": 22.199197045458725,
+      "mse": 0.0073387670330703255
+    },
+    {
+      "step": 400,
+      "psnr": 22.90227157027955,
+      "mse": 0.006458918913267553
+    },
+    {
+      "step": 500,
+      "psnr": 23.454862362593325,
+      "mse": 0.0058547087712213395
+    },
+    {
+      "step": 600,
+      "psnr": 23.986528822317467,
+      "mse": 0.005337482230970636
+    },
+    {
+      "step": 700,
+      "psnr": 24.41165994146244,
+      "mse": 0.004962772090220824
+    },
+    {
+      "step": 800,
+      "psnr": 24.73402510956217,
+      "mse": 0.004711409530136735
+    },
+    {
+      "step": 900,
+      "psnr": 25.023005051895893,
+      "mse": 0.004489220411051065
+    },
+    {
+      "step": 1000,
+      "psnr": 25.25393392245699,
+      "mse": 0.004305798647692427
+    },
+    {
+      "step": 1100,
+      "psnr": 25.440136082784427,
+      "mse": 0.004163293587043882
+    },
+    {
+      "step": 1200,
+      "psnr": 25.661410870732265,
+      "mse": 0.0040168817562516775
+    },
+    {
+      "step": 1300,
+      "psnr": 25.839364699345868,
+      "mse": 0.0038946606509853154
+    },
+    {
+      "step": 1400,
+      "psnr": 26.03094221732477,
+      "mse": 0.003792274376610294
+    },
+    {
+      "step": 1500,
+      "psnr": 26.11072642980368,
+      "mse": 0.003716305521083996
+    },
+    {
+      "step": 1600,
+      "psnr": 26.31234720239734,
+      "mse": 0.0036142408614978196
+    },
+    {
+      "step": 1700,
+      "psnr": 26.371156944642383,
+      "mse": 0.003558972483733669
+    },
+    {
+      "step": 1800,
+      "psnr": 26.47359099787235,
+      "mse": 0.0035003761178813873
+    },
+    {
+      "step": 1900,
+      "psnr": 26.605914764154214,
+      "mse": 0.003438721862039529
+    },
+    {
+      "step": 2000,
+      "psnr": 26.728423392723574,
+      "mse": 0.0033820430689956993
+    },
+    {
+      "step": 2100,
+      "psnr": 26.818108815696753,
+      "mse": 0.0033341762056807054
+    },
+    {
+      "step": 2200,
+      "psnr": 26.881543492983155,
+      "mse": 0.0033002182171912864
+    },
+    {
+      "step": 2300,
+      "psnr": 26.964322717840172,
+      "mse": 0.003263088210951537
+    },
+    {
+      "step": 2400,
+      "psnr": 27.054911159167762,
+      "mse": 0.003210697942995466
+    },
+    {
+      "step": 2500,
+      "psnr": 27.10600443433662,
+      "mse": 0.003193532943259925
+    },
+    {
+      "step": 2600,
+      "psnr": 27.12018123640749,
+      "mse": 0.003179548689513467
+    },
+    {
+      "step": 2700,
+      "psnr": 27.205676588946744,
+      "mse": 0.003137608803808689
+    },
+    {
+      "step": 2800,
+      "psnr": 27.242370005892145,
+      "mse": 0.003116714340285398
+    },
+    {
+      "step": 2900,
+      "psnr": 27.29113035329082,
+      "mse": 0.0030879026802722366
+    },
+    {
+      "step": 3000,
+      "psnr": 27.30739691684581,
+      "mse": 0.0030794459366006778
+    },
+    {
+      "step": 3100,
+      "psnr": 27.394353826858605,
+      "mse": 0.0030486038303934038
+    },
+    {
+      "step": 3200,
+      "psnr": 27.47728854097972,
+      "mse": 0.0030244215566199275
+    },
+    {
+      "step": 3300,
+      "psnr": 27.512855747576772,
+      "mse": 0.0030004497239133343
+    },
+    {
+      "step": 3400,
+      "psnr": 27.582814658052257,
+      "mse": 0.002968538488494232
+    },
+    {
+      "step": 3500,
+      "psnr": 27.593517398059323,
+      "mse": 0.002957423040061258
+    },
+    {
+      "step": 3600,
+      "psnr": 27.656864261747778,
+      "mse": 0.002928413954214193
+    },
+    {
+      "step": 3700,
+      "psnr": 27.69360337549697,
+      "mse": 0.0029165922576794403
+    },
+    {
+      "step": 3800,
+      "psnr": 27.741811812443906,
+      "mse": 0.00290020355314482
+    },
+    {
+      "step": 3900,
+      "psnr": 27.76840861865271,
+      "mse": 0.002887590098544024
+    },
+    {
+      "step": 4000,
+      "psnr": 27.76536695251638,
+      "mse": 0.002879799061338417
+    },
+    {
+      "step": 4100,
+      "psnr": 27.844409774877107,
+      "mse": 0.0028543086344143377
+    },
+    {
+      "step": 4200,
+      "psnr": 27.844681993411815,
+      "mse": 0.00284387671854347
+    },
+    {
+      "step": 4300,
+      "psnr": 27.816930567657657,
+      "mse": 0.002847809766535647
+    },
+    {
+      "step": 4400,
+      "psnr": 27.900509763244848,
+      "mse": 0.002813656866783276
+    },
+    {
+      "step": 4500,
+      "psnr": 27.90488497148919,
+      "mse": 0.002809540630551055
+    },
+    {
+      "step": 4600,
+      "psnr": 27.92675657415456,
+      "mse": 0.0027933697332628072
+    },
+    {
+      "step": 4700,
+      "psnr": 27.963583739121837,
+      "mse": 0.0027799343748483806
+    },
+    {
+      "step": 4800,
+      "psnr": 28.02373594015746,
+      "mse": 0.0027576046588364987
+    },
+    {
+      "step": 4900,
+      "psnr": 28.02179040639904,
+      "mse": 0.0027509511419339105
+    },
+    {
+      "step": 5000,
+      "psnr": 28.058150692428576,
+      "mse": 0.002740133641054854
+    },
+    {
+      "step": 5100,
+      "psnr": 28.10153267683255,
+      "mse": 0.0027268679172266276
+    },
+    {
+      "step": 5200,
+      "psnr": 28.098102658190538,
+      "mse": 0.0027195237315027045
+    },
+    {
+      "step": 5300,
+      "psnr": 28.17025413780966,
+      "mse": 0.0026962031319271774
+    },
+    {
+      "step": 5400,
+      "psnr": 28.173891308101723,
+      "mse": 0.0026946571713779123
+    },
+    {
+      "step": 5500,
+      "psnr": 28.23057813978998,
+      "mse": 0.002671507972991094
+    },
+    {
+      "step": 5600,
+      "psnr": 28.2812094109312,
+      "mse": 0.0026602804166032
+    },
+    {
+      "step": 5700,
+      "psnr": 28.29604680741961,
+      "mse": 0.002648116127238609
+    },
+    {
+      "step": 5800,
+      "psnr": 28.29275163655017,
+      "mse": 0.002646754911984317
+    },
+    {
+      "step": 5900,
+      "psnr": 28.30599860858979,
+      "mse": 0.0026407623634440826
+    },
+    {
+      "step": 6000,
+      "psnr": 28.3022514509179,
+      "mse": 0.002640483475988731
+    },
+    {
+      "step": 6100,
+      "psnr": 28.325327842654907,
+      "mse": 0.002629398897988722
+    },
+    {
+      "step": 6200,
+      "psnr": 28.383954825106077,
+      "mse": 0.002607677679043263
+    },
+    {
+      "step": 6300,
+      "psnr": 28.37409121741814,
+      "mse": 0.002601434270036407
+    },
+    {
+      "step": 6400,
+      "psnr": 28.383995352414296,
+      "mse": 0.002594326276448555
+    },
+    {
+      "step": 6500,
+      "psnr": 28.40286450728101,
+      "mse": 0.002589625128894113
+    },
+    {
+      "step": 6600,
+      "psnr": 28.429817142255445,
+      "mse": 0.0025805710116401314
+    },
+    {
+      "step": 6700,
+      "psnr": 28.444356341805708,
+      "mse": 0.002569959335960448
+    },
+    {
+      "step": 6800,
+      "psnr": 28.436869510734162,
+      "mse": 0.002568782400339842
+    },
+    {
+      "step": 6900,
+      "psnr": 28.490192527105116,
+      "mse": 0.002555890867370181
+    },
+    {
+      "step": 7000,
+      "psnr": 28.505869815988962,
+      "mse": 0.00255368267535232
+    }
+  ],
+  "best": {
+    "step": 7000,
+    "psnr": 28.505869815988962,
+    "mse": 0.00255368267535232
+  },
+  "events": [
+    {
+      "step": 800,
+      "band": 1,
+      "candidates": 8,
+      "accepted": false,
+      "check_before": 0.04106637369841337,
+      "check_after": 0.04106637369841337,
+      "audit_before": 0.05038394406437874,
+      "audit_after": 0.05038394406437874,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 1200,
+      "band": 1,
+      "candidates": 176,
+      "accepted": false,
+      "check_before": 0.024908130522817373,
+      "check_after": 0.024908130522817373,
+      "audit_before": 0.06853980477899313,
+      "audit_after": 0.06853980477899313,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 1600,
+      "band": 1,
+      "candidates": 711,
+      "accepted": false,
+      "check_before": 0.04280501324683428,
+      "check_after": 0.04285269696265459,
+      "audit_before": 0.04631337895989418,
+      "audit_after": 0.04631337895989418,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 2000,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 2400,
+      "band": 1,
+      "candidates": 594,
+      "accepted": false,
+      "check_before": 0.04654976911842823,
+      "check_after": 0.046547144651412964,
+      "audit_before": 0.020883329678326845,
+      "audit_after": 0.020887410268187523,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 2800,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 3200,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 3600,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 4000,
+      "band": 1,
+      "candidates": 12,
+      "accepted": false,
+      "check_before": 0.02954861894249916,
+      "check_after": 0.02954861894249916,
+      "audit_before": 0.0565809765830636,
+      "audit_after": 0.0565809765830636,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 4400,
+      "band": 1,
+      "candidates": 419,
+      "accepted": false,
+      "check_before": 0.029386980924755335,
+      "check_after": 0.029386980924755335,
+      "audit_before": 0.044316111132502556,
+      "audit_after": 0.044316111132502556,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 4800,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 5200,
+      "band": 1,
+      "candidates": 159,
+      "accepted": false,
+      "check_before": 0.033666678704321384,
+      "check_after": 0.033666678704321384,
+      "audit_before": 0.04060265468433499,
+      "audit_after": 0.04060265468433499,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 5600,
+      "band": 1,
+      "accepted": false,
+      "reason": "no cross-observation agreement"
+    },
+    {
+      "step": 6000,
+      "band": 1,
+      "candidates": 4,
+      "accepted": false,
+      "check_before": 0.02522990759462118,
+      "check_after": 0.02522990759462118,
+      "audit_before": 0.035910045728087425,
+      "audit_after": 0.035910464823246,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 6400,
+      "band": 1,
+      "candidates": 7,
+      "accepted": false,
+      "check_before": 0.02727764332666993,
+      "check_after": 0.02727764332666993,
+      "audit_before": 0.025157446041703224,
+      "audit_after": 0.025157446041703224,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    },
+    {
+      "step": 6800,
+      "band": 1,
+      "candidates": 3,
+      "accepted": false,
+      "check_before": 0.024209036957472563,
+      "check_after": 0.024209361523389816,
+      "audit_before": 0.02902625547721982,
+      "audit_after": 0.02902625547721982,
+      "radius": 0.015,
+      "probe_views": 6,
+      "check_views": 4,
+      "audit_views": 4,
+      "patch": 128,
+      "selection": "training-only disjoint deterministic salts"
+    }
+  ],
+  "median_step_seconds": 0.6104707000777125,
+  "training_seconds": 4409.935805699788,
+  "seen_train_observations_this_run": 5923,
+  "sampled_main_training_pixels_this_run": 7340032000
+}

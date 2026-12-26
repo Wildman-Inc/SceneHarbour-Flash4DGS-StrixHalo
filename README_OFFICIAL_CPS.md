@@ -10,7 +10,7 @@ Windows, AMD Ryzen AI Max+ 395, Radeon 8060S gfx1151, PyTorch 2.15.0+rocm10.2.0 
 ## Data preparation (local NC research only)
 1. Obtain Meta Neural 3D Video scene files from https://github.com/facebookresearch/Neural_3D_Video/releases/tag/v1.0. Place sear_steak.zip under research_data_neu3d/; the following downloader obtains both official numeric model files and Coffee Martini scene zip. Never execute downloaded .pt files.
 2. Run numeric downloader and explicit-name extraction:
-   
+
        python official_cps_download.py
        python official_cps_extract.py sear_steak
        python official_cps_extract.py coffee_martini
@@ -20,7 +20,7 @@ The downloader verifies official SHA256 LFS object IDs for both CPS NPZ files. I
 
 ## Build
 Use hipcc in the project directory:
-   
+
     hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_official_cps.hip -o rdna_official_cps_ref.dll
     hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_official_cps_v2.hip -o rdna_official_cps_v2.dll
     hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_official_cps_opt.hip -o rdna_official_cps_opt.dll
@@ -31,7 +31,7 @@ Each generated HIP source is included; the construction scripts document increme
 
 ## Benchmark (official fixed protocol)
 Execute without any competing GPU workload:
-   
+
     python -u official_cps_benchmark.py sear_steak --label baseline_v2
     python -u official_cps_benchmark.py coffee_martini --label baseline_v2
     python -u official_cps_tune.py sear_steak

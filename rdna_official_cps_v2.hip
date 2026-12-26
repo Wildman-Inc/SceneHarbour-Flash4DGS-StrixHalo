@@ -331,4 +331,3 @@ extern "C" __declspec(dllexport) int rdna_compose_packed(void* proj,const uint64
   else hipLaunchKernelGGL((compose_packed<8>),dim3(tx,ty),dim3(8,8),0,s,(Proj*)proj,sorted,starts,h,w,out);
   return (int)hipGetLastError();
 }
-
