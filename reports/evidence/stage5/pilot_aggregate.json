@@ -1,0 +1,39 @@
+{
+  "run_info": {
+    "source": "self-trained Stage4 MVS checkpoint; no official weights; cam00 never loaded",
+    "resolution": [
+      1352,
+      1014
+    ],
+    "N": 190000
+  },
+  "curves": [
+    {
+      "step": 0,
+      "psnr": 28.494546651429552,
+      "mse": 0.0025717709359014407
+    },
+    {
+      "step": 100,
+      "psnr": 28.525997317187546,
+      "mse": 0.0025465160302701405
+    },
+    {
+      "step": 200,
+      "psnr": 28.74779591207846,
+      "mse": 0.002482508253888227
+    }
+  ],
+  "best": {
+    "step": 200,
+    "psnr": 28.74779591207846,
+    "mse": 0.002482508253888227
+  },
+  "events": [
+    {
+      "step": 0,
+      "action": "zero-init first angular band; train-only checkpoint selection"
+    }
+  ],
+  "training_seconds": 139.4066469001118
+}

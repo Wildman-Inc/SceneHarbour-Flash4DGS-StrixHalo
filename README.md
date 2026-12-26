@@ -156,3 +156,8 @@ The Git history was reconstructed from the original and Stage 2 source archives 
 ## 日本語概要
 
 SceneHarbourの試験プロジェクトとして、Flash4DGS論文の数式を参考にAMD Strix Halo向け独立実装を公開します。法的な意味でのクリーンルーム実装ではありません。論文の著者実装・学習済みモデルは使用していません。合成60万点・1352×1014で525.9fps、非商用データセットSear Steakの粗い12,288点モデルを1014×1014で描画して599.2fpsを実測しました（112×112学習、未学習cam00でPSNR20.84dB）。論文と同等の品質・条件の結果ではありません。高解像度・高密度化と学習安定化を継続します。元データや派生モデルは一切配布せず、研究コード・再現手順・集計測定結果のみ公開します。
+
+
+## Stage 5: full-resolution independent refinement
+
+Sear Steak 1352×1014, all 300 held-out frames: 32.4392 dB / 364.41 GPU FPS / 343.68 synchronous E2E FPS. Stage 4 improved by 1.5590 dB; 1.6907 dB remains to the independently rendered official checkpoint, with a throughput regression. See [Stage 5 reproducibility](README_STAGE5.md), [Japanese results](RESULTS_STAGE5_JA.md), and [aggregate evidence](reports/evidence/stage5/). No noncommercial data or derived models are distributed.
