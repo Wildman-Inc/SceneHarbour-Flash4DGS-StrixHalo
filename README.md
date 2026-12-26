@@ -24,14 +24,14 @@ All rows above pass the renderer parity gate; the same checkpoint's 224-square h
 
 [Detailed before/after report (JP)](RESULTS_ROCM10_2_JA.md) and [raw numerical benchmark records](reports/evidence/stage3/). Historical Stage 1 and 2 results below are retained unchanged. To reproduce the new graph/mode tests after following the Stage 3 training recipe, rebuild using the official SDK, then run:
 
-\`\`\`powershell
+```powershell
 New-Item -ItemType Directory -Force rocm_upgrade_10_2
 .\build.ps1
 python -u stage3_evaluate.py stage3_pruned_14336_cost6
 python -u stage3_mode_tuning_10.py
 python -u stage3_graph_10.py
 python -u stage3_graph_tuned_10.py
-\`\`\`
+```
 
 ## Historical Stage 2 headline measurements
 
