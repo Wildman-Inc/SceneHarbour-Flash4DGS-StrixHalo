@@ -171,3 +171,8 @@ Sear Steak native 1352×1014, 300 held-out frames: 32.6011 dB / 365.45 GPU FPS /
 ## Stage 7: independent spatiotemporal densification
 
 Sear Steak 1352×1014, 300 held-out frames: 32.6836 dB / 324.80 GPU FPS / 310.53 synchronous E2E FPS. Stage 4 quality gap reduced by 55.5%, remaining 1.4462 dB; marginal quality gain with throughput regression. See [Stage 7 recipe](README_STAGE7.md), [Japanese results](RESULTS_STAGE7_JA.md), [aggregate evidence](reports/evidence/stage7/).
+
+
+## Stages 8–9: generalization and compaction
+
+Coverage/MSE refinement improves internal validation but regresses cam00; 32.5006 dB / 320.69 GPU FPS / 304.25 E2E FPS. None of the tested compactions or alternative render modes met both train-side quality and repeatable throughput gates. See [reproduction](README_STAGE8_9.md), [Japanese results](RESULTS_STAGE8_9_JA.md), [Stage 8](reports/evidence/stage8/), [Stage 9](reports/evidence/stage9/).
