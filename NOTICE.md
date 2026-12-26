@@ -1,0 +1,3 @@
+# Publication and provenance
+
+SceneHarbour research experiment by Wildman Inc. Source is publicly inspectable; no new license or commercial-use permission is granted by this publication. No original Flash4DGS source or weights are distributed. The underlying research, third-party dependencies and their respective terms remain separate. The Neural 3D Video research footage used for evaluation is CC BY-NC 4.0; neither the footage, converted frames, calibration files, nor derived model checkpoints are part of this repository. Obtain authorized data directly from its rights holder and follow its license. Formal legal clean-room separation, patent review and dependency-license audit have not been performed.
