@@ -155,12 +155,24 @@ def run(args):
     sync=lambda: torch.cuda.synchronize() if dev.type=='cuda' else None
     device_info=str(torch.cuda.get_device_properties(0)) if dev.type=='cuda' else 'CPU'
     print(device_info,flush=True)
-    datafile=ROOT/('data' if args.res==48 else 'data_'+str(args.res))/'views.npz'
+    datafile=ROOT/getattr(args,'dataset',None) if getattr(args,'dataset',None) else ROOT/('data' if args.res==48 else 'data_'+str(args.res))/'views.npz'
     if not datafile.exists() or args.regenerate: arrays=make_data(args.res)
     else:
         z=np.load(datafile);arrays=(z['images'],z['camera'],z['rot'],z['time'],z['train'])
         if arrays[0].shape[1]!=args.res:raise RuntimeError('Resolution mismatch: use --regenerate')
-    frames,C,R,T,tags=arrays; init=init_from_masks(*arrays,args.points)
+    frames,C,R,T,tags=arrays
+    focal=np.full(len(T),2.45,np.float32)
+    if getattr(args,'dataset',None):
+        z=np.load(datafile)
+        focal=z['focal'] if z['focal'].ndim else np.full(len(T),float(z['focal']),np.float32)
+        pts,mt,clr=z['init_mu'],z['init_mt'],z['init_color']
+        rng=np.random.default_rng(14);groups=np.unique(mt[:,0]);picked=[]
+        for i,t in enumerate(groups):
+            gs=np.flatnonzero(np.isclose(mt[:,0],t));count=args.points//len(groups)+(args.points%len(groups) if i==len(groups)-1 else 0)
+            picked.extend(rng.choice(gs,count,replace=len(gs)<count).tolist())
+        init=(pts[picked],mt[picked],clr[picked])
+    else:
+        init=init_from_masks(*arrays,args.points)
     im=torch.tensor(frames,device=dev);ca=torch.tensor(C,device=dev);rot=torch.tensor(R,device=dev);ts=torch.tensor(T,device=dev)
     grid=torch.tensor(pixel_grid(args.res),device=dev);train=np.flatnonzero(tags);test=np.flatnonzero(~tags)
     if args.prune_indices:
@@ -168,17 +180,30 @@ def run(args):
         assert len(kept)>=12 and set(kept).issubset(set(train))
         train=kept
     out=ROOT/'outputs'/args.name;out.mkdir(parents=True,exist_ok=True)
-    def render(m,i,**kw):return m.render(ca[i],rot[i],ts[i],grid,2.45,**kw)
+    def render(m,i,**kw):return m.render(ca[i],rot[i],ts[i],grid,float(focal[i]),**kw)
     def eval_loss(m,inds,**kw):return torch.stack([loss(render(m,int(i),**kw),im[int(i)]) for i in inds]).mean()
     rng=np.random.default_rng(427)
     # Identical optimization sequence for both variants; hold-out cameras never used in allocation.
-    schedule=rng.choice(train,args.steps,replace=True)
+    schedule=(np.concatenate([rng.permutation(train) for _ in range((args.steps+len(train)-1)//len(train))])[:args.steps] if args.cover_all_views else rng.choice(train,args.steps,replace=True))
     results={}
     for dense in ([False,True] if args.compare else [False]):
         mode='uniform' if dense else 'verified'; torch.manual_seed(10)
-        m=Model(init,dev,dense and not args.uniform_progressive)
-        if getattr(args,'initial_sigma',None):
+        if getattr(args,'sparse',False):
+            from sparse_train import SparseModel
+            m=SparseModel(init,dev,dense and not args.uniform_progressive,tile=16,chunk=getattr(args,'sparse_chunk',8))
+        else:m=Model(init,dev,dense and not args.uniform_progressive)
+        if getattr(args,'dataset',None) and 'init_sigma' in z.files and args.use_init_sigma:
+            with torch.no_grad():m.ls.copy_(torch.as_tensor(np.log(z['init_sigma'][picked]),device=dev)[:,None].expand(-1,3))
+        elif getattr(args,'initial_sigma',None):
             with torch.no_grad():m.ls.fill_(math.log(args.initial_sigma))
+        with torch.no_grad():
+            if args.opacity_init is not None:m.opacity.fill_(args.opacity_init)
+            if args.temporal_sigma is not None:m.lt.fill_(math.log(args.temporal_sigma))
+            valinds=np.random.default_rng(501).choice(train,min(6,len(train)),replace=False)
+            initial=float(eval_loss(m,valinds))
+            best_loss=initial;best_state={k:v.detach().clone() for k,v in m.state_dict().items()}
+            initial_psnr=float(np.mean([-10*np.log10(max(float((render(m,int(q))-im[int(q)]).square().mean()),1e-12)) for q in valinds]))
+            print('INIT internal train loss',initial,'PSNR',initial_psnr,flush=True)
         opt=torch.optim.Adam([{'params':[m.mu,m.vel,m.mt],'lr':args.geom_lr},{'params':[m.ls,m.lt,m.off,m.opacity],'lr':args.geom_lr},{'params':[m.beta],'lr':args.color_lr}])
         events=[]; attempts=np.zeros(5,int)
         start=time.perf_counter();sync()
@@ -192,7 +217,13 @@ def run(args):
             if getattr(args,'fg_weight',0):
                 fg=(im[int(i)]-torch.as_tensor(BG,device=dev)).square().sum(-1)>.004
                 L=L+args.fg_weight*((pred-im[int(i)]).abs()*fg[...,None]).sum()/(fg.sum().clamp_min(1)*3)
-            L.backward();opt.step()
+            L.backward()
+            if step<=args.freeze_geometry:
+                for par in (m.mu,m.vel,m.mt,m.ls,m.lt,m.off):par.grad=None
+            torch.nn.utils.clip_grad_norm_(m.parameters(),1.0)
+            opt.step()
+            if args.clamp_dc:
+                with torch.no_grad():m.beta[:,0].clamp_(-.5/.2820947918,.5/.2820947918)
             with torch.no_grad():
                 m.mt.clamp_(-.3,1.3);m.ls.clamp_(-4.4,-.2);m.lt.clamp_(-3.0,.5);m.off.clamp_(-.4,.4);m.vel.clamp_(-2,2)
             if not dense and step>=args.grow_start and step%args.grow_every==0:
@@ -225,7 +256,14 @@ def run(args):
                         ev=dict(step=step,band=j,candidates=int(sel.sum()),accepted=bool(accept),check_before=oldR,check_after=newR,audit_before=oldV,audit_after=newV,
                                 probe=W.tolist(),check=Rset.tolist(),audit=V.tolist());events.append(ev)
                     print(mode,'gate',ev,flush=True)
+            if args.keep_best and (step%50==0 or step==args.steps):
+                with torch.no_grad():
+                    score=float(eval_loss(m,valinds))
+                    print('internal train checkpoint',step,score,flush=True)
+                    if score<best_loss:
+                        best_loss=score;best_state={k:v.detach().clone() for k,v in m.state_dict().items()}
             if step%20==0 or step==1:print(mode,step,'loss',float(L.detach()),'levels',torch.bincount(m.levels,minlength=6).tolist(),flush=True)
+        if args.keep_best:m.load_state_dict(best_state)
         sync();train_s=time.perf_counter()-start
         with torch.no_grad():
             mse=[];parity=[];preds=[]
@@ -257,11 +295,11 @@ def run(args):
             for k,i in enumerate(test):
                 pi=Image.fromarray(np.uint8(preds[k]*255));gi=Image.fromarray(np.uint8(frames[i]*255))
                 pi.save(out/f'{mode}_heldout_{k:02d}.png');gif.append(pi.resize((args.res*5,args.res*5),Image.Resampling.NEAREST));gtgif.append(gi)
-            gif[:8][0].save(out/f'{mode}_heldout.gif',save_all=True,append_images=gif[1:8],duration=115,loop=0)
+            gif[0].save(out/f'{mode}_heldout.gif',save_all=True,append_images=gif[1:min(16,len(gif))],duration=115,loop=0)
             panel=Image.new('RGB',(args.res*8,args.res*2))
             for k in range(8):panel.paste(gtgif[k],(k*args.res,0));panel.paste(Image.fromarray(np.uint8(preds[k]*255)),(k*args.res,args.res))
             panel.resize((args.res*16,args.res*4),Image.Resampling.NEAREST).save(out/f'{mode}_comparison.png')
-            res=dict(variant=mode,device=device_info,hip=torch.version.hip,torch=torch.__version__,nprims=len(levels),resolution=args.res,train_views=len(train),test_views=len(test),steps=args.steps,seconds=train_s,
+            res=dict(variant=mode,device=device_info,hip=torch.version.hip,torch=torch.__version__,nprims=len(levels),resolution=args.res,train_views=len(train),test_views=len(test),steps=args.steps,unique_train_observations=len(np.unique(schedule)),seconds=train_s,initial_internal_train_PSNR=initial_psnr,best_internal_train_loss=best_loss,
                      mean_PSNR_dB=float(np.mean(-10*np.log10(np.maximum(np.array(mse),1e-12)))),mean_MSE=float(np.mean(mse)),level_counts=np.bincount(levels,minlength=6).tolist(),
                      active_non_dc_fraction=float((counts-1).mean()/47),coefficient_rows=int(sum(counts)),dense_rows=len(levels)*48,checkpoint_bytes=export.stat().st_size,
                      compact_render_fps=1/frametimes[1],dense_eval_fps=1/frametimes[0],compact_dense_max_delta=max(parity),reload_max_delta=reload_error,events=events)
@@ -269,5 +307,5 @@ def run(args):
             (out/'metrics.json').write_text(json.dumps(results,indent=2),encoding='utf-8')
             print('RESULT',json.dumps({k:v for k,v in res.items() if k!='events'}),flush=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--device',choices=['gpu','cpu'],default='gpu');ap.add_argument('--res',type=int,default=48);ap.add_argument('--points',type=int,default=96);ap.add_argument('--steps',type=int,default=240);ap.add_argument('--grow-start',type=int,default=40);ap.add_argument('--grow-every',type=int,default=20);ap.add_argument('--radius',type=float,default=.05);ap.add_argument('--margin',type=float,default=1e-4);ap.add_argument('--name',default='rdna35');ap.add_argument('--compare',action='store_true');ap.add_argument('--regenerate',action='store_true');ap.add_argument('--uniform-progressive',action='store_true');ap.add_argument('--prune-indices');ap.add_argument('--geom-lr',type=float,default=.008);ap.add_argument('--color-lr',type=float,default=.02);ap.add_argument('--initial-sigma',type=float);ap.add_argument('--fg-weight',type=float,default=0)
+    ap=argparse.ArgumentParser();ap.add_argument('--device',choices=['gpu','cpu'],default='gpu');ap.add_argument('--res',type=int,default=48);ap.add_argument('--points',type=int,default=96);ap.add_argument('--steps',type=int,default=240);ap.add_argument('--grow-start',type=int,default=40);ap.add_argument('--grow-every',type=int,default=20);ap.add_argument('--radius',type=float,default=.05);ap.add_argument('--margin',type=float,default=1e-4);ap.add_argument('--name',default='rdna35');ap.add_argument('--compare',action='store_true');ap.add_argument('--regenerate',action='store_true');ap.add_argument('--uniform-progressive',action='store_true');ap.add_argument('--prune-indices');ap.add_argument('--geom-lr',type=float,default=.008);ap.add_argument('--color-lr',type=float,default=.02);ap.add_argument('--dataset');ap.add_argument('--sparse',action='store_true');ap.add_argument('--sparse-chunk',type=int,default=8);ap.add_argument('--initial-sigma',type=float);ap.add_argument('--fg-weight',type=float,default=0);ap.add_argument('--use-init-sigma',action='store_true');ap.add_argument('--opacity-init',type=float);ap.add_argument('--temporal-sigma',type=float);ap.add_argument('--freeze-geometry',type=int,default=0);ap.add_argument('--keep-best',action='store_true');ap.add_argument('--clamp-dc',action='store_true');ap.add_argument('--cover-all-views',action='store_true')
     run(ap.parse_args())

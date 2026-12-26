@@ -1,0 +1,48 @@
+{
+  "dataset": "Neural 3D Video Sear Steak",
+  "source": "https://github.com/facebookresearch/Neural_3D_Video/releases/tag/v1.0",
+  "license": "CC-BY-NC-4.0, research evaluation only",
+  "official_asset_bytes": 1188520069,
+  "original_resolution": [
+    2704,
+    2028
+  ],
+  "selected_camera_ids": [
+    "cam00",
+    "cam01",
+    "cam03",
+    "cam04",
+    "cam06",
+    "cam08",
+    "cam10",
+    "cam11",
+    "cam13",
+    "cam15",
+    "cam17",
+    "cam18",
+    "cam20"
+  ],
+  "holdout": "cam00",
+  "frame_indices": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+  ],
+  "processed_res": 112,
+  "center_crop": true,
+  "original_frame_rate": 30,
+  "triangulated_points": 5992,
+  "normalized_focal_range": [
+    1.4419381318454427,
+    1.4419381318454427
+  ]
+}

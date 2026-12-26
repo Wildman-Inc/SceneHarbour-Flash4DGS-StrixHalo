@@ -1,0 +1,64 @@
+{
+  "verified": {
+    "variant": "verified",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 6144,
+    "resolution": 112,
+    "train_views": 144,
+    "test_views": 12,
+    "steps": 450,
+    "seconds": 33.158763400046155,
+    "initial_internal_train_PSNR": 14.270326012906736,
+    "best_internal_train_loss": 0.247170090675354,
+    "mean_PSNR_dB": 21.34288219982234,
+    "mean_MSE": 0.007346773985773325,
+    "level_counts": [
+      6144,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "active_non_dc_fraction": 0.0,
+    "coefficient_rows": 6144,
+    "dense_rows": 294912,
+    "checkpoint_bytes": 475862,
+    "compact_render_fps": 51.952246347186836,
+    "dense_eval_fps": 53.805446227379946,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 4.172325134277344e-07,
+    "events": [
+      {
+        "step": 400,
+        "band": 1,
+        "candidates": 4848,
+        "accepted": false,
+        "check_before": 0.2506917715072632,
+        "check_after": 0.2509252429008484,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          56,
+          59,
+          80,
+          67,
+          151,
+          153,
+          147,
+          78
+        ],
+        "check": [
+          66,
+          92
+        ],
+        "audit": [
+          93,
+          103
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "verified": {
+    "variant": "verified",
+    "device": "_CudaDeviceProperties(name='AMD Radeon(TM) 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=81703MB, multi_processor_count=20, pci_bus_id=189, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+    "hip": "7.14.60850",
+    "torch": "2.13.0a0+rocm7.14.0a20260603",
+    "nprims": 12288,
+    "resolution": 112,
+    "train_views": 1200,
+    "test_views": 60,
+    "steps": 1200,
+    "unique_train_observations": 1200,
+    "seconds": 154.46273060003296,
+    "initial_internal_train_PSNR": 16.61181925387453,
+    "best_internal_train_loss": 0.1949937343597412,
+    "mean_PSNR_dB": 20.835805083087173,
+    "mean_MSE": 0.008259287887873749,
+    "level_counts": [
+      12288,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "active_non_dc_fraction": 0.0,
+    "coefficient_rows": 12288,
+    "dense_rows": 589824,
+    "checkpoint_bytes": 948950,
+    "compact_render_fps": 30.830706407686584,
+    "dense_eval_fps": 33.75273829647054,
+    "compact_dense_max_delta": 0.0,
+    "reload_max_delta": 3.5762786865234375e-07,
+    "events": [
+      {
+        "step": 900,
+        "band": 1,
+        "candidates": 9198,
+        "accepted": false,
+        "check_before": 0.2287527620792389,
+        "check_after": 0.22901880741119385,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          431,
+          713,
+          250,
+          939,
+          381,
+          911,
+          944,
+          375
+        ],
+        "check": [
+          543,
+          302
+        ],
+        "audit": [
+          630,
+          363
+        ]
+      },
+      {
+        "step": 1050,
+        "band": 1,
+        "candidates": 8896,
+        "accepted": false,
+        "check_before": 0.22285565733909607,
+        "check_after": 0.2230837643146515,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          727,
+          353,
+          192,
+          892,
+          856,
+          1039,
+          841,
+          1030
+        ],
+        "check": [
+          1090,
+          842
+        ],
+        "audit": [
+          875,
+          969
+        ]
+      },
+      {
+        "step": 1200,
+        "band": 1,
+        "candidates": 8727,
+        "accepted": false,
+        "check_before": 0.2516125738620758,
+        "check_after": 0.2518337368965149,
+        "audit_before": null,
+        "audit_after": null,
+        "probe": [
+          1043,
+          806,
+          389,
+          218,
+          1111,
+          893,
+          383,
+          659
+        ],
+        "check": [
+          986,
+          487
+        ],
+        "audit": [
+          521,
+          433
+        ]
+      }
+    ]
+  }
+}
