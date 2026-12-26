@@ -1,55 +1,107 @@
-# SceneHarbour Flash4DGS-inspired independent implementation (RDNA 3.5)
+# SceneHarbour: Flash4DGS-inspired Strix Halo research
 
-This is an **experimental, independently written implementation from the published mathematical description**, not the original authors' code, checkpoints, or a drop-in reproduction. No Flash4DGS source or weights were fetched, copied or run. The project uses the published equations and the existing licensed ROCm/PyTorch/rocPRIM tooling. A formal legal clean-room separation, patent review and downstream dependency license audit have not been performed. Do not treat this as a commercial clearance.
+**Independent 4D Gaussian reconstruction and HIP rasterization on AMD Ryzen AI Max+ 395 (Strix Halo / RDNA 3.5).**
+Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour spatial capture research.
 
-## Contents
+> **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not use the authors' source code or pretrained weights. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
-- reconstruct.py: calibrated synthetic multi-view temporal dataset, image-only visual-hull initialization, explicitly conditioned 4D Gaussians, FP32 differentiable reference rasterizer, 4DSH prefix activation with disjoint probe/check/audit samples (equations 1–8), compact prefix NPZ export and reload check. A second objective with foreground emphasis is experimental.
-- rdna_inference.hip (v2): HIP direct and GPU-binned inference; rdna_inference_opt.hip (v3): time culling and polynomial SH; rdna_inference_radix.hip (v4): packed exact tile/depth/id keys, rocPRIM sort, no index gather; rdna_inference_multitile.hip (v5): 32x32 tile / four pixels per thread. gcnArchName gfx1151. Kernels use installed HIP runtime and the Torch stream; no CPU raster fallback.
-- benchmark_rdna.py, stress_rdna.py, packed_rdna.py, multitile_test.py, profile_rdna.py: measured training-model and scalable synthetic inference benchmarks. Separate synthetic stress frame count from training model size.
-- npu_select.py: original fixed INT8 QDQ image-descriptor network and per-camera temporal redundancy selection, AMD XDNA2 VitisAI EP. The paper prunes Gaussians and controls appearance capacity; input-frame pruning is **an additional experiment**, not claimed to reproduce a paper method. Image selection is optional and defaults off.
-- pipeline_overlap.py: simultaneous GPU/NPU vs sequential checks; numerical_regression.py: all prefix bands, exact zero-point probing, holdout accept/reject and HIP parity.
-- make_demo.py: independent reference/novel-view video, no sound. outputs/ contains models, metrics, evidence and demo.
+## Headline measurements
 
-## Local setup
+Measured on MS-S1 Max, Radeon 8060S (gfx1151, wave32), Windows 11, HIP/ROCm 7.14 and PyTorch 2.13.0a0 ROCm. FPS includes projection, pair counting/emission, sorting and rasterization; no display presentation or file I/O. Compare only within each unchanged scene and renderer workload. Three batch median; see the numerical records in [reports/evidence](reports/evidence/).
 
-MS-S1 Max Windows 11, AMD Radeon 8060S gfx1151, Ryzen AI Max+ 395. Existing base environment: %USERPROFILE%\miniforge3\python.exe with PyTorch 2.13.0a0 ROCm 7.14, numpy, Pillow. Existing Ryzen AI 1.8.0 Python environment has ONNX 1.23 and ORT 1.27 VitisAI EP. No GPU/NPU system driver, power/BIOS, or shared dependencies changed.
+| Workload | v5 | v8 | alpha 1e-5 | alpha 5e-5 |
+|---|---:|---:|---:|---:|
+| Synthetic stress: 600,000 points, 1352 × 1014 | 214.9 | 245.5 | 487.0 | **525.9** |
+| Sear Steak full 10 s pilot: 12,288 points, 1014 × 1014 rendering | 250.3 | 315.5 | **517.5** | **599.2** |
 
-The native Windows ABI is a HIP DLL and the Python interface deliberately rejects a missing ROCm GPU. Run in PowerShell under this project directory:
+The 600k workload is synthetic and **not a trained Sear Steak model**. The real-scene pilot uses all 21 cameras (20 training, cam00 held completely out), 300 source frames sampled every 5 frames, **112 × 112 center-cropped training**, 60 held-out observations, mean reconstruction PSNR **20.84 dB**. It is a coarse model, not high-resolution paper-quality reconstruction. The full-sequence training was run for 1200 steps; the model retained the best training-side checkpoint at step 200 because later training was less stable. The previously measured 6,144-point, ~2 s pilot achieved 21.34 dB and 1,140.6 FPS at 1014 × 1014; that smaller pilot is not equivalent to the 10 s workload.
 
-    $gpu = "$HOME\\miniforge3\\python.exe"
-    hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_inference.hip -o rdna_inference_v2.dll
-    hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_inference_opt.hip -o rdna_inference_v3.dll
-    hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_inference_radix.hip -o rdna_inference_v4.dll
-    hipcc -std=c++17 -O3 --offload-arch=gfx1151 -shared rdna_inference_multitile.hip -o rdna_inference_v5.dll
-    & $gpu numerical_regression.py
-    & $gpu reconstruct.py --res 96 --points 384 --steps 600 --geom-lr .003 --color-lr .006 --radius .015 --grow-start 60 --grow-every 20 --compare --uniform-progressive --name tuned_full
-    & $gpu stress_rdna.py --counts 10000 100000 600000 --frames 6
-    & $gpu packed_rdna.py
-    & $gpu multitile_test.py
-    & $gpu profile_rdna.py
-    & $gpu make_demo.py
+### Throughput progression (identical synthetic stress workload)
 
-NPU: use the existing ryzen-ai-1.8.0 environment (do not make it the GPU Python). In a separate PowerShell process:
+| Kernel | FPS | Change |
+|---|---:|---|
+| v2 | 39.8 | baseline |
+| v3 | 101.8 | temporal culling, polynomial SH |
+| v4 | 161.1 | packed radix keys |
+| v5 | 214.9 | 32×32 tiles, four pixels per thread |
+| v6 | rejected | incorrect partial-sort order |
+| v6a | ~218 | full sort, ellipse test, wave32 |
+| v7 | 239.3 | wave-local microtile compaction |
+| v8 | 245.5 | correct OneSweep configuration |
+| alpha 1e-6 | 422.2 | conservative support reduction |
+| alpha 1e-5 | 487.0 | support reduction |
+| alpha 5e-5 | **525.9** | support reduction, passed quality gate |
+| alpha 1e-4 / 3e-4 | rejected | failed quality gate |
 
-    $npuEnv = "$HOME\\miniforge3\\envs\\ryzen-ai-1.8.0"
-    $env:PATH="$npuEnv;$npuEnv\\Library\\bin;$npuEnv\\Scripts;"+$env:PATH
-    & "$npuEnv\\python.exe" npu_select.py --data data_96/views.npz --tag extended --repeat 5 --batch 1
-    # In a clean shell using the base GPU Python:
-    & "$HOME\\miniforge3\\python.exe" pipeline_overlap.py
-    & "$HOME\\miniforge3\\python.exe" pipeline_overlap.py --training --frames 240 --repeat 170
+### RDNA 3.5-specific optimizations and lessons
 
-The script uses the ORT profile to **require VitisAIExecutionProvider nodes**, not just a device name. CPU fallback is allowed for boundary conversion but not accepted as evidence of NPU inference. Batch 8 currently fails numerical parity and is disabled by the quality gate. Only batch 1 accepted. No raw user images or private training data are uploaded. Synthetic frames are created independently by a ray/sphere renderer, not from the fitted Gaussian renderer.
+1. **Temporal visibility / sparse appearance:** skip low-contribution temporal support; evaluate only active SH coefficient prefixes using polynomial basis terms. Keep depth order and front-to-back compositing.
+2. **Packed tile/depth/id keys:** compact 64-bit keys, eliminate separate index gather and use rocPRIM radix sorting. Key packing reserves up to 2^20 primitives and 8192 tiles; current pair budget is 32M. Never assume partial sorting is correct without verifying sorted ordering and output parity.
+3. **32×32 tiles and wave32 microtiles:** each thread evaluates four neighboring pixels; an 8×16 pixel wave-level region improves coherence. Use ballot-based lists to skip Gaussians that do not intersect the microtile, keeping original order. Workgroup LDS structure-of-arrays reduces shared traffic and keeps hot coefficients contiguous.
+4. **Ellipse intersection and incremental math:** use the quadratic ellipse-versus-tile intersection instead of only an axis-aligned rectangle; use incremental q evaluation across adjacent pixels and fast exponential/early termination options. These reduce work but alone do not guarantee a large gain.
+5. **rocPRIM OneSweep:** the default partial radix path was incorrect for the packed representation in the test (v6, max RGB error ~0.5). v6a restored full sort; v8 selected the OneSweep route with merge threshold=0, reducing sort overhead while passing parity.
+6. **Opacity-adaptive support (approximate):** use an effective quadratic cutoff q_max = clamp(-2 log(alpha_cut / peak_alpha), 0, 40). Skip temporally faint Gaussians and shrink ellipse support before tile emission and wave lists. The largest accepted tested threshold was 5e-5. This reduces tile pairs and raster workload; it is **not mathematically identical**. On the 600k stress workload, max RGB difference vs v5 was 0.001728, RMSE 5.56e-5; on the full Sear Steak pilot, max difference 0.000208, RMSE 1.11e-5. 1e-5 is a more conservative option and still exceeded 500 FPS on the real-scene pilot.
+7. **Quality gate before speed claims:** same inputs, reference v5, max absolute RGB difference < 0.5/255 and RMSE < 1e-4; reject failed variants regardless of speed. This is renderer parity, not ground-truth reconstruction PSNR. Use v8 or separately validated thresholds on new scenes. For the smallest rendered images, v5 may be faster due to overhead.
+8. **UMA and XDNA2:** measured copy bandwidth ~210 GB/s, reference theoretical LPDDR5X-8000 256 GB/s. The paper's RTX 4090 result is not directly comparable: different hardware, trained model and workload. Estimate 273 GB/s only as a sensitivity case, not the measured system speed. Fixed INT8 descriptors were verified on real VitisAI EP NPU nodes concurrently with GPU work, but the tested small batch was slower than CPU and contention increased training time ~9.8%. Input-frame pruning degraded image quality in the test; disabled by default. Use NPU for independent, sufficiently large preprocessing batches, not as a presumed acceleration of irregular rasterization/backpropagation.
 
-## Model format
+Detailed results, including rejected branches: [Stage 1 (JP)](RESULTS_JA.md), [Stage 2 (JP)](RESULTS_STAGE2_JA.md).
 
-NPZ is an independent format, not standard 3DGS PLY, Flash4DGS CPS, or a production exchange format. Arrays are mu[N,3], mt[N,1], vel[N,3], ls[N,3] (log diag of conditional Cholesky), off[N,3] (lower off-diag), lt[N,1] (log time sigma), opacity[N,1] (logit), levels[N], offsets[N+1], coefficients[sum(activeRows),3]. Joint 4D covariance is parameterized by conditional 3D covariance plus regression slope and time variance, yielding a positive-definite joint covariance. The five ordered bands use 1,4,9,16,32,48 prefix rows. Packed kernel keys support up to 2^20 primitives and 8192 tiles, and pair count max 32M. The HIP renderer requires scene dimensions and calibrated camera. Use load_model() in benchmark_rdna.py or make_demo.py for reload and render.
+## Build and reproduce
 
-## Scope and next steps
+### Prerequisites
 
-Dense PyTorch training still allocates N x H x W tensors, so the 600k/1352x1014 result is an untrained stress proxy, **not a full N3DV training reproduction**. No author code run, no RTX 4090 on this machine, no VR180 actual footage, no photorealistic claim. NPU consumes shared UMA bandwidth, has overhead, and does not transparently accelerate irregular differentiable rasterization/backprop. Keep exact float rendering and temporal consistency gates on GPU; use CPU/NPU feature inference only on independent preprocessing batches and retain all views unless a held-out quality threshold passes. Need a real multi-camera licensed dataset, scalable tile-local backward gradient accumulation, densification/pruning strategy, validation of actual input image coverage and comparable 4090 benchmark before adoption.
+Windows x64, gfx1151-compatible HIP toolchain including rocPRIM, Python with a ROCm-enabled PyTorch build, NumPy, Pillow and SciPy. Use separate Ryzen AI 1.8 environment with ONNX and ONNX Runtime VitisAI EP for optional NPU experiments. OpenCV and FFmpeg are required only for Sear Steak dataset preparation / preview. No vendor driver is installed or system BIOS/power settings changed by these commands.
 
-References: [Flash4DGS paper](https://arxiv.org/html/2612.30011v1), [original software license](https://github.com/BinCVER/Flash4DGS/blob/main/LICENSE.md), [AMD Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html), [AMD NPU model deployment](https://ryzenai.docs.amd.com/en/1.8/modelrun.html), [NVIDIA Ada architecture whitepaper](https://images.nvidia.com/aem-dam/Solutions/Data-Center/l4/nvidia-ada-gpu-architecture-whitepaper-V2.02.pdf).
+From the repository in PowerShell:
 
+```powershell
+# Compile all HIP variants with the installed HIP compiler; creates local DLLs.
+.\build.ps1
+python numerical_regression.py
+python reconstruct.py --res 96 --points 384 --steps 600 --geom-lr .003 --color-lr .006 --radius .015 --grow-start 60 --grow-every 20 --compare --uniform-progressive --name tuned_full
+python stress_rdna.py --counts 10000 100000 600000 --frames 6
+python packed_rdna.py
+python multitile_test.py
+python profile_rdna.py
+python alpha_test.py
+```
 
-History note: the initial through Stage 2 commits were reconstructed from archived sources; no original Git repository existed. Published metrics are redacted of local paths and device identifiers. All dependencies and datasets are obtained separately.
+Run benchmarks in isolation (no concurrent training). Build output, footage, models, generated frames and caches are ignored. See [Stage 2 run instructions](README_STAGE2.md) for the individual commands and the full 21-camera training recipe.
+
+### Original-paper dataset: noncommercial research only
+
+The Sear Steak sequence is from [Neural 3D Video](https://github.com/facebookresearch/Neural_3D_Video), used in dynamic 4DGS evaluation. The distribution is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Obtain the original `sear_steak.zip` directly from the [official release](https://github.com/facebookresearch/Neural_3D_Video/releases/tag/v1.0), review its terms, verify the archive and extract locally into `research_data_neu3d/sear_steak/`. This repo contains **no noncommercial source footage, calibration files, converted frames, derived checkpoints, or rendered video**. Published material consists of independent source, instructions and aggregate metrics. The dataset evaluation is for noncommercial research, not a commercial product demonstration.
+
+```powershell
+python -m pip install --no-deps --target vendor_cv opencv-python-headless
+python prepare_neu3d.py --res 112 --frames 300 --stride 5 --max-cam 20 --name sear_steak_full
+python dense_neu3d_init.py --name sear_steak_full --anchors 7 --grid 36 --cams 5
+python reconstruct.py --dataset research_data_neu3d/sear_steak_full/views_dense.npz --res 112 --points 12288 --steps 1200 --geom-lr .00008 --color-lr .001 --grow-start 900 --grow-every 150 --radius .004 --name neu3d_sear_steak_full --sparse --sparse-chunk 8 --use-init-sigma --opacity-init 1.3 --temporal-sigma .24 --freeze-geometry 100 --keep-best --clamp-dc --cover-all-views
+python benchmark_real.py neu3d_sear_steak_full sear_steak_full
+python render_neu3d_local.py neu3d_sear_steak_full sear_steak_full
+python make_neu3d_local_video.py neu3d_sear_steak_full sear_steak_full
+```
+
+The independent pipeline uses LLFF pose conversion, SIFT triangulation, depth-completed training-image initialization, time-indexed Gaussians, tiled differentiable rasterization, and an explicit hold-out. It does not fetch author code or checkpoints. The independent NPZ format is not a standard PLY/CPS interchange format.
+
+## Roadmap
+
+- High-resolution and full-aspect-ratio reconstruction; more stable geometric optimization and high-density adaptive point growth/pruning.
+- GPU tile-local backward accumulation; profile register pressure, LDS, occupancy, bandwidth and sorting.
+- Exact matched model/quality/workload comparison on RTX 4090, and AMD discrete GPUs, rather than extrapolated FPS.
+- Keep source footage and derived artifacts local; use separately rights-cleared SceneHarbour footage for commercial evaluation.
+- Continue measuring quality, temporal consistency, throughput and memory with the same split and baseline.
+
+## References and provenance
+
+- Huang, Guoxi et al., **[Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering](https://arxiv.org/abs/2612.30011v1)**, 2026. [Authors' official implementation and weights](https://github.com/BinCVER/Flash4DGS) (reference link only; not used), [their license](https://github.com/BinCVER/Flash4DGS/blob/main/LICENSE.md).
+- Wu, Guanjun et al., **[4D Gaussian Splatting for Real-Time Dynamic Scene Rendering](https://guanjunwu.github.io/4dgs/)**, CVPR 2024. [Official code](https://github.com/hustvl/4DGaussians), reference link only.
+- [Neural 3D Video Synthesis](https://github.com/facebookresearch/Neural_3D_Video), CVPR 2022.
+- [AMD Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo/ryzen-ai-max-plus-395.html), [rocPRIM](https://rocm.docs.amd.com/projects/rocPRIM/en/latest/), [Ryzen AI NPU deployment](https://ryzenai.docs.amd.com/en/1.8/modelrun.html).
+- [NVIDIA Ada architecture whitepaper](https://images.nvidia.com/aem-dam/Solutions/Data-Center/l4/nvidia-ada-gpu-architecture-whitepaper-V2.02.pdf).
+
+The Git history was reconstructed from the original and Stage 2 source archives in logical implementation order because no prior Git repository existed. Original archive snapshots were not available for every intermediate edit; commits are reconstructed milestones, not backdated original commits. Numeric evidence copies omit local paths and hardware identifiers. See [NOTICE](NOTICE.md) for publication and rights boundaries.
+
+## 日本語概要
+
+SceneHarbourの試験プロジェクトとして、Flash4DGS論文の数式を参考にAMD Strix Halo向け独立実装を公開します。法的な意味でのクリーンルーム実装ではありません。論文の著者実装・学習済みモデルは使用していません。合成60万点・1352×1014で525.9fps、非商用データセットSear Steakの粗い12,288点モデルを1014×1014で描画して599.2fpsを実測しました（112×112学習、未学習cam00でPSNR20.84dB）。論文と同等の品質・条件の結果ではありません。高解像度・高密度化と学習安定化を継続します。元データや派生モデルは一切配布せず、研究コード・再現手順・集計測定結果のみ公開します。
