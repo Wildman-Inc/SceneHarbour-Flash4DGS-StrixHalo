@@ -26,3 +26,6 @@ Build-Hip 'rdna_official_cps_indexed.hip' 'rdna_official_cps_indexed.dll'
 
 # Optional fixed-position angular SH cache, separately validated.
 Build-Hip 'rdna_official_cps_cached.hip' 'rdna_official_cps_cached.dll'
+
+# Stage 13 differentiable native full-image raster.
+Build-Hip 'rdna_train_raster.hip' 'rdna_train_raster.dll'

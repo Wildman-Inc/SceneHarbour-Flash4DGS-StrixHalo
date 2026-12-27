@@ -1,0 +1,280 @@
+{
+  "stage13_native_refit": {
+    "train_parity": {
+      "frames": 300,
+      "max_delta": 2.384185791015625e-07,
+      "max_rmse": 4.029148570339203e-09,
+      "quality_pass": true
+    },
+    "cache_setup_ms": 14.582599978893995,
+    "cache_bytes": 11520000,
+    "train_baseline": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 408.6651578343674,
+      "gpu_stream_fps": 447.46122213159083,
+      "e2e_per_pass_fps": [
+        414.55474453601784,
+        414.86830587019995,
+        404.87344342622123,
+        400.73307807514453
+      ],
+      "gpu_stream_per_pass_fps": [
+        453.0494952496752,
+        452.9218307802094,
+        442.85161042245664,
+        441.2909728058662
+      ],
+      "median_pairs": 770744.0
+    },
+    "train_cached": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 439.3276872631417,
+      "gpu_stream_fps": 484.4788047256413,
+      "e2e_per_pass_fps": [
+        425.4534207264713,
+        436.8215473640011,
+        447.7357584395867,
+        448.0963348200622
+      ],
+      "gpu_stream_per_pass_fps": [
+        472.3542049272542,
+        483.28357281975934,
+        492.4406960698414,
+        490.3499477711714
+      ],
+      "median_pairs": 770744.0
+    },
+    "train_gpu_gain": 0.08272802371054233,
+    "baseline_profile_ms_median": {
+      "project": 0.5778000056743622,
+      "tile_count": 0.0005200000014156103,
+      "scan": -0.04374000057578087,
+      "emit": 0.11689500138163567,
+      "sort": 0.3116749972105026,
+      "compose": 0.9079599976539612,
+      "host_count_readback_wait_ms": 0.6473499815911055
+    },
+    "cached_profile_ms_median": {
+      "project": 0.4248500019311905,
+      "tile_count": 0.0004799999878741801,
+      "scan": -0.031929999589920044,
+      "emit": 0.1157899983227253,
+      "sort": 0.29177500307559967,
+      "compose": 0.9225499927997589,
+      "host_count_readback_wait_ms": 0.5022500408813357
+    },
+    "changing_view": {
+      "baseline": {
+        "frames": 165,
+        "gpu_fps": 366.0670499014599,
+        "e2e_fps": 339.1483225107335,
+        "gpu_p95_ms": 3.068519926071167
+      },
+      "cached_rebuild_every_frame": {
+        "frames": 165,
+        "gpu_fps": 330.11884377231127,
+        "e2e_fps": 307.7964849641418,
+        "gpu_p95_ms": 3.3783200263977045
+      },
+      "parity": {
+        "frames": 10,
+        "max_delta": 1.7881393432617188e-07,
+        "max_rmse": 3.926099001461125e-09,
+        "quality_pass": true
+      }
+    },
+    "holdout_parity": {
+      "frames": 300,
+      "max_delta": 2.384185791015625e-07,
+      "max_rmse": 4.082389537529707e-09,
+      "quality_pass": true
+    },
+    "holdout_baseline": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 376.0101736122891,
+      "gpu_stream_fps": 411.42664384168467,
+      "e2e_per_pass_fps": [
+        367.6905129867908,
+        384.6235234416059,
+        381.79662394023364,
+        370.48137709338005
+      ],
+      "gpu_stream_per_pass_fps": [
+        406.54975869355496,
+        418.4242792747131,
+        416.7399708734497,
+        404.359359181052
+      ],
+      "median_pairs": 847473.0
+    },
+    "holdout_cached": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 370.2839684050399,
+      "gpu_stream_fps": 409.91346739519963,
+      "e2e_per_pass_fps": [
+        373.57493764594795,
+        371.6438088578023,
+        373.6275329102508,
+        362.51977081224123
+      ],
+      "gpu_stream_per_pass_fps": [
+        410.72296819077405,
+        409.92675415939306,
+        413.79107002242483,
+        405.3034453339802
+      ],
+      "median_pairs": 847473.0
+    },
+    "holdout_cached_psnr_db": 32.68211214695188,
+    "holdout_cached_gpu_p95_ms": 2.682224988937378,
+    "holdout_cached_e2e_p95_ms": 2.9649249999999996,
+    "holdout_gpu_gain": -0.003677876649785694
+  },
+  "stage13_fresh_refit": {
+    "train_parity": {
+      "frames": 300,
+      "max_delta": 2.384185791015625e-07,
+      "max_rmse": 5.821303883379869e-09,
+      "quality_pass": true
+    },
+    "cache_setup_ms": 1.0285999160259962,
+    "cache_bytes": 27162000,
+    "train_baseline": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 513.9841481241846,
+      "gpu_stream_fps": 573.2666538764464,
+      "e2e_per_pass_fps": [
+        518.5722432143298,
+        500.8932017700076,
+        496.99977230875487,
+        541.8695474376789
+      ],
+      "gpu_stream_per_pass_fps": [
+        579.9338494720838,
+        558.8056969078327,
+        555.8504718287775,
+        600.7285678212556
+      ],
+      "median_pairs": 475754.0
+    },
+    "train_cached": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 524.1575889766576,
+      "gpu_stream_fps": 587.2800240132643,
+      "e2e_per_pass_fps": [
+        523.0185153983709,
+        521.8548853381891,
+        517.7531091611664,
+        534.2877795998204
+      ],
+      "gpu_stream_per_pass_fps": [
+        583.299864355411,
+        585.955043707515,
+        581.048881359758,
+        599.1483807681965
+      ],
+      "median_pairs": 475754.0
+    },
+    "train_gpu_gain": 0.024444767617406438,
+    "baseline_profile_ms_median": {
+      "project": 0.4617999941110611,
+      "tile_count": 0.0004799999878741801,
+      "scan": -0.025659999810159206,
+      "emit": 0.15286000072956085,
+      "sort": 0.1925950050354004,
+      "compose": 0.6204899847507477,
+      "host_count_readback_wait_ms": 0.4654501099139452
+    },
+    "cached_profile_ms_median": {
+      "project": 0.439300000667572,
+      "tile_count": 0.0004799999878741801,
+      "scan": -0.027809999883174896,
+      "emit": 0.14986000210046768,
+      "sort": 0.1759749948978424,
+      "compose": 0.6348400115966797,
+      "host_count_readback_wait_ms": 0.48429984599351883
+    },
+    "changing_view": {
+      "baseline": {
+        "frames": 165,
+        "gpu_fps": 441.1931058612306,
+        "e2e_fps": 403.68483517548185,
+        "gpu_p95_ms": 2.6549400329589843
+      },
+      "cached_rebuild_every_frame": {
+        "frames": 165,
+        "gpu_fps": 362.45796685820784,
+        "e2e_fps": 337.3221852099146,
+        "gpu_p95_ms": 3.1872400760650637
+      },
+      "parity": {
+        "frames": 10,
+        "max_delta": 1.1920928955078125e-07,
+        "max_rmse": 5.358838706115421e-09,
+        "quality_pass": true
+      }
+    },
+    "holdout_parity": {
+      "frames": 300,
+      "max_delta": 1.7881393432617188e-07,
+      "max_rmse": 5.844575046154432e-09,
+      "quality_pass": true
+    },
+    "holdout_baseline": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 487.69420122313363,
+      "gpu_stream_fps": 544.0256282825077,
+      "e2e_per_pass_fps": [
+        486.8969133094365,
+        486.8154704903074,
+        485.61912068996236,
+        491.48631754811936
+      ],
+      "gpu_stream_per_pass_fps": [
+        543.3415480712498,
+        544.2482302826527,
+        541.2928749886157,
+        547.2536493451078
+      ],
+      "median_pairs": 561767.0
+    },
+    "holdout_cached": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 482.49545312729896,
+      "gpu_stream_fps": 536.9010077946397,
+      "e2e_per_pass_fps": [
+        482.7363299177094,
+        486.02722189698954,
+        485.3859364043651,
+        475.9649241848813
+      ],
+      "gpu_stream_per_pass_fps": [
+        538.5386856142635,
+        539.3603355786236,
+        539.1722654956833,
+        530.6325563576844
+      ],
+      "median_pairs": 561767.0
+    },
+    "holdout_cached_psnr_db": 31.28282892355479,
+    "holdout_cached_gpu_p95_ms": 2.0482250452041626,
+    "holdout_cached_e2e_p95_ms": 2.267825,
+    "holdout_gpu_gain": -0.013096111869509652
+  }
+}

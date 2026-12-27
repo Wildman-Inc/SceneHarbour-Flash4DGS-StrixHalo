@@ -1,0 +1,96 @@
+{
+  "method": "fresh independent MVS seed + temporally compact all-trainable 4DGS; native HIP full-image differentiable splat; sequential verified 8/2/2 prefix activation; camera gains training only; paper-inspired schedule, independent topology heuristics",
+  "args": {
+    "name": "stage13_paper_pilot",
+    "steps": 10,
+    "batch": 4,
+    "pilot": true,
+    "resume": ""
+  },
+  "init": {
+    "initial_points": 615000,
+    "static_spatial_seed_instances": 520000,
+    "dynamic_seed_points": 95000,
+    "sigma_clip": 0.035,
+    "sigma_frames": 10.465000000000002,
+    "nearest_camera_quantile": 0.9933462738990784,
+    "static_frozen": 0
+  },
+  "raster_test": {
+    "forward_max_abs": 1.1920928955078125e-07,
+    "gradient_rel_l2": 1.5897454375135567e-07,
+    "gradient_max_abs": 9.5367431640625e-07,
+    "drawn_count": 7
+  },
+  "events": [
+    {
+      "type": "band_probe",
+      "step": 5,
+      "eligible": [
+        78890,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 1,
+      "points": 78890,
+      "proposal_before": 0.2001856118440628,
+      "proposal_after": 0.19897623360157013,
+      "audit_before": 0.21731216460466385,
+      "audit_after": 0.21731216460466385
+    }
+  ],
+  "curves": [
+    {
+      "step": 10,
+      "train_raw_psnr": 15.239875752550319,
+      "train_gain_psnr": 15.241112876915281,
+      "points": 615000,
+      "levels": [
+        615000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "status": "finished",
+  "progress": {
+    "step": 10,
+    "points": 615000,
+    "mean_total_sh_rows": 1.0,
+    "non_dc_share": 0.0,
+    "recent_mse": 0.03423186810687184,
+    "median_step_seconds": 0.21925660013221204,
+    "elapsed_seconds": 5.229872100055218,
+    "remaining_seconds_est": 0.0,
+    "gpu_reserved_bytes": 2615148544,
+    "gain_mean_abs": 2.3283064712331658e-11,
+    "gain_max_abs": 0.003500110236927867,
+    "temporal_sigma_frames_p50": 10.476371459662914
+  },
+  "best": {
+    "step": 10,
+    "train_raw_psnr": 15.239875752550319,
+    "train_gain_psnr": 15.241112876915281,
+    "points": 615000,
+    "levels": [
+      615000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "completed_steps": 10,
+  "elapsed_seconds": 7.7671372999902815
+}

@@ -1,0 +1,41 @@
+{
+  "resolution": [
+    1352,
+    1014
+  ],
+  "holdout": "cam00 all 300 frames, train-side-selected model only",
+  "frames": 300,
+  "mean_psnr_db": 31.282828925822916,
+  "mean_rgb_mse": 0.0007467860858499383,
+  "timing": {
+    "passes": 4,
+    "discard_first": 11,
+    "frames_included": 1156,
+    "e2e_fps": 475.8134279570931,
+    "gpu_stream_fps": 529.7071319261252,
+    "e2e_per_pass_fps": [
+      486.85073442865206,
+      491.36991211109523,
+      472.5486050577744,
+      454.2713055993104
+    ],
+    "gpu_stream_per_pass_fps": [
+      541.954296580457,
+      544.8570038624606,
+      524.5997347700732,
+      509.0070482185206
+    ],
+    "median_pairs": 561767.0
+  },
+  "gpu_p95_ms": 2.099950075149536,
+  "e2e_p95_ms": 2.3272999999999997,
+  "parity": {
+    "frames": 300,
+    "max_delta": 0.0,
+    "max_rmse": 0.0,
+    "quality_pass": true
+  },
+  "index_setup_seconds": 0.2755211000330746,
+  "bins": 128,
+  "mode": -1
+}

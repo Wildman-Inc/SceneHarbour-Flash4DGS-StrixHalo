@@ -1,0 +1,1680 @@
+{
+  "method": "fresh independent MVS seed + temporally compact all-trainable 4DGS; native HIP full-image differentiable splat; sequential verified 8/2/2 prefix activation; camera gains training only; paper-inspired schedule, independent topology heuristics",
+  "args": {
+    "name": "stage13_paper_fresh_resume2",
+    "steps": 7000,
+    "batch": 4,
+    "pilot": false,
+    "resume": true
+  },
+  "init": {
+    "initial_points": 615000,
+    "static_spatial_seed_instances": 520000,
+    "dynamic_seed_points": 95000,
+    "sigma_clip": 0.035,
+    "sigma_frames": 10.465000000000002,
+    "nearest_camera_quantile": 0.9933462738990784,
+    "static_frozen": 0
+  },
+  "raster_test": {
+    "forward_max_abs": 1.1920928955078125e-07,
+    "gradient_rel_l2": 1.8942674273603188e-07,
+    "gradient_max_abs": 1.9073486328125e-06,
+    "drawn_count": 7
+  },
+  "events": [
+    {
+      "step": 500,
+      "type": "topology",
+      "before": 615000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 619500
+    },
+    {
+      "type": "band_probe",
+      "step": 570,
+      "eligible": [
+        78311,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 1,
+      "points": 78311,
+      "proposal_before": 0.07795336842536926,
+      "proposal_after": 0.07794274017214775,
+      "audit_before": 0.0893302820622921,
+      "audit_after": 0.08937034010887146
+    },
+    {
+      "step": 600,
+      "type": "topology",
+      "before": 619500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 624000
+    },
+    {
+      "type": "band_probe",
+      "step": 650,
+      "eligible": [
+        72841,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 1,
+      "points": 72841,
+      "proposal_before": 0.08408538065850735,
+      "proposal_after": 0.08395743370056152,
+      "audit_before": 0.0728275440633297,
+      "audit_after": 0.07282858714461327
+    },
+    {
+      "step": 700,
+      "type": "topology",
+      "before": 624000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 628500
+    },
+    {
+      "type": "band_probe",
+      "step": 730,
+      "eligible": [
+        110514,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 1,
+      "points": 110514,
+      "proposal_before": 0.04270944744348526,
+      "proposal_after": 0.0427100732922554
+    },
+    {
+      "step": 800,
+      "type": "topology",
+      "before": 628500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 633000
+    },
+    {
+      "type": "band_probe",
+      "step": 810,
+      "eligible": [
+        112955,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 1,
+      "points": 112955,
+      "proposal_before": 0.04640941694378853,
+      "proposal_after": 0.04595572501420975,
+      "audit_before": 0.09087343327701092,
+      "audit_after": 0.09082024171948433
+    },
+    {
+      "type": "band_probe",
+      "step": 890,
+      "eligible": [
+        74330,
+        31950,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 2,
+      "points": 31950,
+      "proposal_before": 0.04837336018681526,
+      "proposal_after": 0.04837336018681526
+    },
+    {
+      "step": 900,
+      "type": "topology",
+      "before": 633000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 637500
+    },
+    {
+      "type": "band_probe",
+      "step": 970,
+      "eligible": [
+        64978,
+        34018,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 2,
+      "points": 34018,
+      "proposal_before": 0.07289627194404602,
+      "proposal_after": 0.0729416199028492
+    },
+    {
+      "step": 1000,
+      "type": "topology",
+      "before": 637500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 642000
+    },
+    {
+      "type": "band_probe",
+      "step": 1050,
+      "eligible": [
+        95718,
+        34939,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 2,
+      "points": 34939,
+      "proposal_before": 0.04994147643446922,
+      "proposal_after": 0.049928199499845505,
+      "audit_before": 0.05709717608988285,
+      "audit_after": 0.05715160816907883
+    },
+    {
+      "step": 1100,
+      "type": "topology",
+      "before": 642000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 646500
+    },
+    {
+      "type": "band_probe",
+      "step": 1130,
+      "eligible": [
+        66723,
+        34152,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 2,
+      "points": 34152,
+      "proposal_before": 0.06883666664361954,
+      "proposal_after": 0.06883666664361954
+    },
+    {
+      "step": 1200,
+      "type": "topology",
+      "before": 646500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 651000
+    },
+    {
+      "type": "band_probe",
+      "step": 1210,
+      "eligible": [
+        69005,
+        30336,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 2,
+      "points": 30336,
+      "proposal_before": 0.05932771787047386,
+      "proposal_after": 0.05933748558163643
+    },
+    {
+      "type": "band_probe",
+      "step": 1290,
+      "eligible": [
+        94730,
+        31404,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 1,
+      "points": 94730,
+      "proposal_before": 0.06912371143698692,
+      "proposal_after": 0.06890454888343811,
+      "audit_before": 0.05751269310712814,
+      "audit_after": 0.05745004676282406
+    },
+    {
+      "step": 1300,
+      "type": "topology",
+      "before": 651000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 655500
+    },
+    {
+      "type": "band_probe",
+      "step": 1370,
+      "eligible": [
+        37013,
+        55296,
+        0,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 2,
+      "points": 55296,
+      "proposal_before": 0.039191193878650665,
+      "proposal_after": 0.0389916580170393,
+      "audit_before": 0.04811333306133747,
+      "audit_after": 0.04806218296289444
+    },
+    {
+      "step": 1400,
+      "type": "topology",
+      "before": 655500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 660000
+    },
+    {
+      "type": "band_probe",
+      "step": 1450,
+      "eligible": [
+        69239,
+        47557,
+        15748,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 3,
+      "points": 15748,
+      "proposal_before": 0.045952197164297104,
+      "proposal_after": 0.04595202952623367
+    },
+    {
+      "step": 1500,
+      "type": "topology",
+      "before": 660000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 664500
+    },
+    {
+      "type": "band_probe",
+      "step": 1530,
+      "eligible": [
+        33854,
+        39861,
+        16747,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 3,
+      "points": 16747,
+      "proposal_before": 0.05078910291194916,
+      "proposal_after": 0.05074477940797806,
+      "audit_before": 0.04119819030165672,
+      "audit_after": 0.0412060022354126
+    },
+    {
+      "step": 1600,
+      "type": "topology",
+      "before": 664500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 669000
+    },
+    {
+      "type": "band_probe",
+      "step": 1610,
+      "eligible": [
+        50529,
+        25981,
+        20125,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 3,
+      "points": 20125,
+      "proposal_before": 0.059031443670392036,
+      "proposal_after": 0.05903092958033085
+    },
+    {
+      "type": "band_probe",
+      "step": 1690,
+      "eligible": [
+        42664,
+        37985,
+        16096,
+        0,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 3,
+      "points": 16096,
+      "proposal_before": 0.05602099001407623,
+      "proposal_after": 0.05601257458329201,
+      "audit_before": 0.03900756686925888,
+      "audit_after": 0.03897828049957752
+    },
+    {
+      "step": 1700,
+      "type": "topology",
+      "before": 669000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 673500
+    },
+    {
+      "type": "band_probe",
+      "step": 1770,
+      "eligible": [
+        74666,
+        38140,
+        14787,
+        4060,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 4060,
+      "proposal_before": 0.05199277773499489,
+      "proposal_after": 0.0519927442073822
+    },
+    {
+      "step": 1800,
+      "type": "topology",
+      "before": 673500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 678000
+    },
+    {
+      "type": "band_probe",
+      "step": 1850,
+      "eligible": [
+        63966,
+        28913,
+        11437,
+        5798,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 5798,
+      "proposal_before": 0.035742517560720444,
+      "proposal_after": 0.03574294410645962
+    },
+    {
+      "step": 1900,
+      "type": "topology",
+      "before": 678000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 682500
+    },
+    {
+      "type": "band_probe",
+      "step": 1930,
+      "eligible": [
+        73492,
+        34326,
+        9515,
+        4828,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 4828,
+      "proposal_before": 0.0866570770740509,
+      "proposal_after": 0.0866570696234703
+    },
+    {
+      "step": 2000,
+      "type": "topology",
+      "before": 682500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 687000
+    },
+    {
+      "type": "band_probe",
+      "step": 2010,
+      "eligible": [
+        46279,
+        33426,
+        5850,
+        4347,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 4347,
+      "proposal_before": 0.060734789818525314,
+      "proposal_after": 0.0607348270714283
+    },
+    {
+      "type": "band_probe",
+      "step": 2090,
+      "eligible": [
+        42563,
+        38788,
+        12826,
+        5786,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 5786,
+      "proposal_before": 0.04105742648243904,
+      "proposal_after": 0.04106687195599079
+    },
+    {
+      "step": 2100,
+      "type": "topology",
+      "before": 687000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 691500
+    },
+    {
+      "type": "band_probe",
+      "step": 2170,
+      "eligible": [
+        44566,
+        20242,
+        6818,
+        5699,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 3,
+      "points": 6818,
+      "proposal_before": 0.04694574326276779,
+      "proposal_after": 0.04694341495633125
+    },
+    {
+      "step": 2200,
+      "type": "topology",
+      "before": 691500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 696000
+    },
+    {
+      "type": "band_probe",
+      "step": 2250,
+      "eligible": [
+        42301,
+        21098,
+        6467,
+        5422,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 4,
+      "points": 5422,
+      "proposal_before": 0.04283990524709225,
+      "proposal_after": 0.04282398708164692,
+      "audit_before": 0.07568387687206268,
+      "audit_after": 0.07569191977381706
+    },
+    {
+      "step": 2300,
+      "type": "topology",
+      "before": 696000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 700500
+    },
+    {
+      "type": "band_probe",
+      "step": 2330,
+      "eligible": [
+        39598,
+        32127,
+        11382,
+        6733,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 3,
+      "points": 11382,
+      "proposal_before": 0.07202927395701408,
+      "proposal_after": 0.07203510217368603
+    },
+    {
+      "step": 2400,
+      "type": "topology",
+      "before": 700500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 705000
+    },
+    {
+      "type": "band_probe",
+      "step": 2410,
+      "eligible": [
+        23745,
+        26735,
+        7529,
+        4875,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 1,
+      "points": 23745,
+      "proposal_before": 0.07377465069293976,
+      "proposal_after": 0.07379952073097229
+    },
+    {
+      "type": "band_probe",
+      "step": 2490,
+      "eligible": [
+        51008,
+        32157,
+        10808,
+        2256,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 4,
+      "points": 2256,
+      "proposal_before": 0.053156349807977676,
+      "proposal_after": 0.053156349807977676
+    },
+    {
+      "step": 2500,
+      "type": "topology",
+      "before": 705000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 709500
+    },
+    {
+      "type": "band_probe",
+      "step": 2570,
+      "eligible": [
+        81407,
+        49162,
+        12830,
+        3258,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 3,
+      "points": 12830,
+      "proposal_before": 0.049028029665350914,
+      "proposal_after": 0.04897079057991505,
+      "audit_before": 0.04321587085723877,
+      "audit_after": 0.04317254573106766
+    },
+    {
+      "step": 2600,
+      "type": "topology",
+      "before": 709500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 714000
+    },
+    {
+      "type": "band_probe",
+      "step": 2650,
+      "eligible": [
+        72939,
+        24358,
+        7282,
+        5421,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 2,
+      "points": 24358,
+      "proposal_before": 0.048380929976701736,
+      "proposal_after": 0.04833946377038956,
+      "audit_before": 0.05579710751771927,
+      "audit_after": 0.05579824186861515
+    },
+    {
+      "step": 2700,
+      "type": "topology",
+      "before": 714000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 718500
+    },
+    {
+      "type": "band_probe",
+      "step": 2730,
+      "eligible": [
+        49675,
+        37942,
+        5467,
+        7897,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 1,
+      "points": 49675,
+      "proposal_before": 0.04712254740297794,
+      "proposal_after": 0.04709646850824356,
+      "audit_before": 0.0598241463303566,
+      "audit_after": 0.05976898968219757
+    },
+    {
+      "step": 2800,
+      "type": "topology",
+      "before": 718500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 723000
+    },
+    {
+      "type": "band_probe",
+      "step": 2810,
+      "eligible": [
+        52403,
+        49356,
+        12959,
+        10068,
+        0
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 4,
+      "points": 10068,
+      "proposal_before": 0.05179434269666672,
+      "proposal_after": 0.05178462713956833,
+      "audit_before": 0.053230633959174156,
+      "audit_after": 0.053121479228138924
+    },
+    {
+      "type": "band_probe",
+      "step": 2890,
+      "eligible": [
+        40366,
+        34796,
+        4993,
+        4502,
+        1391
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": true,
+      "audit_run": true,
+      "band": 5,
+      "points": 1391,
+      "proposal_before": 0.04856880381703377,
+      "proposal_after": 0.048563651740550995,
+      "audit_before": 0.04298383183777332,
+      "audit_after": 0.04297856241464615
+    },
+    {
+      "step": 2900,
+      "type": "topology",
+      "before": 723000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 727500
+    },
+    {
+      "type": "band_probe",
+      "step": 2970,
+      "eligible": [
+        76038,
+        70696,
+        7220,
+        3979,
+        3417
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 5,
+      "points": 3417,
+      "proposal_before": 0.04491436295211315,
+      "proposal_after": 0.04491407796740532
+    },
+    {
+      "step": 3000,
+      "type": "topology",
+      "before": 727500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 732000
+    },
+    {
+      "type": "band_probe",
+      "step": 3050,
+      "eligible": [
+        70484,
+        65629,
+        9179,
+        9483,
+        3121
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 5,
+      "points": 3121,
+      "proposal_before": 0.07117222994565964,
+      "proposal_after": 0.07117267325520515
+    },
+    {
+      "step": 3100,
+      "type": "topology",
+      "before": 732000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 736500
+    },
+    {
+      "type": "band_probe",
+      "step": 3130,
+      "eligible": [
+        55190,
+        35425,
+        6549,
+        1592,
+        3586
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": false,
+      "band": 5,
+      "points": 3586,
+      "proposal_before": 0.042470354586839676,
+      "proposal_after": 0.0424702949821949
+    },
+    {
+      "step": 3200,
+      "type": "topology",
+      "before": 736500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 741000
+    },
+    {
+      "type": "band_probe",
+      "step": 3210,
+      "eligible": [
+        68965,
+        43408,
+        12380,
+        5348,
+        4329
+      ],
+      "probe": 8,
+      "proposal_check": 2,
+      "audit": 2,
+      "accepted": false,
+      "audit_run": true,
+      "band": 5,
+      "points": 4329,
+      "proposal_before": 0.07420854084193707,
+      "proposal_after": 0.07418842986226082,
+      "audit_before": 0.06137421727180481,
+      "audit_after": 0.06138399988412857
+    },
+    {
+      "step": 3300,
+      "type": "topology",
+      "before": 741000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 745500
+    },
+    {
+      "step": 3400,
+      "type": "topology",
+      "before": 745500,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 750000
+    },
+    {
+      "step": 3500,
+      "type": "topology",
+      "before": 750000,
+      "invalid_pruned": 0,
+      "split": 4500,
+      "after": 754500
+    },
+    {
+      "step": 3600,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 3700,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 3800,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 3900,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4000,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4100,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4200,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4200,
+      "type": "final_prune",
+      "baseline_train_psnr": 27.021587073009254,
+      "trials": [
+        {
+          "kind": "low_or_high_residual",
+          "points": 656472,
+          "train_raw_psnr": 8.039725627202722,
+          "drop_db": 18.98186144580653
+        },
+        {
+          "kind": "low_opacity",
+          "points": 656193,
+          "train_raw_psnr": 8.04231984299346,
+          "drop_db": 18.979267230015793
+        }
+      ],
+      "selected": null,
+      "removed": 0,
+      "normalized_residual_p99": 0.08596973121166229
+    },
+    {
+      "step": 4300,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4400,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4500,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4600,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4700,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4800,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4900,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 4900,
+      "type": "final_prune",
+      "baseline_train_psnr": 27.578656878919823,
+      "trials": [
+        {
+          "kind": "low_or_high_residual",
+          "points": 648323,
+          "train_raw_psnr": 8.725976354774431,
+          "drop_db": 18.85268052414539
+        },
+        {
+          "kind": "low_opacity",
+          "points": 647362,
+          "train_raw_psnr": 8.74095819253703,
+          "drop_db": 18.837698686382794
+        }
+      ],
+      "selected": null,
+      "removed": 0,
+      "normalized_residual_p99": 0.08035027980804443
+    },
+    {
+      "step": 5000,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5100,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5200,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5300,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5400,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5500,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5600,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5600,
+      "type": "final_prune",
+      "baseline_train_psnr": 27.87148436962043,
+      "trials": [
+        {
+          "kind": "low_or_high_residual",
+          "points": 640823,
+          "train_raw_psnr": 9.369098177885258,
+          "drop_db": 18.50238619173517
+        },
+        {
+          "kind": "low_opacity",
+          "points": 639651,
+          "train_raw_psnr": 9.375846199215108,
+          "drop_db": 18.49563817040532
+        }
+      ],
+      "selected": null,
+      "removed": 0,
+      "normalized_residual_p99": 0.0812842920422554
+    },
+    {
+      "step": 5700,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5800,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 5900,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6000,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6100,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6200,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6300,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6300,
+      "type": "final_prune",
+      "baseline_train_psnr": 28.139258577986812,
+      "trials": [
+        {
+          "kind": "low_or_high_residual",
+          "points": 632795,
+          "train_raw_psnr": 9.991355576012172,
+          "drop_db": 18.14790300197464
+        },
+        {
+          "kind": "low_opacity",
+          "points": 632273,
+          "train_raw_psnr": 9.99514931784922,
+          "drop_db": 18.14410926013759
+        }
+      ],
+      "selected": null,
+      "removed": 0,
+      "normalized_residual_p99": 0.08321476727724075
+    },
+    {
+      "step": 6400,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6500,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6600,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6700,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6800,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 6900,
+      "type": "geometry_guard",
+      "pruned": 0
+    },
+    {
+      "step": 7000,
+      "type": "geometry_guard",
+      "pruned": 0
+    }
+  ],
+  "curves": [
+    {
+      "step": 250,
+      "train_raw_psnr": 20.3472947174343,
+      "train_gain_psnr": 20.55089349964988,
+      "points": 615000,
+      "levels": [
+        615000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 500,
+      "train_raw_psnr": 22.95884785566855,
+      "train_gain_psnr": 23.35752728032741,
+      "points": 619500,
+      "levels": [
+        619500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 750,
+      "train_raw_psnr": 23.997379881043962,
+      "train_gain_psnr": 24.460664516266977,
+      "points": 628500,
+      "levels": [
+        628500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 1000,
+      "train_raw_psnr": 24.702827920913002,
+      "train_gain_psnr": 25.184326947090007,
+      "points": 642000,
+      "levels": [
+        527704,
+        114296,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 1250,
+      "train_raw_psnr": 25.246848428422247,
+      "train_gain_psnr": 25.7761646274035,
+      "points": 651000,
+      "levels": [
+        535102,
+        115898,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 1500,
+      "train_raw_psnr": 25.66846921898657,
+      "train_gain_psnr": 26.208052762208485,
+      "points": 664500,
+      "levels": [
+        450128,
+        158092,
+        56280,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 1750,
+      "train_raw_psnr": 25.930378760709306,
+      "train_gain_psnr": 26.45204601357876,
+      "points": 673500,
+      "levels": [
+        456091,
+        159909,
+        41199,
+        16301,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 2000,
+      "train_raw_psnr": 26.172257451519027,
+      "train_gain_psnr": 26.70536515161541,
+      "points": 687000,
+      "levels": [
+        465458,
+        162424,
+        42145,
+        16973,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 2250,
+      "train_raw_psnr": 26.29245605688293,
+      "train_gain_psnr": 26.802067816912732,
+      "points": 696000,
+      "levels": [
+        471857,
+        163908,
+        42850,
+        17385,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 2500,
+      "train_raw_psnr": 26.161101007723765,
+      "train_gain_psnr": 26.644623000605332,
+      "points": 709500,
+      "levels": [
+        481056,
+        166447,
+        43942,
+        18055,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 2750,
+      "train_raw_psnr": 26.125225138919426,
+      "train_gain_psnr": 26.532007994087177,
+      "points": 718500,
+      "levels": [
+        437213,
+        217956,
+        31610,
+        31721,
+        0,
+        0
+      ]
+    },
+    {
+      "step": 3000,
+      "train_raw_psnr": 25.939621827810175,
+      "train_gain_psnr": 26.359803011074053,
+      "points": 732000,
+      "levels": [
+        445415,
+        221057,
+        32178,
+        22632,
+        9167,
+        1551
+      ]
+    },
+    {
+      "step": 3250,
+      "train_raw_psnr": 25.74127763315521,
+      "train_gain_psnr": 26.14933353209317,
+      "points": 741000,
+      "levels": [
+        451066,
+        223099,
+        32525,
+        23078,
+        9562,
+        1670
+      ]
+    },
+    {
+      "step": 3500,
+      "train_raw_psnr": 25.23348615953746,
+      "train_gain_psnr": 25.590519811110568,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 3750,
+      "train_raw_psnr": 26.44241321685405,
+      "train_gain_psnr": 26.894844876012446,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 4000,
+      "train_raw_psnr": 26.80681789854632,
+      "train_gain_psnr": 27.317996575515792,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 4250,
+      "train_raw_psnr": 27.02619738765218,
+      "train_gain_psnr": 27.581656120174774,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 4500,
+      "train_raw_psnr": 27.282529565604783,
+      "train_gain_psnr": 27.911445291096584,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 4750,
+      "train_raw_psnr": 27.474781243731655,
+      "train_gain_psnr": 28.133094829454166,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 5000,
+      "train_raw_psnr": 27.65085995012553,
+      "train_gain_psnr": 28.374431814398463,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 5250,
+      "train_raw_psnr": 27.74872517029116,
+      "train_gain_psnr": 28.50948257065038,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 5500,
+      "train_raw_psnr": 27.81096789088226,
+      "train_gain_psnr": 28.614870049913453,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 5750,
+      "train_raw_psnr": 27.955590710541845,
+      "train_gain_psnr": 28.788656374645647,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 6000,
+      "train_raw_psnr": 28.025381363189137,
+      "train_gain_psnr": 28.89615053587645,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 6250,
+      "train_raw_psnr": 28.125062054783633,
+      "train_gain_psnr": 29.01221259401879,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 6500,
+      "train_raw_psnr": 28.206018651413455,
+      "train_gain_psnr": 29.192219787339344,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 6750,
+      "train_raw_psnr": 28.266353671494805,
+      "train_gain_psnr": 29.25456491700041,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    },
+    {
+      "step": 7000,
+      "train_raw_psnr": 28.309066745412785,
+      "train_gain_psnr": 29.32260896402197,
+      "points": 754500,
+      "levels": [
+        459780,
+        226240,
+        33133,
+        23616,
+        9984,
+        1747
+      ]
+    }
+  ],
+  "status": "finished",
+  "progress": {
+    "step": 7000,
+    "points": 754500,
+    "mean_total_sh_rows": 3.239412784576416,
+    "non_dc_share": 0.04764707759022713,
+    "recent_mse": 0.0018352885294007138,
+    "median_step_seconds": 0.43893969990313053,
+    "elapsed_seconds": 2777.6096220999025,
+    "remaining_seconds_est": 0.0,
+    "gpu_reserved_bytes": 2040528896,
+    "gpu_allocated_bytes": 1487266816,
+    "gain_mean_abs": 1.8626451769865326e-10,
+    "gain_max_abs": 0.14863242208957672,
+    "temporal_sigma_frames_p50": 13.448194839060307
+  },
+  "best": {
+    "step": 7000,
+    "train_raw_psnr": 28.309066745412785,
+    "train_gain_psnr": 29.32260896402197,
+    "points": 754500,
+    "levels": [
+      459780,
+      226240,
+      33133,
+      23616,
+      9984,
+      1747
+    ]
+  },
+  "completed_steps": 7000,
+  "elapsed_seconds": 2780.95039179991,
+  "resume_history": [
+    {
+      "step": 2000,
+      "reason": "reserved-memory guard; resume full Gaussian Adam state; reset camera gain Adam moments only"
+    }
+  ]
+}

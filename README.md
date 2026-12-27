@@ -189,3 +189,6 @@ Stage 7 has 2.09x time-active points and 2.20x sort candidates despite fewer tot
 ## Stage 12: adaptive SH and static surface refinement
 
 Final train-camera model: 340k→320k points, mean total SH rows 29.52→8.10, GPU FPS 380.43→477.05 (+25.4%), train validation PSNR 31.7786→31.6975 dB. The quality gate rejected the candidate; no new cam00 evaluation. Previous checkpoints are preserved. [Reproduction](README_STAGE12.md), [JP report](RESULTS_STAGE12_JA.md), [aggregate metrics](reports/evidence/stage12/).
+
+## Stage 13: native differentiable HIP full-view training
+[Implementation, reproduction and limitations](README_STAGE13.md) | [Japanese results](RESULTS_STAGE13_JA.md) | [Aggregate evidence](reports/evidence/stage13/). Independent 7000-step training and two 2000-step refinements: 569.83 GPU FPS at 31.0762 dB, and 452.62 GPU FPS at 32.6821 dB on native Sear Steak 1352×1014. The joint 34.13 dB / 500 GPU FPS goal is not yet met.
