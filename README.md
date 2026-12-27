@@ -185,3 +185,7 @@ No retraining. Fixed-position cam00 GPU FPS: Stage 6 402.91 (32.6011 dB), Stage 
 ## Stage 11: common-camera model diagnostics and contribution-based compaction
 
 Stage 7 has 2.09x time-active points and 2.20x sort candidates despite fewer total points than the official numeric checkpoint. 5% independent Stage 6 pruning improves train-camera GPU speed by 3.1% but misses the 4% gate; other candidates miss quality. No refit/held-out selection occurred. A synthetic alpha-gradient audit identifies and corrects a high-opacity clamp error; trained-model impact is not established. [Reproduction](README_STAGE11.md), [JP report](RESULTS_STAGE11_JA.md), [aggregate evidence](reports/evidence/stage11/).
+
+## Stage 12: adaptive SH and static surface refinement
+
+Final train-camera model: 340k→320k points, mean total SH rows 29.52→8.10, GPU FPS 380.43→477.05 (+25.4%), train validation PSNR 31.7786→31.6975 dB. The quality gate rejected the candidate; no new cam00 evaluation. Previous checkpoints are preserved. [Reproduction](README_STAGE12.md), [JP report](RESULTS_STAGE12_JA.md), [aggregate metrics](reports/evidence/stage12/).
