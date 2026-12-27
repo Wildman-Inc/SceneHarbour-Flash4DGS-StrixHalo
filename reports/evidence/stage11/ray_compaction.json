@@ -1,0 +1,211 @@
+{
+  "gradient_audit": {
+    "old": {
+      "alpha_max_abs": 0.9077085256576538,
+      "alpha_rel_l2": 0.5575357675552368,
+      "color_max_abs": 0.0
+    },
+    "exact": {
+      "alpha_max_abs": 2.384185791015625e-07,
+      "alpha_rel_l2": 1.0067372357980275e-07,
+      "color_max_abs": 0.0
+    }
+  },
+  "source": "stage6_finetune_2k",
+  "method": "train-only sampled exact visibility-gradient DC; no official weights or holdout images used",
+  "contribution": {
+    "samples": 120,
+    "pixels_per_sample": 333312,
+    "nonzero_fraction": 0.9996588235294117,
+    "score_percentiles": [
+      0.0,
+      7.27960467338562,
+      18.625187873840332,
+      46.37362098693848,
+      114.03536987304688,
+      267.936669921875,
+      440.52684783935524,
+      1045.160926513673,
+      16685.7734375
+    ]
+  },
+  "baseline": {
+    "psnr": 31.778634437820436,
+    "timing": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 372.34602799230447,
+      "gpu_stream_fps": 392.3871607869591,
+      "e2e_per_pass_fps": [
+        372.76354769774,
+        375.06276461229606,
+        370.02211426282884,
+        371.572039011207
+      ],
+      "gpu_stream_per_pass_fps": [
+        393.0663115674673,
+        394.13639670671904,
+        390.56730091016965,
+        391.7969396154619
+      ],
+      "median_pairs": 809167.0,
+      "index_setup_seconds": 0.1862435000948608,
+      "gpu_p95_ms": 2.758449971675873,
+      "e2e_p95_ms": 2.9312750000000003
+    }
+  },
+  "candidates": [
+    {
+      "fraction": 0.05,
+      "points": 323000,
+      "train_psnr": 31.60283411326203,
+      "drop_db": 0.17580032455840566,
+      "retained_ray_score": 0.9990779161453247,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 384.5184618090676,
+        "gpu_stream_fps": 404.5579837231522,
+        "e2e_per_pass_fps": [
+          382.7196642025612,
+          386.46050982030926,
+          382.4379213268293,
+          386.4953961577811
+        ],
+        "gpu_stream_per_pass_fps": [
+          403.0708143681703,
+          406.41225959523956,
+          402.8699961080851,
+          405.9043504521452
+        ],
+        "median_pairs": 792036.0,
+        "index_setup_seconds": 0.19996739993803203,
+        "gpu_p95_ms": 2.6568249464035034,
+        "e2e_p95_ms": 2.8396
+      }
+    },
+    {
+      "fraction": 0.1,
+      "points": 306000,
+      "train_psnr": 31.12076921620396,
+      "drop_db": 0.6578652216164755,
+      "retained_ray_score": 0.9966386556625366,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 388.5898588333046,
+        "gpu_stream_fps": 411.1989403600355,
+        "e2e_per_pass_fps": [
+          392.7519462965394,
+          372.23919910611073,
+          395.8911159704805,
+          394.4615415693537
+        ],
+        "gpu_stream_per_pass_fps": [
+          414.5014729139795,
+          399.3284652448675,
+          416.5402520363767,
+          414.90636678487954
+        ],
+        "median_pairs": 771241.0,
+        "index_setup_seconds": 0.1650251999963075,
+        "gpu_p95_ms": 2.6924500465393066,
+        "e2e_p95_ms": 2.92745
+      }
+    },
+    {
+      "fraction": 0.15,
+      "points": 289000,
+      "train_psnr": 30.513978880548347,
+      "drop_db": 1.2646555572720892,
+      "retained_ray_score": 0.9926444888114929,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 383.31111167848826,
+        "gpu_stream_fps": 409.60938059545083,
+        "e2e_per_pass_fps": [
+          406.71647934956883,
+          409.6131820041764,
+          372.21446095682813,
+          351.0346716580801
+        ],
+        "gpu_stream_per_pass_fps": [
+          428.6077439714731,
+          430.96982187785045,
+          399.6314546917817,
+          383.1987128223733
+        ],
+        "median_pairs": 747208.0,
+        "index_setup_seconds": 0.1569130001589656,
+        "gpu_p95_ms": 2.7802000045776367,
+        "e2e_p95_ms": 3.06145
+      }
+    },
+    {
+      "fraction": 0.2,
+      "points": 272000,
+      "train_psnr": 29.723821294594973,
+      "drop_db": 2.054813143225463,
+      "retained_ray_score": 0.9870423674583435,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 384.6261340814689,
+        "gpu_stream_fps": 413.50086184819435,
+        "e2e_per_pass_fps": [
+          418.0551207846591,
+          394.8104691168049,
+          365.7971327074025,
+          364.8218798198462
+        ],
+        "gpu_stream_per_pass_fps": [
+          442.0803629191239,
+          422.0786580555002,
+          396.5041795777735,
+          396.7941779984862
+        ],
+        "median_pairs": 721102.0,
+        "index_setup_seconds": 0.16223960020579398,
+        "gpu_p95_ms": 2.7249749302864075,
+        "e2e_p95_ms": 2.992175
+      }
+    },
+    {
+      "fraction": 0.3,
+      "points": 238000,
+      "train_psnr": 27.91660054050801,
+      "drop_db": 3.8620338973124255,
+      "retained_ray_score": 0.9706252813339233,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 418.91026148588696,
+        "gpu_stream_fps": 452.7984816834192,
+        "e2e_per_pass_fps": [
+          450.4621055378159,
+          430.2974680641856,
+          401.7687277402401,
+          397.50777753539126
+        ],
+        "gpu_stream_per_pass_fps": [
+          479.4624996881812,
+          461.9887194700143,
+          437.7958737332556,
+          434.8660884249834
+        ],
+        "median_pairs": 662219.0,
+        "index_setup_seconds": 0.15749590005725622,
+        "gpu_p95_ms": 2.4913500547409058,
+        "e2e_p95_ms": 2.74885
+      }
+    }
+  ],
+  "status": "no compaction pass; use Stage6 control"
+}

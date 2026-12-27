@@ -181,3 +181,7 @@ Coverage/MSE refinement improves internal validation but regresses cam00; 32.500
 ## Stage 10: camera-coherent angular SH cache
 
 No retraining. Fixed-position cam00 GPU FPS: Stage 6 402.91 (32.6011 dB), Stage 7 361.22 (32.6836 dB), Stage 8 354.54 (32.5006 dB). Same-session gains +17.3–27.4%, FP32 parity over all 300 frames. Cache rebuild every frame reduces moving-view throughput; not a general interactive speedup. The joint 34.13 dB / 500 FPS goal remains unmet. [Reproduction](README_STAGE10.md), [JP results](RESULTS_STAGE10_JA.md), [safe aggregate](reports/evidence/stage10/).
+
+## Stage 11: common-camera model diagnostics and contribution-based compaction
+
+Stage 7 has 2.09x time-active points and 2.20x sort candidates despite fewer total points than the official numeric checkpoint. 5% independent Stage 6 pruning improves train-camera GPU speed by 3.1% but misses the 4% gate; other candidates miss quality. No refit/held-out selection occurred. A synthetic alpha-gradient audit identifies and corrects a high-opacity clamp error; trained-model impact is not established. [Reproduction](README_STAGE11.md), [JP report](RESULTS_STAGE11_JA.md), [aggregate evidence](reports/evidence/stage11/).
