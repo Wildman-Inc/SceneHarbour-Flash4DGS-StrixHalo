@@ -1,0 +1,241 @@
+{
+  "status": "completed",
+  "hardware": "RX 6900 XT RDNA2 gfx1030 / Threadripper 3990X",
+  "source": "official author CPS Sear Steak 7k; do not confuse with independently trained Stage18 model",
+  "mode4_blend1": {
+    "meta": {
+      "source": "HF laputazz/Flash4DGS n3dv/sear_steak/point_cloud/iteration_7000/cps_export.npz",
+      "checkpoint_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+      "gaussians": 450886,
+      "coeff_rows": 1490111,
+      "torch": "2.13.0+rocm10.0.0",
+      "hip": "7.15.26333",
+      "config": [
+        4,
+        1
+      ],
+      "resolution": [
+        1352,
+        1014
+      ]
+    },
+    "quality": {
+      "mean_psnr_db": 34.12986531416513,
+      "mean_rgb8_psnr_db": 34.115199539871305,
+      "sentinel_max_abs": 0.0,
+      "sentinel_max_rmse": 0.0
+    },
+    "fixed_parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "differing_frames": 0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "pass_gate": true
+    },
+    "moving_parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "differing_frames": 0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "pass_gate": true
+    },
+    "fixed_paired": {
+      "base": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 709.869121258173,
+        "gpu_stream_fps": 750.4821505499822,
+        "event_wall_fps": 693.6446429692214,
+        "e2e_mean_ms": 1.4087103806228374,
+        "gpu_stream_mean_ms": 1.3324767274840068,
+        "e2e_p95_ms": 1.6177,
+        "gpu_stream_p95_ms": 1.60630002617836,
+        "median_pairs": 555679.0
+      },
+      "stage14": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 716.1815775547207,
+        "gpu_stream_fps": 878.5071056199841,
+        "event_wall_fps": 739.7263306931203,
+        "e2e_mean_ms": 1.3962939446366782,
+        "gpu_stream_mean_ms": 1.1382947202166058,
+        "e2e_p95_ms": 1.6642,
+        "gpu_stream_p95_ms": 1.2354749739170074,
+        "median_pairs": 555679.0
+      }
+    },
+    "moving_paired": {
+      "base": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 642.037957328469,
+        "gpu_stream_fps": 700.7242518292157,
+        "event_wall_fps": 610.6983145043491,
+        "e2e_mean_ms": 1.557540311418685,
+        "gpu_stream_mean_ms": 1.4270948913064383,
+        "e2e_p95_ms": 1.804525,
+        "gpu_stream_p95_ms": 1.6304000318050385,
+        "median_pairs": 552246.0
+      },
+      "stage14": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 678.3520832744078,
+        "gpu_stream_fps": 844.2521340958748,
+        "event_wall_fps": 684.4434471200829,
+        "e2e_mean_ms": 1.4741607266435985,
+        "gpu_stream_mean_ms": 1.1844802750435668,
+        "e2e_p95_ms": 1.764125,
+        "gpu_stream_p95_ms": 1.3571250140666962,
+        "median_pairs": 552246.0
+      }
+    },
+    "legacy_protocol_base": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 608.4344061656512,
+      "gpu_stream_fps": 701.9744022983324,
+      "e2e_per_pass_fps": [
+        634.7751808615063,
+        618.6011437485646,
+        575.6956056297851,
+        607.788313008878
+      ],
+      "gpu_stream_per_pass_fps": [
+        720.0792761068649,
+        717.2171595772191,
+        673.2083596546075,
+        699.4105365804165
+      ],
+      "median_pairs": 555679.0
+    },
+    "legacy_protocol_selected": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 651.1471342428815,
+      "gpu_stream_fps": 817.047630526392,
+      "e2e_per_pass_fps": [
+        612.9464036695341,
+        667.2258434808226,
+        652.7329635567215,
+        675.3207423013436
+      ],
+      "gpu_stream_per_pass_fps": [
+        783.6926868701598,
+        828.5947201430183,
+        819.9795843625494,
+        838.0404265675462
+      ],
+      "median_pairs": 555679.0
+    }
+  },
+  "mode4_blend0": {
+    "meta": {
+      "source": "HF laputazz/Flash4DGS n3dv/sear_steak/point_cloud/iteration_7000/cps_export.npz",
+      "checkpoint_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+      "gaussians": 450886,
+      "coeff_rows": 1490111,
+      "torch": "2.13.0+rocm10.0.0",
+      "hip": "7.15.26333",
+      "config": [
+        4,
+        0
+      ],
+      "resolution": [
+        1352,
+        1014
+      ]
+    },
+    "quality": {
+      "mean_psnr_db": 34.12986531416513,
+      "mean_rgb8_psnr_db": 34.115199539871305,
+      "sentinel_max_abs": 0.0,
+      "sentinel_max_rmse": 0.0
+    },
+    "fixed_parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "differing_frames": 0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "pass_gate": true
+    },
+    "moving_parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "differing_frames": 0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "pass_gate": true
+    },
+    "fixed_paired": {
+      "base": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 610.6516344941472,
+        "gpu_stream_fps": 709.386374234186,
+        "event_wall_fps": 626.8311494738523,
+        "e2e_mean_ms": 1.6375948961937716,
+        "gpu_stream_mean_ms": 1.4096690270933725,
+        "e2e_p95_ms": 1.8434249999999999,
+        "gpu_stream_p95_ms": 1.5461000204086304,
+        "median_pairs": 555679.0
+      },
+      "stage14": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 648.4605568817708,
+        "gpu_stream_fps": 841.9920992766843,
+        "event_wall_fps": 681.3829267719066,
+        "e2e_mean_ms": 1.5421138408304498,
+        "gpu_stream_mean_ms": 1.187659600201775,
+        "e2e_p95_ms": 1.747375,
+        "gpu_stream_p95_ms": 1.3303499817848206,
+        "median_pairs": 555679.0
+      }
+    },
+    "legacy_protocol_selected": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 690.9597598424708,
+      "gpu_stream_fps": 851.2977920120184,
+      "e2e_per_pass_fps": [
+        692.8451867397582,
+        716.556344263421,
+        672.6442787065492,
+        683.2973518562873
+      ],
+      "gpu_stream_per_pass_fps": [
+        854.1680897911606,
+        871.3062551057851,
+        838.6471872753422,
+        841.8359262297416
+      ],
+      "median_pairs": 555679.0
+    }
+  }
+}

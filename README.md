@@ -34,6 +34,21 @@ The same independently trained Stage 18 checkpoint (identical SHA-256) was porte
 
 Separate machine/run, same 4×289 legacy timing protocol and local model. The RDNA2 paired exact optimization improves fixed GPU/event-wall throughput by 16.88%/6.43%; moving by 16.43%/5.72%. The optimized fixed event-wall interval exceeds the GPU event interval by about 0.222 ms; host dispatch/driver/synchronization and PCIe readback may contribute, so the older CPU's IPC alone cannot be isolated as the cause. Rendering is GPU-resident; asset upload, display, and frame readback are excluded. These results are **not official paper-checkpoint benchmarks**. See [RDNA2 build and full analysis](README_STAGE18_RDNA2.md) and [sanitized numerical record](reports/stage18_rdna2_summary.json).
 
+## Official Sear Steak checkpoint — cross-GPU comparison (2026-12-28 JST)
+
+This **separate inference-only experiment** uses the paper authors' original 7k numeric CPS checkpoint (450,886 Gaussians), not the independently trained 779,726-point Stage 18 model above. The original checkpoint, three contiguous normalized arrays and camera JSON have identical SHA-256 values across the two AMD machines. Original checkpoint: [author HF](https://huggingface.co/laputazz/Flash4DGS); reference: [Flash4DGS Appendix D, Table 12](https://arxiv.org/html/2612.30011v1).
+
+| Device/configuration | GPU stream / paper FPS | Event-wall sync FPS | RGB float PSNR |
+|---|---:|---:|---:|
+| RTX 4090 / original paper, author-reported | 1930 | not reported | 34.17 dB |
+| RX 6900 XT (2020 launch), RDNA2 HIP mode 4/1 | **878.51** | **739.73** | 34.129865 dB |
+| Radeon 8060S **integrated GPU**, RDNA3.5 HIP mode 4/0 | **509.77** | **456.83** | 34.129865 dB |
+| RX 6900 XT same mode 4/0 as 8060S | 841.99 | 681.38 | 34.129865 dB |
+
+AMD results are paired fixed-camera four-pass means (1352×1014, 300 timestamps, first 11 frames discarded per pass). GPU event spans and synchronized event-wall are separate measurements; original paper FPS is not the same instrumentation. The device-specific modes use identical numerical weights and exact RGB/key parity against each local baseline; CPU, ROCm version and GPU differ, so this is not a controlled GPU-only experiment. RX mode 4/1 and mode 4/0 separate standalone legacy protocol runs were 817.05/651.15 and 851.30/690.96 GPU/event-wall FPS respectively; 8060S mode 4/0 standalone 487.52/433.29. Runtime drift is disclosed rather than treating paired and standalone results as additive. The source footage and model files remain local and are not redistributed.
+
+[RX official checkpoint analysis](README_STAGE18_OFFICIAL_RDNA2.md) · [RX aggregate](reports/stage18_official_sear_rdna2.json) · [8060S aggregate](reports/stage18_official_sear_strixhalo.json).
+
 ## Historical Stage 14: upstream-informed HIP training and synchronized inference (2026-12-28 JST)
 
 We reviewed the new Apache-2.0 Flash4DGS source at [f7fb06749a4bed65e61614422fa6e565e253f08f](https://github.com/BinCVER/Flash4DGS/tree/f7fb06749a4bed65e61614422fa6e565e253f08f), and independently implemented 300k first-timestamp calibrated MVS / spatial KNN initialization, FP32 fused loss and Adam, checkpoint-state continuity, and wave32 pair reservation / guarded padded sort. No author code or weights are distributed. The independent model and published numeric CPS interoperability experiments remain distinct.
