@@ -1,0 +1,185 @@
+{
+  "status": "completed",
+  "date_jst": "2026-12-28",
+  "model": "independently trained Stage18 Sear Steak, 779726 Gaussians",
+  "resolution": [
+    1352,
+    1014
+  ],
+  "hardware": {
+    "gpu": "Radeon RX 6900 XT (RDNA2, gfx1030, 16 GB)",
+    "cpu": "Ryzen Threadripper 3990X (Zen 2, 64 cores, 128 threads)",
+    "os": "Windows 11 Pro",
+    "pytorch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333"
+  },
+  "model_sha256": "dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222",
+  "config": [
+    "wave32",
+    4,
+    1
+  ],
+  "quality": {
+    "mean_psnr_db": 34.02790326453317,
+    "mean_rgb8_psnr_db": 34.01377450289498,
+    "sentinel_max_abs": 0.0,
+    "sentinel_max_rmse": 0.0
+  },
+  "fixed_parity": {
+    "frames": 300,
+    "max_delta": 0.0,
+    "max_rmse": 0.0,
+    "differing_frames": 0,
+    "key_count_mismatch_frames": 0,
+    "key_mismatch_frames": 0,
+    "pass_gate": true
+  },
+  "moving_parity": {
+    "frames": 300,
+    "max_delta": 0.0,
+    "max_rmse": 0.0,
+    "differing_frames": 0,
+    "key_count_mismatch_frames": 0,
+    "key_mismatch_frames": 0,
+    "pass_gate": true
+  },
+  "fixed_paired": {
+    "base": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 731.6354749029413,
+      "gpu_stream_fps": 870.0336131202622,
+      "event_wall_fps": 779.2721166999094,
+      "e2e_mean_ms": 1.366800865051903,
+      "gpu_stream_mean_ms": 1.1493808801405159,
+      "e2e_p95_ms": 1.6375,
+      "gpu_stream_p95_ms": 1.2802000045776367,
+      "median_pairs": 626041.0
+    },
+    "stage14": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 776.8057104089816,
+      "gpu_stream_fps": 1016.9320082158912,
+      "event_wall_fps": 829.4117440254553,
+      "e2e_mean_ms": 1.2873231833910033,
+      "gpu_stream_mean_ms": 0.9833499112240583,
+      "e2e_p95_ms": 1.5502500000000001,
+      "gpu_stream_p95_ms": 1.0403249859809875,
+      "median_pairs": 626041.0
+    }
+  },
+  "moving_paired": {
+    "base": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 735.7253997865633,
+      "gpu_stream_fps": 868.9372101519455,
+      "event_wall_fps": 780.5621654631087,
+      "e2e_mean_ms": 1.3592027681660899,
+      "gpu_stream_mean_ms": 1.150831139830157,
+      "e2e_p95_ms": 1.6171,
+      "gpu_stream_p95_ms": 1.2609249651432037,
+      "median_pairs": 635073.0
+    },
+    "stage14": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 775.5303795912606,
+      "gpu_stream_fps": 1011.6789442209545,
+      "event_wall_fps": 825.2140291810244,
+      "e2e_mean_ms": 1.2894401384083045,
+      "gpu_stream_mean_ms": 0.9884558789251585,
+      "e2e_p95_ms": 1.5352,
+      "gpu_stream_p95_ms": 1.0461250245571136,
+      "median_pairs": 635073.0
+    }
+  },
+  "legacy_protocol_optimized": {
+    "passes": 4,
+    "discard_first": 11,
+    "frames_included": 1156,
+    "e2e_fps": 815.153908603054,
+    "gpu_stream_fps": 1008.7672021200391,
+    "e2e_per_pass_fps": [
+      813.1392040858416,
+      815.62799686844,
+      817.5088327727692,
+      814.3524404649191
+    ],
+    "gpu_stream_per_pass_fps": [
+      1004.9828379227093,
+      1011.5704098989578,
+      1008.8080499194119,
+      1009.7304497965239
+    ],
+    "median_pairs": 626041.0
+  },
+  "baseline_profile_median_ms": {
+    "project": 0.09850000217556953,
+    "tile_count": 0.031170000511338003,
+    "scan": 0.05145999975502491,
+    "emit": 0.25038500130176544,
+    "sort": 0.17019999772310257,
+    "compose": 0.561489999294281,
+    "host_count_readback_wait_ms": 0.22585000260733068
+  },
+  "thread_screen": [
+    {
+      "threads": 1,
+      "mean_ms": 1.4632324324324326,
+      "fps": 683.4184220053343
+    },
+    {
+      "threads": 4,
+      "mean_ms": 1.4104756756756756,
+      "fps": 708.9806774022949
+    },
+    {
+      "threads": 4,
+      "mean_ms": 1.340316216216216,
+      "fps": 746.092592107147
+    },
+    {
+      "threads": 16,
+      "mean_ms": 1.3888972972972973,
+      "fps": 719.9956411074701
+    }
+  ],
+  "pcie_pinned_wall_copy": {
+    "4194304_h2d": {
+      "pinned": true,
+      "bytes": 4194304,
+      "wall_median_ms": 0.3765,
+      "wall_GBps": 11.140249667994688
+    },
+    "4194304_d2h": {
+      "pinned": true,
+      "bytes": 4194304,
+      "wall_median_ms": 0.2973,
+      "wall_GBps": 14.107985200134543
+    },
+    "67108864_h2d": {
+      "pinned": true,
+      "bytes": 67108864,
+      "wall_median_ms": 2.6155999999999997,
+      "wall_GBps": 25.6571585869399
+    },
+    "67108864_d2h": {
+      "pinned": true,
+      "bytes": 67108864,
+      "wall_median_ms": 2.6218,
+      "wall_GBps": 25.59648485773133
+    }
+  },
+  "caveat": "Separate machine and run. Host/driver/synchronization cannot be isolated to Zen 2 IPC alone. GPU-resident timing excludes model upload, GT/readback/display. No source footage, weights, private path or machine identifiers distributed.",
+  "strix_halo_legacy_reference": {
+    "gpu_stream_fps": 524.606949,
+    "e2e_fps": 488.942043,
+    "mean_psnr_db": 34.0279032998
+  }
+}

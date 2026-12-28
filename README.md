@@ -23,6 +23,17 @@ Stage 18 exceeds 34 dB in both RGB float and rounded RGB8 (34.0138 dB) and excee
 
 [Stage 15 recipe](README_STAGE15.md) · [Stage 16 SO(4) and initialization](README_STAGE16.md) · [Stage 17 refit](README_STAGE17.md) · [Stage 18 refinement](README_STAGE18.md) · [Stage 18 aggregate results](reports/stage18_training_summary.json) · [Exact inference dispatch and paired results](stage18_inference_dispatch.md).
 
+## Stage 18 on RDNA2 (Radeon RX 6900 XT, December 2020 launch)
+
+The same independently trained Stage 18 checkpoint (identical SHA-256) was ported to the Radeon RX 6900 XT paired with a 64-core Zen 2 Threadripper 3990X. Exact stable radix prefix emission and the existing safe early-termination blend reached 34.0279 dB, with no RGB or valid sort-key discrepancies on 300 fixed and 300 moving-camera frames against the local baseline.
+
+| Same Stage 18 Sear Steak checkpoint, 1352×1014 | GPU stream FPS | Event-wall synchronized FPS | RGB float PSNR |
+|---|---:|---:|---:|
+| Radeon 8060S (Strix Halo integrated GPU; RDNA 3.5) | 524.61 | 488.94 | 34.0279 dB |
+| Radeon RX 6900 XT (2020 discrete GPU; RDNA 2) | **1,008.77** | **815.15** | 34.0279 dB |
+
+Separate machine/run, same 4×289 legacy timing protocol and local model. The RDNA2 paired exact optimization improves fixed GPU/event-wall throughput by 16.88%/6.43%; moving by 16.43%/5.72%. The optimized fixed event-wall interval exceeds the GPU event interval by about 0.222 ms; host dispatch/driver/synchronization and PCIe readback may contribute, so the older CPU's IPC alone cannot be isolated as the cause. Rendering is GPU-resident; asset upload, display, and frame readback are excluded. These results are **not official paper-checkpoint benchmarks**. See [RDNA2 build and full analysis](README_STAGE18_RDNA2.md) and [sanitized numerical record](reports/stage18_rdna2_summary.json).
+
 ## Historical Stage 14: upstream-informed HIP training and synchronized inference (2026-12-28 JST)
 
 We reviewed the new Apache-2.0 Flash4DGS source at [f7fb06749a4bed65e61614422fa6e565e253f08f](https://github.com/BinCVER/Flash4DGS/tree/f7fb06749a4bed65e61614422fa6e565e253f08f), and independently implemented 300k first-timestamp calibrated MVS / spatial KNN initialization, FP32 fused loss and Adam, checkpoint-state continuity, and wave32 pair reservation / guarded padded sort. No author code or weights are distributed. The independent model and published numeric CPS interoperability experiments remain distinct.
