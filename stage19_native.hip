@@ -2,7 +2,12 @@
 #define NOMINMAX
 #include "stage18_inference_dispatch.hip"
 #include "stage19_cps_io.hpp"
+#ifndef STAGE19_NO_WMMA
 #include "stage19_wmma.hpp"
+#else
+// RDNA2 has no native WMMA path. This stub cannot launch a matrix kernel.
+inline int stage19_wmma_render(const int*,const float*,const float*,const int*,const float*,const float*,float,float,int,int,int,Proj*,float*,long long*,long long*,uint64_t*,uint64_t*,size_t,void*,size_t,long long*,float*,unsigned long long*,int,hipStream_t){return hipErrorNotSupported;}
+#endif
 #include "stage19_padded.hpp"
 #include <chrono>
 #include <iostream>
@@ -137,13 +142,18 @@ static void wmma_experiment(Inputs19& in,const std::filesystem::path& data,const
 }
 
 int main(int argc,char** argv){try{
- req(argc>=3,"usage: stage19_native.exe <official Sear directory> <report.json> [--timing-only] [--passes N]");std::filesystem::path data=argv[1],dst=argv[2];bool do_quality=true,do_timing=true,do_wmma=false,do_padded=false;int passes=4;for(int i=3;i<argc;i++){std::string a=argv[i];if(a=="--timing-only")do_quality=false;else if(a=="--quality-only")do_timing=false;else if(a=="--wmma-gate")do_wmma=true;else if(a=="--padded-gate")do_padded=true;else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else throw std::runtime_error("unknown argument");}req(passes>=1&&passes<=4,"passes");
- hipDeviceProp_t prop{};hc(hipGetDeviceProperties(&prop,0));req(std::string(prop.gcnArchName).find("gfx1151")!=std::string::npos,"expected gfx1151");
+ req(argc>=3,"usage: stage19_native.exe <official Sear directory> <report.json> [--timing-only] [--quality-only] [--passes N] [--blend 0|1]");std::filesystem::path data=argv[1],dst=argv[2];bool do_quality=true,do_timing=true,do_wmma=false,do_padded=false;int passes=4,blend=0;for(int i=3;i<argc;i++){std::string a=argv[i];if(a=="--timing-only")do_quality=false;else if(a=="--quality-only")do_timing=false;else if(a=="--wmma-gate")do_wmma=true;else if(a=="--padded-gate")do_padded=true;else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else if(a=="--blend"&&i+1<argc)blend=std::stoi(argv[++i]);else throw std::runtime_error("unknown argument");}req(passes>=1&&passes<=4&&blend>=0&&blend<=1,"passes/blend");
+ hipDeviceProp_t prop{};hc(hipGetDeviceProperties(&prop,0));
+#ifdef STAGE19_NO_WMMA
+ req(std::string(prop.gcnArchName).find("gfx1030")!=std::string::npos,"expected gfx1030 RDNA2");req(!do_wmma,"WMMA unsupported on gfx1030");
+#else
+ req(std::string(prop.gcnArchName).find("gfx1151")!=std::string::npos,"expected gfx1151");
+#endif
  auto begin=Clock::now();auto m=model(data/"cps_export.npz");auto cam=camera(data/"cameras.json");auto hg=hash(m.G),hC=hash(m.C),ho=hash(m.O);
  req(hg=="b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643"&&hC=="03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf"&&ho=="68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501","normalized byte hash");
- Inputs19 in(m,cam.first);if(do_wmma){wmma_experiment(in,data,dst);return 0;}if(do_padded){wmma_experiment(in,data,dst,8,8);return 0;}Render19 base(in,0),test(in,4);double setup=ms(begin,Clock::now());Quality19 q;
+ Inputs19 in(m,cam.first);if(do_wmma){wmma_experiment(in,data,dst);return 0;}if(do_padded){wmma_experiment(in,data,dst,8,8);return 0;}Render19 base(in,0),test(in,4,blend);double setup=ms(begin,Clock::now());Quality19 q;
  if(do_quality){synth();req(file_sha256(data/"cam00_rgb_1352x1014.npy")=="1e46dea84611e169ea4a1eabc02c1bb3d4188e628eb624366ea8fffedc03fd27","GT SHA mismatch");Ground gt(data/"cam00_rgb_1352x1014.npy");q=quality(base,test,gt);req(q.count_bad==0&&q.key_bad==0&&q.max_rgb==0&&q.max_rmse==0,"quality parity");}
  Samples19 a,b;if(do_timing)for(bool ev:{false,true})for(int rep=0;rep<passes;rep++){if(rep%2){timed_pass(test,b,ev);timed_pass(base,a,ev);}else{timed_pass(base,a,ev);timed_pass(test,b,ev);}}
- std::ofstream o(dst);req(bool(o),"report write");o<<std::setprecision(15)<<"{\"renderer\":\"native C++ HIP\",\"model_sha256\":\""<<m.npz_sha<<"\",\"G_sha256\":\""<<hg<<"\",\"C_sha256\":\""<<hC<<"\",\"O_sha256\":\""<<ho<<"\",\"camera_sha256\":\""<<cam.second<<"\",\"points\":"<<m.n<<",\"coeff_rows\":"<<m.C.size()/3<<",\"setup_ms\":"<<setup<<",\"quality\":";
+ std::ofstream o(dst);req(bool(o),"report write");o<<std::setprecision(15)<<"{\"renderer\":\"native C++ HIP\",\"model_sha256\":\""<<m.npz_sha<<"\",\"G_sha256\":\""<<hg<<"\",\"C_sha256\":\""<<hC<<"\",\"O_sha256\":\""<<ho<<"\",\"camera_sha256\":\""<<cam.second<<"\",\"points\":"<<m.n<<",\"coeff_rows\":"<<m.C.size()/3<<",\"blend\":"<<blend<<",\"setup_ms\":"<<setup<<",\"quality\":";
  if(do_quality)qjson(o,q);else o<<"null";o<<",\"base_mode0\":";timing_json(o,a);o<<",\"stable_mode4\":";timing_json(o,b);o<<"}\n";std::cout<<"FINAL native report written\n";return 0;
  }catch(const std::exception& e){std::cerr<<"ERROR "<<e.what()<<"\n";return 1;}}
