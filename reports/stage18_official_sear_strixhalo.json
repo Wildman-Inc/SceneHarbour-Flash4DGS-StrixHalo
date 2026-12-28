@@ -1,0 +1,177 @@
+{
+  "source": {
+    "author_model": "https://huggingface.co/laputazz/Flash4DGS/resolve/main/n3dv/sear_steak/point_cloud/iteration_7000/cps_export.npz",
+    "npz_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+    "npz_bytes": 48995166,
+    "G": {
+      "shape": [
+        450886,
+        18
+      ],
+      "dtype": "float32",
+      "sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643"
+    },
+    "C": {
+      "shape": [
+        1490111,
+        3
+      ],
+      "dtype": "float32",
+      "sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf"
+    },
+    "O": {
+      "shape": [
+        450887
+      ],
+      "dtype": "int32",
+      "sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501"
+    },
+    "camera_json_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+    "target_sha256": "1e46dea84611e169ea4a1eabc02c1bb3d4188e628eb624366ea8fffedc03fd27",
+    "dll_sha256": "0e48664e4ead4423b93a011bfbdd0032382dcaf749172d6095517a543597c314"
+  },
+  "hardware": "MS-S1 Max AMD Ryzen AI Max+ 395 Radeon 8060S iGPU (gfx1151)",
+  "torch_version": "2.15.0+rocm10.2.0",
+  "hip_version": "7.17.26434",
+  "resolution": [
+    1352,
+    1014
+  ],
+  "camera": "official fixed cam00",
+  "frames": 300,
+  "temporal_bins": 128,
+  "quality": {
+    "rgb_float_psnr_db": 34.12986499103493,
+    "rgb8_round_psnr_db": 34.115199242772526,
+    "mean_channel_psnr_db": 34.72667337633649
+  },
+  "mode_selection": "predeclared modes (4,0),(4,1); exact parity before timing; no quality tuning",
+  "parity": [
+    {
+      "config": [
+        4,
+        0
+      ],
+      "max_rgb_delta": 0.0,
+      "max_rmse": 0.0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "frames": 300,
+      "exact_pass": true
+    },
+    {
+      "config": [
+        4,
+        1
+      ],
+      "max_rgb_delta": 0.0,
+      "max_rmse": 0.0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "frames": 300,
+      "exact_pass": true
+    }
+  ],
+  "timings": {
+    "mode4_blend0": {
+      "standalone": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 433.2892860041002,
+        "gpu_stream_fps": 487.52291522225397,
+        "e2e_per_pass_fps": [
+          433.24523014241475,
+          423.0728409926842,
+          433.62720454045194,
+          443.70326722205834
+        ],
+        "gpu_stream_per_pass_fps": [
+          487.88928896955656,
+          476.24289594157034,
+          483.1778079574681,
+          503.6015362785568
+        ],
+        "median_pairs": 555679.0
+      },
+      "paired": {
+        "base": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "e2e_fps": 446.8359876138301,
+          "gpu_stream_fps": 483.12895796476903,
+          "event_wall_fps": 448.27452890554434,
+          "e2e_mean_ms": 2.2379576124567473,
+          "gpu_stream_mean_ms": 2.0698407402706804,
+          "e2e_p95_ms": 2.728125,
+          "gpu_stream_p95_ms": 2.541849970817566,
+          "median_pairs": 555679.0
+        },
+        "stage14": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "e2e_fps": 460.55877811684445,
+          "gpu_stream_fps": 509.76805672412075,
+          "event_wall_fps": 456.83247301161396,
+          "e2e_mean_ms": 2.171275519031142,
+          "gpu_stream_mean_ms": 1.9616764660112587,
+          "e2e_p95_ms": 2.68125,
+          "gpu_stream_p95_ms": 2.480924904346466,
+          "median_pairs": 555679.0
+        }
+      }
+    },
+    "mode4_blend1": {
+      "standalone": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 427.1040527445426,
+        "gpu_stream_fps": 480.81310490367224,
+        "e2e_per_pass_fps": [
+          422.22702401975033,
+          430.56704189566307,
+          427.8570785622581,
+          427.85188448768963
+        ],
+        "gpu_stream_per_pass_fps": [
+          476.0195687823622,
+          486.3435909395594,
+          481.52068629536535,
+          479.48445640821325
+        ],
+        "median_pairs": 555679.0
+      },
+      "paired": {
+        "base": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "e2e_fps": 447.8054125883835,
+          "gpu_stream_fps": 478.18347999991073,
+          "event_wall_fps": 442.34801079237303,
+          "e2e_mean_ms": 2.233112802768166,
+          "gpu_stream_mean_ms": 2.0912474851707272,
+          "e2e_p95_ms": 2.652725,
+          "gpu_stream_p95_ms": 2.578274965286255,
+          "median_pairs": 555679.0
+        },
+        "stage14": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "e2e_fps": 449.9583107397303,
+          "gpu_stream_fps": 488.7080343438347,
+          "event_wall_fps": 443.3495874394306,
+          "e2e_mean_ms": 2.2224281141868514,
+          "gpu_stream_mean_ms": 2.046211499965727,
+          "e2e_p95_ms": 2.6436249999999997,
+          "gpu_stream_p95_ms": 2.4838249683380127,
+          "median_pairs": 555679.0
+        }
+      }
+    }
+  }
+}
