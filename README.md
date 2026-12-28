@@ -5,6 +5,23 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
+## Stage 19: standalone C++/HIP inference on RDNA 2 and RDNA 3.5 (2026-12-28 JST)
+
+Native executable reads the authors' original Sear Steak 7k CPS NPZ, camera JSON and local RGB NPY, performs FP64 model normalization, builds temporal candidate lists, manages persistent GPU buffers, renders and evaluates quality without Python/Torch/ctypes in the executable. Both AMD GPUs have byte-identical checkpoint and normalized G/C/O hashes. All 300 held-out frames are RGB and valid packed-key identical against each local exact reference; cross-device raw RGB/key hashes agree on sampled frames 0/150/299. The separately trained Stage 18 model remains unchanged.
+
+| Native stable mode 4/0, 1352×1014 | GPU event FPS | Plain synchronized wall FPS | Event-wall FPS | RGB float PSNR |
+|---|---:|---:|---:|---:|
+| RX 6900 XT (2020, RDNA2) clean session | **853.16** | **682.45** | **702.81** | 34.12986 dB |
+| Radeon 8060S (RDNA3.5 iGPU), two sessions pooled by mean latency | **527.08** | **497.57** | **480.10** | 34.12986 dB |
+| 8060S initial session | 505.42 | 478.01 | 458.71 | 34.12986 dB |
+| 8060S repeat session | 550.70 | 518.80 | 503.59 | 34.12986 dB |
+
+Each session: four passes of 289 measured frames (11 discarded per pass). RX contended repeat excluded and optional blend1 incomplete; only like-for-like mode 4/0 shown. GPU event and synchronized host wall timing are separate. Native deployment removes Python overhead but not necessarily all host/driver/sync costs; session variability precludes claiming a large causal C++-only speedup. WMMA was implemented and actual gfx1151 instruction emission confirmed; approximate projection failed exact parity and conservative exact WMMA offered no throughput gain. Default mode 4 remains vector FP32, with WMMA diagnostics opt-in on RDNA3.5 and excluded on RDNA2.
+
+The [updated upstream Sear Steak result](https://github.com/BinCVER/Flash4DGS/blob/2e8404a71f305029bb67240d541107ef3fcdf8d4/README.md#results) is 3,809 FPS / 34.17 dB on RTX 4090 (original [paper v1 Table 12](https://arxiv.org/html/2612.30011v1) 1,930 FPS / 34.17 dB). Its [documented benchmark](https://github.com/BinCVER/Flash4DGS/blob/2e8404a71f305029bb67240d541107ef3fcdf8d4/scripts/benchmark_fps.py) uses CPS/frozen draw with host wall time and CUDA synchronization. These are author-reported results, differing renderers, hardware and timer scope; updated checkpoint hash equality and timed Tensor Core utilization are not established. AMD comparisons match exact original CPS hashes only across the AMD devices.
+
+[Native Strix implementation and WMMA analysis](README_STAGE19_NATIVE_WMMA.md) · [Native RX 6900 XT port and measurement](README_STAGE19_NATIVE_RDNA2.md) · [Strix aggregate](stage19_native_summary.json) · [RX aggregate](stage19_native_rdna2_summary.json).
+
 ## Current Stage 18: independent full-resolution training exceeds 34 dB (2026-12-28 JST)
 
 Stage 18 is the preferred quality/throughput checkpoint in our Strix Halo research. It refines the independently trained Stage 15 model with a conservative contribution-aware 2% prune and 250 additional low-learning-rate updates. Inspired by [Fast4DGS](https://arxiv.org/abs/2612.21437) and [Prog4DGS](https://arxiv.org/abs/2612.33815), it ranks actual compositing contributions and residuals, protects poorly observed/short-duration Gaussians, and vetoes local image degradation on training-only observations. The 300-frame held-out camera is used only after candidate selection. All checkpoints and Neural3DV noncommercial data remain local; only research code and aggregate metrics are distributed.
