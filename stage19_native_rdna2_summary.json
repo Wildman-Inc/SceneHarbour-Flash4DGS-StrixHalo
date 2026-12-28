@@ -193,5 +193,359 @@
   },
   "cross_arch_sample_rgb_exact": true,
   "cross_arch_sample_keys_exact": true,
-  "wmma": "excluded from gfx1030 compilation; not supported"
+  "wmma": "excluded from gfx1030 compilation; not supported",
+  "native_mode40_uncontended_retests_20261228": [
+    {
+      "result": {
+        "renderer": "native C++ HIP",
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "points": 450886,
+        "coeff_rows": 1490111,
+        "blend": 0,
+        "setup_ms": 1486.386,
+        "quality": {
+          "frames": 300,
+          "mean_psnr_db": 34.1298628721542,
+          "mean_rgb8_psnr_db": 34.1152005009404,
+          "max_rgb_delta": 0,
+          "max_rmse": 0,
+          "key_count_mismatch_frames": 0,
+          "key_mismatch_frames": 0,
+          "sample_frames": [
+            0,
+            150,
+            299
+          ],
+          "sample_rgb_sha256": [
+            "87f3cd960d67dfcc54e5a1a03aa91901a42b4a377585244023a374116c7db18c",
+            "4ce5ee7f79a096ec4cf03e07c5ae7db624c569d12ec8844f281b6eb4d0af8651",
+            "66b0341dede00dd95908443d66749038300aa9afde519a9c460dd45487a16af2"
+          ],
+          "sample_keys_sha256": [
+            "693171ae6e19f193a589663022a7ddf4a23cf711c1fef7dcc62aa87f3c168303",
+            "dc51fa3d5f834ab285ae9b8b77ff43634c51910740d0e1ad135ccc85bb38a316",
+            "eb3300e6032fe22a81d234306cab466a386c0af33a4b2f3b654852364522f6bf"
+          ]
+        },
+        "base_mode0": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 663.461352486628,
+          "plain_mean_ms": 1.50724679930796,
+          "plain_p95_ms": 1.7343,
+          "gpu_stream_fps": 820.438866472635,
+          "gpu_mean_ms": 1.21885985765078,
+          "gpu_p95_ms": 1.37162497639656,
+          "event_wall_fps": 685.981760955533,
+          "event_wall_mean_ms": 1.45776470588235,
+          "event_wall_p95_ms": 1.668275,
+          "median_pairs": 555679,
+          "plain_per_pass_fps": [
+            659.817050311849,
+            664.236648441147,
+            683.279096577363,
+            647.501808075983
+          ],
+          "gpu_per_pass_fps": [
+            791.255126682828,
+            825.777521264854,
+            840.029591886062,
+            826.30261567761
+          ],
+          "event_wall_per_pass_fps": [
+            656.713853867306,
+            691.667536237156,
+            708.122285122865,
+            689.484549462405
+          ]
+        },
+        "stable_mode4": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 698.642705236417,
+          "plain_mean_ms": 1.43134679930796,
+          "plain_p95_ms": 1.6654,
+          "gpu_stream_fps": 856.177828465611,
+          "gpu_mean_ms": 1.16798165842736,
+          "gpu_p95_ms": 1.30899998545647,
+          "event_wall_fps": 711.889114772044,
+          "event_wall_mean_ms": 1.40471314878893,
+          "event_wall_p95_ms": 1.579525,
+          "median_pairs": 555679,
+          "plain_per_pass_fps": [
+            700.424035256777,
+            679.634916114473,
+            699.148103760352,
+            716.337349779844
+          ],
+          "gpu_per_pass_fps": [
+            853.286662130766,
+            858.829524926386,
+            853.580521710635,
+            859.050095163565
+          ],
+          "event_wall_per_pass_fps": [
+            706.982615321953,
+            716.130378349768,
+            708.374481556895,
+            716.171195148473
+          ]
+        }
+      },
+      "monitor": {
+        "sample_count": 5,
+        "max_other_sample_percent": 1.1,
+        "angelo_present": false,
+        "note": "Sparse Windows GPU engine samples; not continuous instrumentation."
+      }
+    },
+    {
+      "result": {
+        "renderer": "native C++ HIP",
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "points": 450886,
+        "coeff_rows": 1490111,
+        "blend": 0,
+        "setup_ms": 1423.4912,
+        "quality": {
+          "frames": 300,
+          "mean_psnr_db": 34.1298628721542,
+          "mean_rgb8_psnr_db": 34.1152005009404,
+          "max_rgb_delta": 0,
+          "max_rmse": 0,
+          "key_count_mismatch_frames": 0,
+          "key_mismatch_frames": 0,
+          "sample_frames": [
+            0,
+            150,
+            299
+          ],
+          "sample_rgb_sha256": [
+            "87f3cd960d67dfcc54e5a1a03aa91901a42b4a377585244023a374116c7db18c",
+            "4ce5ee7f79a096ec4cf03e07c5ae7db624c569d12ec8844f281b6eb4d0af8651",
+            "66b0341dede00dd95908443d66749038300aa9afde519a9c460dd45487a16af2"
+          ],
+          "sample_keys_sha256": [
+            "693171ae6e19f193a589663022a7ddf4a23cf711c1fef7dcc62aa87f3c168303",
+            "dc51fa3d5f834ab285ae9b8b77ff43634c51910740d0e1ad135ccc85bb38a316",
+            "eb3300e6032fe22a81d234306cab466a386c0af33a4b2f3b654852364522f6bf"
+          ]
+        },
+        "base_mode0": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 689.713560645659,
+          "plain_mean_ms": 1.44987724913495,
+          "plain_p95_ms": 1.6539,
+          "gpu_stream_fps": 822.104485248438,
+          "gpu_mean_ms": 1.21639039555635,
+          "gpu_p95_ms": 1.36085000634193,
+          "event_wall_fps": 690.137469891559,
+          "event_wall_mean_ms": 1.44898667820069,
+          "event_wall_p95_ms": 1.641,
+          "median_pairs": 555679,
+          "plain_per_pass_fps": [
+            683.415146087673,
+            703.238302884007,
+            698.267330560237,
+            674.690897019058
+          ],
+          "gpu_per_pass_fps": [
+            816.186592248794,
+            831.215508979809,
+            813.890091288148,
+            827.385132543479
+          ],
+          "event_wall_per_pass_fps": [
+            684.613327313158,
+            700.51045154322,
+            682.549845623285,
+            693.172063295004
+          ]
+        },
+        "stable_mode4": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 708.034067463398,
+          "plain_mean_ms": 1.41236141868512,
+          "plain_p95_ms": 1.6127,
+          "gpu_stream_fps": 864.155181239357,
+          "gpu_mean_ms": 1.15719956520519,
+          "gpu_p95_ms": 1.291375041008,
+          "event_wall_fps": 722.593350028407,
+          "event_wall_mean_ms": 1.38390423875433,
+          "event_wall_p95_ms": 1.554725,
+          "median_pairs": 555679,
+          "plain_per_pass_fps": [
+            709.675106316207,
+            728.424458224857,
+            685.992670559971,
+            709.329175862583
+          ],
+          "gpu_per_pass_fps": [
+            856.764154061395,
+            874.961892694019,
+            860.738729712857,
+            864.366795304048
+          ],
+          "event_wall_per_pass_fps": [
+            712.072236155678,
+            739.412016494261,
+            720.073532214819,
+            719.37682551204
+          ]
+        }
+      },
+      "monitor": {
+        "sample_count": 4,
+        "max_other_sample_percent": 1.06,
+        "angelo_present": false,
+        "note": "Sparse Windows GPU engine samples; not continuous instrumentation."
+      }
+    }
+  ],
+  "native_mode40_pooled_three_sessions": {
+    "sessions": 3,
+    "frames_included_per_timer": 3468,
+    "plain_mean_ms": 1.4363382929642434,
+    "plain_fps": 696.2148157564259,
+    "plain_fps_range": [
+      682.451002704124,
+      708.034067463398
+    ],
+    "gpu_mean_ms": 1.1657626270697865,
+    "gpu_stream_fps": 857.8075645756112,
+    "gpu_stream_fps_range": [
+      853.164678773672,
+      864.155181239357
+    ],
+    "event_wall_mean_ms": 1.4038264705882366,
+    "event_wall_fps": 712.3387547899537,
+    "event_wall_fps_range": [
+      702.808833869307,
+      722.593350028407
+    ]
+  },
+  "native_mode41_retest_20261228": {
+    "result": {
+      "renderer": "native C++ HIP",
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+      "points": 450886,
+      "coeff_rows": 1490111,
+      "blend": 1,
+      "setup_ms": 1376.6302,
+      "quality": {
+        "frames": 300,
+        "mean_psnr_db": 34.1298628721542,
+        "mean_rgb8_psnr_db": 34.1152005009404,
+        "max_rgb_delta": 0,
+        "max_rmse": 0,
+        "key_count_mismatch_frames": 0,
+        "key_mismatch_frames": 0,
+        "sample_frames": [
+          0,
+          150,
+          299
+        ],
+        "sample_rgb_sha256": [
+          "87f3cd960d67dfcc54e5a1a03aa91901a42b4a377585244023a374116c7db18c",
+          "4ce5ee7f79a096ec4cf03e07c5ae7db624c569d12ec8844f281b6eb4d0af8651",
+          "66b0341dede00dd95908443d66749038300aa9afde519a9c460dd45487a16af2"
+        ],
+        "sample_keys_sha256": [
+          "693171ae6e19f193a589663022a7ddf4a23cf711c1fef7dcc62aa87f3c168303",
+          "dc51fa3d5f834ab285ae9b8b77ff43634c51910740d0e1ad135ccc85bb38a316",
+          "eb3300e6032fe22a81d234306cab466a386c0af33a4b2f3b654852364522f6bf"
+        ]
+      },
+      "base_mode0": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "plain_fps": 670.796046899088,
+        "plain_mean_ms": 1.4907660899654,
+        "plain_p95_ms": 1.752125,
+        "gpu_stream_fps": 840.252273392267,
+        "gpu_mean_ms": 1.19011876750157,
+        "gpu_p95_ms": 1.32420000433922,
+        "event_wall_fps": 699.955822857409,
+        "event_wall_mean_ms": 1.4286615916955,
+        "event_wall_p95_ms": 1.581,
+        "median_pairs": 555679,
+        "plain_per_pass_fps": [
+          640.343880173713,
+          709.519169415747,
+          651.860780581856,
+          685.904752275649
+        ],
+        "gpu_per_pass_fps": [
+          837.858206114245,
+          843.988568192933,
+          835.616583670554,
+          843.60818374489
+        ],
+        "event_wall_per_pass_fps": [
+          695.383854293743,
+          700.590265480075,
+          691.167973428537,
+          713.06455158726
+        ]
+      },
+      "stable_mode4": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "plain_fps": 674.988803710804,
+        "plain_mean_ms": 1.48150605536332,
+        "plain_p95_ms": 1.7221,
+        "gpu_stream_fps": 848.771093580353,
+        "gpu_mean_ms": 1.17817395946146,
+        "gpu_p95_ms": 1.34249997138977,
+        "event_wall_fps": 698.989868940004,
+        "event_wall_mean_ms": 1.43063589965398,
+        "event_wall_p95_ms": 1.653025,
+        "median_pairs": 555679,
+        "plain_per_pass_fps": [
+          667.512952984915,
+          658.493899133773,
+          685.600143288058,
+          689.306776815822
+        ],
+        "gpu_per_pass_fps": [
+          888.619401608135,
+          857.458124101216,
+          829.702070249743,
+          822.459696902579
+        ],
+        "event_wall_per_pass_fps": [
+          753.27426689993,
+          706.983480071139,
+          673.087470861018,
+          668.961350700095
+        ]
+      }
+    },
+    "monitor": {
+      "sample_count": 4,
+      "max_other_sample_percent": 1.08,
+      "angelo_present": false,
+      "note": "Sparse Windows GPU engine samples; not continuous instrumentation."
+    }
+  }
 }

@@ -11,12 +11,12 @@ Native executable reads the authors' original Sear Steak 7k CPS NPZ, camera JSON
 
 | Native stable mode 4/0, 1352×1014 | GPU event FPS | Plain synchronized wall FPS | Event-wall FPS | RGB float PSNR |
 |---|---:|---:|---:|---:|
-| RX 6900 XT (2020, RDNA2) clean session | **853.16** | **682.45** | **702.81** | 34.12986 dB |
+| RX 6900 XT (2020, RDNA2), three clean sessions pooled by mean latency | **857.81** | **696.21** | **712.34** | 34.12986 dB |
 | Radeon 8060S (RDNA3.5 iGPU), two sessions pooled by mean latency | **527.08** | **497.57** | **480.10** | 34.12986 dB |
 | 8060S initial session | 505.42 | 478.01 | 458.71 | 34.12986 dB |
 | 8060S repeat session | 550.70 | 518.80 | 503.59 | 34.12986 dB |
 
-Each session: four passes of 289 measured frames (11 discarded per pass). RX contended repeat excluded and optional blend1 incomplete; only like-for-like mode 4/0 shown. GPU event and synchronized host wall timing are separate. Native deployment removes Python overhead but not necessarily all host/driver/sync costs; session variability precludes claiming a large causal C++-only speedup. WMMA was implemented and actual gfx1151 instruction emission confirmed; approximate projection failed exact parity and conservative exact WMMA offered no throughput gain. Default mode 4 remains vector FP32, with WMMA diagnostics opt-in on RDNA3.5 and excluded on RDNA2.
+Each session: four passes of 289 measured frames (11 discarded per pass). RX contended repeat excluded; two later clean mode 4/0 repeats and the initial clean run are pooled. The separate mode 4/1 follow-up is documented in the RX report; only like-for-like mode 4/0 is shown. GPU event and synchronized host wall timing are separate. Native deployment removes Python overhead but not necessarily all host/driver/sync costs; session variability precludes claiming a large causal C++-only speedup. WMMA was implemented and actual gfx1151 instruction emission confirmed; approximate projection failed exact parity and conservative exact WMMA offered no throughput gain. Default mode 4 remains vector FP32, with WMMA diagnostics opt-in on RDNA3.5 and excluded on RDNA2.
 
 The [updated upstream Sear Steak result](https://github.com/BinCVER/Flash4DGS/blob/2e8404a71f305029bb67240d541107ef3fcdf8d4/README.md#results) is 3,809 FPS / 34.17 dB on RTX 4090 (original [paper v1 Table 12](https://arxiv.org/html/2612.30011v1) 1,930 FPS / 34.17 dB). Its [documented benchmark](https://github.com/BinCVER/Flash4DGS/blob/2e8404a71f305029bb67240d541107ef3fcdf8d4/scripts/benchmark_fps.py) uses CPS/frozen draw with host wall time and CUDA synchronization. These are author-reported results, differing renderers, hardware and timer scope; updated checkpoint hash equality and timed Tensor Core utilization are not established. AMD comparisons match exact original CPS hashes only across the AMD devices.
 

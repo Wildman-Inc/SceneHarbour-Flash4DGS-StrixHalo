@@ -52,3 +52,17 @@ Published author paper/updated benchmark (1,930 and subsequently reported 3,809 
 A second mode4/0 timing-only session completed but is **not an uncontended benchmark**: during event passes an unrelated user workload consumed ~93–98% GPU compute; native base event GPU passes fell as low as 43.0FPS. Full second session measurements are included only in diagnostic aggregate with explicit invalid-for-comparison flag, not used as chart bars or averaged with the valid initial run. Its mode4 numbers plain636.574, GPU550.278, event-wall432.116. Optional mode4/1 launch was canceled before completion to avoid competing with the active user workload; no native mode4/1 result is claimed. No unrelated jobs were stopped or modified. Further repetition requires a genuinely idle GPU. Earlier Python mode4/1 results remain separate and unchanged.
 
 Native result JSON is local ignored under outputs/stage19_native_rdna2. Sanitized aggregate `stage19_native_rdna2_summary.json` contains only benchmark numbers and content hashes. No video, checkpoint, dataset, raw camera, executable, DLL or private paths included.
+
+## Uncontended follow-up (2026-12-28, 22:30 JST)
+
+After the user's existing rendering workload ended, four low-utilization preflight samples showed no Angelo process. Two full native mode 4/0 sessions and one separate mode 4/1 session were completed with the same executable SHA-256 abcc85e6fab9b7fcc6df19332b061f942d283c301dd00e3216998d131471469b, original author CPS, camera and ground truth. Sparse background GPU counter samples showed no Angelo process and at most 1.10% competing sampled engine activity; sampling is not continuous. No user workload was stopped. Every session independently passes all 300 per-device RGB/key gates and returns exactly 34.1298628721542 dB float PSNR and 34.1152005009404 dB RGB8 PSNR.
+
+| Session | Plain sync FPS | GPU event FPS | Event-wall FPS |
+|---|---:|---:|---:|
+| Initial mode 4/0 | 682.45 | 853.16 | 702.81 |
+| 22:31 mode 4/0 repeat A | 698.64 | 856.18 | 711.89 |
+| 22:32 mode 4/0 repeat B | 708.03 | 864.16 | 722.59 |
+| **Mode 4/0 pooled (3 sessions)** | **696.21** | **857.81** | **712.34** |
+| 22:33 mode 4/1 (separate) | 674.99 | 848.77 | 698.99 |
+
+Each timer includes 1,156 frames per session; the three-session aggregate is 3,468 frames per timer, pooled via mean frame latency (not arithmetic FPS or peak selection). Mode 4/1 is separate and not pooled; mode 4/0 is retained for the like-for-like chart. Previously contended results are excluded. The plain vs GPU-event timer gap includes CPU/driver dispatch and synchronization, but does not isolate the 3990X's Zen 2 architecture or prove a CPU-only bottleneck. Updated author-reported RTX 4090 FPS remains a different renderer and documented timer scope, with its exact updated checkpoint identity unconfirmed.
