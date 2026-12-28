@@ -1,0 +1,153 @@
+{
+  "stage": 17,
+  "status": "completed_rejected",
+  "selection": {
+    "criterion": "fixed 40 train-camera observations raw PSNR, choose exact step500 winner if +.03dB vs Stage15 validation; optional additional500 steps, choose step1000 if raw >= step500, otherwise retain step500; no heldout used",
+    "trials": [
+      {
+        "name": "stage17_fixed_gain_500",
+        "gain_strength": 1.0,
+        "baseline": {
+          "step": 0,
+          "train_raw_psnr": 31.794800985774714,
+          "train_gain_psnr": 36.131959237908745
+        },
+        "at_500": {
+          "step": 500,
+          "train_raw_psnr": 31.849107380216743,
+          "train_gain_psnr": 36.23056731795248
+        },
+        "elapsed_seconds": 125.03363910014741
+      },
+      {
+        "name": "stage17_half_gain_500",
+        "gain_strength": 0.5,
+        "baseline": {
+          "step": 0,
+          "train_raw_psnr": 31.794800985774714,
+          "train_gain_psnr": 36.131959237908745
+        },
+        "at_500": {
+          "step": 500,
+          "train_raw_psnr": 32.18215089014781,
+          "train_gain_psnr": 35.95598418024916
+        },
+        "elapsed_seconds": 125.01728389994241
+      }
+    ],
+    "baseline_raw_psnr": 31.794800985774714,
+    "selected": "stage17_selected_1000",
+    "extra_candidate": {
+      "name": "stage17_selected_1000",
+      "at_1000": {
+        "step": 1000,
+        "train_raw_psnr": 32.307843753262574,
+        "train_gain_psnr": 35.88660169318073
+      },
+      "elapsed_seconds": 124.63611439988017
+    },
+    "status": "selected_before_holdout"
+  },
+  "final_train": {
+    "step": 1000,
+    "train_raw_psnr": 32.307843753262574,
+    "train_gain_psnr": 35.88660169318073
+  },
+  "frozen_fields_exact": true,
+  "fixed_points": 795611,
+  "quality_baseline_stage15": {
+    "rgb_float_psnr_db": 33.87897433126482,
+    "gpu_fps": 517.1650023442544,
+    "sync_e2e_fps": 482.9259161148493
+  },
+  "heldout": {
+    "resolution": [
+      1352,
+      1014
+    ],
+    "holdout": "cam00 all 300 frames, fixed-geometry appearance candidate selected on train validation before holdout",
+    "frames": 300,
+    "mean_psnr_db": 33.741519596203,
+    "mean_channel_psnr_db": 34.37149517590195,
+    "mean_rgb8_round_psnr_db": 33.728311689043615,
+    "mean_rgb_mse": 0.0004241421694556872,
+    "timing": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 492.50451583184736,
+      "gpu_stream_fps": 525.4706933616462,
+      "e2e_per_pass_fps": [
+        486.8231789149301,
+        492.86312031470936,
+        497.9335756610069,
+        492.52394663358183
+      ],
+      "gpu_stream_per_pass_fps": [
+        520.1772080424568,
+        525.064375810827,
+        529.7854963325339,
+        526.9491656508795
+      ],
+      "median_pairs": 627392.0
+    },
+    "gpu_p95_ms": 2.0654749870300293,
+    "e2e_p95_ms": 2.2613,
+    "parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "quality_pass": true,
+      "reference": "full sentinel",
+      "full_model_points": 795611,
+      "max_binned_active_slots": 174950
+    },
+    "index_setup_seconds": 0.2728472000453621,
+    "bins": 128,
+    "mode": -1,
+    "stage14_exact_inference_gate": {
+      "configuration": "published fixed Stage14 wave6/c1, no heldout tuning",
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "key_count_mismatch_frames": 0,
+      "key_mismatch_frames": 0,
+      "exact_pass": true
+    },
+    "paired_stage14_timing": {
+      "base": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 449.4123777654703,
+        "gpu_stream_fps": 466.0359199125108,
+        "event_wall_fps": 426.4578744653367,
+        "e2e_mean_ms": 2.2251278546712805,
+        "gpu_stream_mean_ms": 2.1457573488921855,
+        "e2e_p95_ms": 2.6119,
+        "gpu_stream_p95_ms": 2.4203500747680664,
+        "median_pairs": 627392.0
+      },
+      "stage14": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 453.99757629702225,
+        "gpu_stream_fps": 434.97100774140716,
+        "event_wall_fps": 403.9422950959903,
+        "e2e_mean_ms": 2.2026549307958474,
+        "gpu_stream_mean_ms": 2.2990038007188422,
+        "e2e_p95_ms": 2.4736,
+        "gpu_stream_p95_ms": 2.5238999128341675,
+        "median_pairs": 627392.0
+      }
+    }
+  },
+  "adoption": "rejected RGB float quality below Stage15, synchronous FPS also below 500. No additional heldout candidate evaluated. Stage15 retained.",
+  "total_extra_steps_across_arms": 1500,
+  "source_sha256": {
+    "stage17_appearance.py": "ed5a622b23a39cfbd01119770b1774a17e5a137c141e7a0a27fd49e436e26c57",
+    "stage17_eval.py": "af8400749b833e80b0e080925f9f593f3afa6f99060d9adca3ddfaa47ad65e3c",
+    "stage17_supervisor.py": "343f2ac26ef49afb715b45ba7e739b5a60a6fcd7a69fbb0bd593f92db9777f5b"
+  }
+}
