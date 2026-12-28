@@ -1,0 +1,298 @@
+{
+  "method": "fixed topology/SH/time-sigma, gain-free fused FP32 L1+SSIM plus 0.25 MSE, four full-resolution train views only",
+  "source": "stage14_selected_full_7k",
+  "base": {
+    "raw_psnr": 28.154800622022606,
+    "timing": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 493.29698582313114,
+      "gpu_stream_fps": 557.3891989894099,
+      "e2e_per_pass_fps": [
+        524.900822804743,
+        504.91426590707067,
+        423.9288937758877,
+        536.433684917044
+      ],
+      "gpu_stream_per_pass_fps": [
+        595.1731265841515,
+        574.4304918076298,
+        475.31308021885826,
+        605.5469375760131
+      ],
+      "median_pairs": 451617.0,
+      "index_setup_seconds": 0.18950710003264248,
+      "gpu_p95_ms": 1.9856999814510345,
+      "e2e_p95_ms": 2.2864999999999998
+    },
+    "points": 439472
+  },
+  "gate": {
+    "min_raw_psnr_gain": 0.15,
+    "min_train_sync_fps": 530.0,
+    "min_heldout_sync_fps": 500.0,
+    "min_heldout_psnr_gain": 0.05
+  },
+  "curves": [
+    {
+      "step": 250,
+      "raw_psnr": 28.278030379226653,
+      "delta_from_baseline": 0.12322975720404727,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 512.8590079603172,
+        "gpu_stream_fps": 580.9418033892929,
+        "e2e_per_pass_fps": [
+          521.1099100138753,
+          475.2281177184446,
+          521.0153995205577,
+          538.5459111320981
+        ],
+        "gpu_stream_per_pass_fps": [
+          578.314258754283,
+          550.3055436453022,
+          588.6722761545266,
+          609.6456069841408
+        ],
+        "median_pairs": 451880.0,
+        "index_setup_seconds": 0.14314009994268417,
+        "gpu_p95_ms": 1.9725250005722046,
+        "e2e_p95_ms": 2.30525
+      },
+      "eligible": false
+    },
+    {
+      "step": 500,
+      "raw_psnr": 28.335028743203196,
+      "delta_from_baseline": 0.1802281211805905,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 515.9364098555994,
+        "gpu_stream_fps": 581.3554977982863,
+        "e2e_per_pass_fps": [
+          515.3441491409535,
+          529.9340296311972,
+          528.1964613030297,
+          492.08232724632614
+        ],
+        "gpu_stream_per_pass_fps": [
+          583.6582169563166,
+          598.8038860894527,
+          601.2572318415271,
+          545.2673817273721
+        ],
+        "median_pairs": 452055.0,
+        "index_setup_seconds": 0.15552200004458427,
+        "gpu_p95_ms": 1.881424993276596,
+        "e2e_p95_ms": 2.135325
+      },
+      "eligible": false
+    },
+    {
+      "step": 750,
+      "raw_psnr": 28.390454620465583,
+      "delta_from_baseline": 0.2356539984429773,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 494.4898812869244,
+        "gpu_stream_fps": 568.6650243238041,
+        "e2e_per_pass_fps": [
+          496.52339132004954,
+          498.7171407528179,
+          497.1933521291918,
+          485.7420424024231
+        ],
+        "gpu_stream_per_pass_fps": [
+          574.0645594127603,
+          571.4129818615058,
+          571.5204456217893,
+          557.9462965208227
+        ],
+        "median_pairs": 452182.0,
+        "index_setup_seconds": 0.18953950004652143,
+        "gpu_p95_ms": 2.0314499139785767,
+        "e2e_p95_ms": 2.3026999999999997
+      },
+      "eligible": false
+    },
+    {
+      "step": 1000,
+      "raw_psnr": 28.430163316219183,
+      "delta_from_baseline": 0.275362694196577,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 478.8960137789486,
+        "gpu_stream_fps": 545.3920729386334,
+        "e2e_per_pass_fps": [
+          475.9771530966513,
+          461.2292893685532,
+          476.92318863252757,
+          503.3447169356514
+        ],
+        "gpu_stream_per_pass_fps": [
+          547.4914781109838,
+          522.5685436959725,
+          546.73113552007,
+          566.5774582549818
+        ],
+        "median_pairs": 452228.0,
+        "index_setup_seconds": 0.25694529991596937,
+        "gpu_p95_ms": 2.0921249985694885,
+        "e2e_p95_ms": 2.40245
+      },
+      "eligible": false
+    },
+    {
+      "step": 1250,
+      "raw_psnr": 28.440691687809817,
+      "delta_from_baseline": 0.2858910657872116,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 532.9815286398962,
+        "gpu_stream_fps": 590.1601028432368,
+        "e2e_per_pass_fps": [
+          561.5355529726215,
+          523.100592787004,
+          528.444967485092,
+          520.8071465553113
+        ],
+        "gpu_stream_per_pass_fps": [
+          619.3161938014209,
+          579.0660628771067,
+          584.4082714234335,
+          579.6810773910245
+        ],
+        "median_pairs": 452410.0,
+        "index_setup_seconds": 0.1295733000151813,
+        "gpu_p95_ms": 1.95762500166893,
+        "e2e_p95_ms": 2.2160499999999996
+      },
+      "eligible": true
+    },
+    {
+      "step": 1500,
+      "raw_psnr": 28.474277350160925,
+      "delta_from_baseline": 0.3194767281383193,
+      "timing": {
+        "passes": 4,
+        "discard_first": 11,
+        "frames_included": 1156,
+        "e2e_fps": 504.8410589154756,
+        "gpu_stream_fps": 557.0913589482552,
+        "e2e_per_pass_fps": [
+          521.4740863467257,
+          503.3435772749954,
+          493.2610976066425,
+          502.1071997133993
+        ],
+        "gpu_stream_per_pass_fps": [
+          573.9683322097286,
+          555.7539481847119,
+          546.0904087258114,
+          553.2998112069132
+        ],
+        "median_pairs": 452274.0,
+        "index_setup_seconds": 0.13170289993286133,
+        "gpu_p95_ms": 2.0928250551223755,
+        "e2e_p95_ms": 2.401175
+      },
+      "eligible": false
+    }
+  ],
+  "status": "finished",
+  "selected": {
+    "step": 1250,
+    "raw_psnr": 28.440691687809817,
+    "delta_from_baseline": 0.2858910657872116,
+    "timing": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 532.9815286398962,
+      "gpu_stream_fps": 590.1601028432368,
+      "e2e_per_pass_fps": [
+        561.5355529726215,
+        523.100592787004,
+        528.444967485092,
+        520.8071465553113
+      ],
+      "gpu_stream_per_pass_fps": [
+        619.3161938014209,
+        579.0660628771067,
+        584.4082714234335,
+        579.6810773910245
+      ],
+      "median_pairs": 452410.0,
+      "index_setup_seconds": 0.1295733000151813,
+      "gpu_p95_ms": 1.95762500166893,
+      "e2e_p95_ms": 2.2160499999999996
+    },
+    "eligible": true
+  },
+  "completed_steps": 1500,
+  "elapsed_seconds": 489.77441790001467,
+  "selection_pass": true,
+  "heldout_acceptance": {
+    "psnr_delta": -0.00025766710349373056,
+    "sync_fps": 489.0081459619942,
+    "accept": false
+  },
+  "heldout_evaluation": {
+    "resolution": [
+      1352,
+      1014
+    ],
+    "holdout": "cam00 all 300 frames, train-side-selected model only",
+    "frames": 300,
+    "mean_psnr_db": 30.913380139787726,
+    "mean_rgb_mse": 0.0008126252910975988,
+    "timing": {
+      "passes": 4,
+      "discard_first": 11,
+      "frames_included": 1156,
+      "e2e_fps": 489.0081459619942,
+      "gpu_stream_fps": 538.1521233620513,
+      "e2e_per_pass_fps": [
+        515.5250640615704,
+        487.318916337628,
+        463.894929243182,
+        492.04169380841284
+      ],
+      "gpu_stream_per_pass_fps": [
+        568.9710007058595,
+        539.1259976828926,
+        505.2740835228217,
+        543.0928174821614
+      ],
+      "median_pairs": 493136.0
+    },
+    "gpu_p95_ms": 2.1278000473976135,
+    "e2e_p95_ms": 2.399375,
+    "parity": {
+      "frames": 300,
+      "max_delta": 0.0,
+      "max_rmse": 0.0,
+      "quality_pass": true
+    },
+    "index_setup_seconds": 0.1509626000188291,
+    "bins": 128,
+    "mode": -1
+  },
+  "source_sha256": "476ee802d8ee5797c4d26567ba0fb836310bc9996682515b3ed52052b6ccefa1",
+  "disposition": "Rejected for deployment; Stage14 selected full model and earlier quality-first models unchanged. Train-only gate fixed, heldout once; no post-hoc reselection.",
+  "source_normalization": "Tested worktree hashes retained above; published source is LF-normalized and trailing blank lines removed only. Code semantics unchanged.",
+  "published_lf_source_sha256": {
+    "stage14_gainfree_refit.py": "f2cf448052ec416b241c29afa2980a137c71fbe94982e0d4321682f2d3a32f63"
+  }
+}

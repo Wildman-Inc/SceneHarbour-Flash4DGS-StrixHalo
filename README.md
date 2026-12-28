@@ -5,7 +5,25 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
-## Current Stage 4: independent full-resolution pixel training (2026-12-27 JST)
+## Current Stage 14: upstream-informed HIP training and synchronized inference (2026-12-28 JST)
+
+We reviewed the new Apache-2.0 Flash4DGS source at [f7fb06749a4bed65e61614422fa6e565e253f08f](https://github.com/BinCVER/Flash4DGS/tree/f7fb06749a4bed65e61614422fa6e565e253f08f), and independently implemented 300k first-timestamp calibrated MVS / spatial KNN initialization, FP32 fused loss and Adam, checkpoint-state continuity, and wave32 pair reservation / guarded padded sort. No author code or weights are distributed. The independent model and published numeric CPS interoperability experiments remain distinct.
+
+| Full-resolution Sear Steak independent training, 7,000 updates | Stage 13 fresh | Stage 14 D |
+|---|---:|---:|
+| Wall time | 46m 21s | 33m 57s (−26.76%) |
+| Final Gaussians | 754,500 | 439,472 |
+| Held-out cam00 PSNR | 31.0762 dB | 30.9136 dB |
+| GPU stream FPS (existing indexed renderer) | 569.83 | 653.41 |
+| Synchronized E2E FPS (same evaluation protocol) | 525.80 | 596.93 |
+
+The controlled same-input 60-update training microbenchmark was 2.27× faster (0.28738 to 0.12657 s), and the full run is 1.365× faster. The lower held-out PSNR makes Stage 14 D a throughput-oriented variant rather than a universal replacement. A separate 1,500-step gain-free refit was rejected: held-out quality did not improve (30.91338 dB, 489.01 sync FPS). The prior quality-first Stage 13 refit (32.6821 dB, 426.72 sync FPS) is retained. Neither independent model achieves the joint 34.13 dB / 500 sync FPS target.
+
+With the very same Stage 14 D model, the new renderer improved synchronized FPS from 532.61 to 607.92 (+14.14%) at the fixed camera and from 535.70 to 558.03 (+4.17%) along a moving camera path in the release-DLL paired repeat. All 600 output frames and valid sort keys were bit-identical; fixed-camera PSNR was unchanged. GPU-event span FPS declined slightly (separate measurement), so the observed benefit is synchronized throughput, not a claim of faster pure GPU kernels. The paired repeat is distinct from the training-run timing above. The prior official CPS numbers refer to a separate, noncommercial interoperability test.
+
+[Training and validation](README_STAGE14_TRAINING.md) · [Inference reproduction](README_STAGE14_INFERENCE.md) · [Japanese inference results](RESULTS_STAGE14_INFERENCE_JA.md) · [Training aggregate](reports/stage14_training_summary.json) · [Inference aggregate](reports/stage14_inference_summary.json) · [Rejected refit aggregate](reports/stage14_gainfree_refit_summary.json).
+
+## Historical Stage 4: independent full-resolution pixel training (2026-12-27 JST)
 
 Stage 4 starts from **190,000 independently initialized Gaussians**, not official CPS or Stage 3 weights, and uses the original Sear Steak training videos, 20 cameras and 300 timestamps. Images are decoded to full-aspect 1352×1014; each update uses four actual 512×512 pixel patches, not rescaled thumbnails. The run completes 7,000 updates (73.47 minutes), with 7.34B sampled pixels and 48.62% exact unique pixel coverage. This is only 19.12% of the paper's 7,000 full-image four-view update pixel budget, so the training schedules are not equivalent. The independent train-side selection chooses step 7,000; cam00 never enters training or selection. All experimental non-DC band proposals were rejected, leaving DC-only appearance.
 
