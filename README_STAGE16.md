@@ -25,3 +25,16 @@ Run from repository with the earlier Stage13/14/15 requirements and native HIP b
 Factorial comparison uses historical unchanged Stage15 D800 control and three new arms: SO4/D, conditional/M, SO4/M; additional SO4/O verifies the fully official-like temporal/opacity seed on new geometry. Same 800-step schedule horizon and fixed RNG; ranking is exact step800 raw PSNR on 40 reserved training-camera observations (not cam00). After M-only pilot failure, added H coverage-aware hybrid before final selection: preserve 182,621 Stage15 D points with distance>0.05 to dense stereo cloud, supplement117,379 M points, recompute KNN3 and retain D temporal/opacity multiset. Both geometries are train-only, median KNN scale .01811. Modified geometry variants must meet matched D raw PSNR (conditional/M vs Stage15 conditional/D, SO4/M/O/H vs SO4/D). SO4/D itself remains eligible covariance trial within 0.30dB of historical control; below gate pauses for review. Selected candidate resumes full optimizer state to7000 and evaluates final checkpoint once on held-out cam00 all300 frames, RGB float and RGB8 PSNR, GPU and synchronized E2E timing, no heldout tuning. Predeclared released Stage14 exact wave6/c1 renderer also evaluated during the same 300-frame pass: every valid depth/ID key and every RGB output must be bit-identical to indexed reference before interleaved timing; otherwise reject its timing. It is not used to select or tune the model. Stage15 33.878974dB/517.165GPU/482.926sync reference stays intact, and stage16 cannot silently replace it unless measured results justify that.
 
 HF checkpoint repository lists final 7k point clouds/CPS only, not the initial PLY; no final official trained weights used to initialize. Stage16 pilot/full run pending at source preparation.
+
+## Pilot result (800 iterations, no held-out camera used)
+
+| Arm | Raw train-validation PSNR dB | Gain-adjusted dB | Points |
+|---|---:|---:|---:|
+| Historical Stage15 conditional/D | 26.716826 | 27.799264 | 375466 |
+| SO4/D | 26.533076 | 27.573296 | 378917 |
+| Conditional/M | 17.009073 | 17.106688 | 331967 |
+| SO4/M | 17.891207 | 18.009571 | 336741 |
+| SO4/O | 18.136691 | 18.248159 | 322225 |
+| SO4/H | 26.450008 | 27.469006 | 378431 |
+
+Dense stereo-only failures are attributable to restricted coverage and smaller supports: D-to-M median/p90 nearest-neighbor distances .0821/.6526 scene units, M-to-D median .0144; M's isotropic KNN scale median .00770 vs D .01933. Stereo only seeds a subset of surfaces, misses broad background. H recovered most quality but remained −0.08307 dB vs matched SO4/D, classified as failed geometry gate rather than silently adopted. SO4/D remained within predeclared historical-control tolerance (−0.18375 dB) and was selected for full 7k covariance trial. The dense initial cloud changes are not selected. All five new 800-step arms completed. Full run resumed from SO4/D step800, optimizer and temporal/gain states intact, no cam00 access before final iteration. Results pending.

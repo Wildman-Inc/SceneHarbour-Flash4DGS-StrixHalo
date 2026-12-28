@@ -1,0 +1,360 @@
+{
+  "stage": 16,
+  "upstream_reference": "https://github.com/BinCVER/Flash4DGS/tree/f7fb06749a4bed65e61614422fa6e565e253f08f",
+  "source_license_reference": "Apache-2.0 upstream; independent implementation, no copied upstream code",
+  "dataset": "Sear Steak Neural 3D Video noncommercial; no weights or data included",
+  "resolution": [
+    1352,
+    1014
+  ],
+  "selection_split": "40 reserved observations from 20 training cameras, excludes cam00",
+  "pilot_selection": {
+    "criterion": "highest exact step-800 raw train-only validation among modified variants passing matched D-only geometry gate (SO4/D itself remains eligible covariance trial); historical unchanged Stage15 D control; if even best is >0.30dB below historical control pause for review, else resume to 7000 and holdout once. O arm uses official opacity and uniform time in addition to dense stereo geometry; M isolates geometry under matched D time/opacity; H uses coverage-aware D+M hybrid. Added hybrid after diagnosing M-only background gap, before heldout and before final selection.",
+    "trials": [
+      {
+        "name": "stage15_D_official_800",
+        "cov": "conditional",
+        "seed": "outputs/stage14_initialization/first300k_spatial_knn.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 26.716826084179026,
+          "train_gain_psnr": 27.799263692473414,
+          "points": 375466,
+          "levels": [
+            375466,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 115.38144290004857,
+        "historical_control": true
+      },
+      {
+        "name": "stage16_SO4_D_800",
+        "cov": "so4",
+        "seed": "outputs/stage14_initialization/first300k_spatial_knn.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 26.53307624019961,
+          "train_gain_psnr": 27.573296074706548,
+          "points": 378917,
+          "levels": [
+            378917,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 133.66762510011904
+      },
+      {
+        "name": "stage16_cond_M_800",
+        "cov": "conditional",
+        "seed": "outputs/stage16_init/dense_stereo_D_matched.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 17.00907330950314,
+          "train_gain_psnr": 17.106687968030187,
+          "points": 331967,
+          "levels": [
+            331967,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 105.210991299944,
+        "matched_geometry_gate_db": 26.716826084179026,
+        "geometry_pass": false
+      },
+      {
+        "name": "stage16_SO4_M_800",
+        "cov": "so4",
+        "seed": "outputs/stage16_init/dense_stereo_D_matched.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 17.891207396226793,
+          "train_gain_psnr": 18.009570567325333,
+          "points": 336741,
+          "levels": [
+            336741,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 123.92652270011604,
+        "matched_geometry_gate_db": 26.53307624019961,
+        "geometry_pass": false
+      },
+      {
+        "name": "stage16_SO4_O_800",
+        "cov": "so4",
+        "seed": "outputs/stage16_init/dense_stereo_official_initialization.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 18.136691479713487,
+          "train_gain_psnr": 18.248158609978407,
+          "points": 322225,
+          "levels": [
+            214097,
+            108128,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 125.17260559997521,
+        "matched_geometry_gate_db": 26.53307624019961,
+        "geometry_pass": false
+      },
+      {
+        "name": "stage16_SO4_H_800",
+        "cov": "so4",
+        "seed": "outputs/stage16_init/dense_hybrid_D_matched.npz",
+        "at_800": {
+          "step": 800,
+          "train_raw_psnr": 26.450007669557817,
+          "train_gain_psnr": 27.46900590288148,
+          "points": 378431,
+          "levels": [
+            378431,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_seconds": 134.52112149982713,
+        "matched_geometry_gate_db": 26.53307624019961,
+        "geometry_pass": false
+      }
+    ],
+    "chosen": {
+      "name": "stage16_SO4_D_800",
+      "cov": "so4",
+      "seed": "outputs/stage14_initialization/first300k_spatial_knn.npz",
+      "at_800": {
+        "step": 800,
+        "train_raw_psnr": 26.53307624019961,
+        "train_gain_psnr": 27.573296074706548,
+        "points": 378917,
+        "levels": [
+          378917,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "elapsed_seconds": 133.66762510011904
+    }
+  },
+  "first_frame_dense_init": {
+    "raw": 3230072,
+    "voxel": 1996427,
+    "after_isolation": 1992004,
+    "selected": 300000,
+    "scales": [
+      0.00347998502986004,
+      0.007698869249721903,
+      0.040685763659391326
+    ],
+    "pairs": [
+      {
+        "pair": [
+          "cam01",
+          "cam02"
+        ],
+        "n": 289727,
+        "baseline": 0.14372305087975698,
+        "disparities": 368
+      },
+      {
+        "pair": [
+          "cam02",
+          "cam03"
+        ],
+        "n": 142544,
+        "baseline": 0.1850342896832272,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam04",
+          "cam05"
+        ],
+        "n": 228088,
+        "baseline": 0.15797045060644,
+        "disparities": 432
+      },
+      {
+        "pair": [
+          "cam06",
+          "cam07"
+        ],
+        "n": 207392,
+        "baseline": 0.15294473646673923,
+        "disparities": 400
+      },
+      {
+        "pair": [
+          "cam07",
+          "cam08"
+        ],
+        "n": 253985,
+        "baseline": 0.15474629031954704,
+        "disparities": 432
+      },
+      {
+        "pair": [
+          "cam08",
+          "cam09"
+        ],
+        "n": 133802,
+        "baseline": 0.18233557837957262,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam10",
+          "cam09"
+        ],
+        "n": 230044,
+        "baseline": 0.13932763860309483,
+        "disparities": 384
+      },
+      {
+        "pair": [
+          "cam11",
+          "cam12"
+        ],
+        "n": 292682,
+        "baseline": 0.14151291353811415,
+        "disparities": 400
+      },
+      {
+        "pair": [
+          "cam12",
+          "cam13"
+        ],
+        "n": 179380,
+        "baseline": 0.2927311734321489,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam13",
+          "cam14"
+        ],
+        "n": 159392,
+        "baseline": 0.18203970621855958,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam15",
+          "cam16"
+        ],
+        "n": 302609,
+        "baseline": 0.1610925570391273,
+        "disparities": 400
+      },
+      {
+        "pair": [
+          "cam16",
+          "cam17"
+        ],
+        "n": 227748,
+        "baseline": 0.16196418466494106,
+        "disparities": 448
+      },
+      {
+        "pair": [
+          "cam18",
+          "cam17"
+        ],
+        "n": 179170,
+        "baseline": 0.15984537716228298,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam19",
+          "cam18"
+        ],
+        "n": 167234,
+        "baseline": 0.29609609604774656,
+        "disparities": 512
+      },
+      {
+        "pair": [
+          "cam20",
+          "cam19"
+        ],
+        "n": 236275,
+        "baseline": 0.14373815773931406,
+        "disparities": 384
+      }
+    ],
+    "seconds": 18.241808800026774,
+    "method": "CPU SGBM known poses, first train timestamp, LR consistency, fused voxels, KNN3; CUDA COLMAP unavailable"
+  },
+  "coverage_aware_hybrid": {
+    "D_source_count": 182621,
+    "M_source_count": 117379,
+    "distance_threshold": 0.05,
+    "D_to_M_quantile": [
+      0.00790786762215147,
+      0.0821268187723467,
+      0.6525917951802755,
+      1.4799836326907465
+    ],
+    "scale_quantiles": [
+      0.005262296124295369,
+      0.018112838134924945,
+      0.0983010143777192
+    ],
+    "method": "coverage-aware first-frame fusion; D points more than .05 from validated SGBM seed retained, same D opacity/time multiset"
+  },
+  "gates": {
+    "so4_fp64": {
+      "orthogonality_max": 7.771561172376096e-16,
+      "determinant_max_delta": 1.3322676295501878e-15,
+      "covariance_max_abs": 8.673617379884035e-18,
+      "gradient_max_relative": 3.4939988690146553e-16
+    },
+    "fp32_stress": {
+      "count": 10000,
+      "cov_rel_p99": 5.855063534169517e-07,
+      "cov_rel_max": 2.051694848349995e-06
+    },
+    "native_training_smoke_steps": 10
+  },
+  "stage15_baseline": {
+    "mean_psnr_db": 33.87897433126482,
+    "gpu_fps": 517.1650023442544,
+    "e2e_fps": 482.9259161148493
+  },
+  "status": "selected_full_running",
+  "source_sha256": {
+    "stage16_so4.py": "6220babbf71bbd4fb15302a7faf4ddb1859fdb96c1aa340941ef6026f3e35463",
+    "stage16_train.py": "0f68e9c0830e3e22e3e34c5ca05673706931de7c2293b16538cb7c56fde9a080",
+    "stage16_init.py": "ce606febb44bb6c9081703180b69d53f32e6d2e86a71cf511401bd666dc6cd03",
+    "stage16_hybrid_init.py": "10da22fab1fa3aaf7cdc694856d83aa80a433bb716f86851157d1af29033d0b7",
+    "stage16_eval.py": "3d615f847e7befdcd22b0d966d6cf7e655a522dc1cc40df5e90c845f7249dbda",
+    "stage16_supervisor.py": "bf36e1d1587fadd1311f4a4fdcb98d534bd53c38babb295f4f18358716e997d6"
+  }
+}
