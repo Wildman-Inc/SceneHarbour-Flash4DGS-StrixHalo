@@ -1,0 +1,503 @@
+{
+  "schema": "stage19-native-independent-stage18",
+  "model_source": "independently learned Stage18 Sear Steak; not original author weights",
+  "model_sha256": "dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222",
+  "G_sha256": "1794d6478920742a0899ba48ba9a410fe03b21736c2aca9a9bca9f23b8ac4a34",
+  "C_sha256": "daaab669ff3d7e4f91951e928a883ecb41a5fc4fa2adc5e15a462b9fef77f435",
+  "O_sha256": "3cab295128a64f832936aa285cd494b322c8c947eb258410e01f623a44cc5088",
+  "camera_canonical_fp32_sha256": "79dd5648e7e30caa9c2a6147ba7f1bfbd29dbaed0ad8829b6626b7e281435c04",
+  "points": 779726,
+  "coefficient_rows": 1652764,
+  "fixed_view": [
+    1352,
+    1014
+  ],
+  "raw_camera_npz_hash_rdna2": "58faa4fdf12da5034cdff0792a602a0f263ac534487fb363eff95ea19ec392c3",
+  "raw_camera_npz_hash_strix": "61eb2595545c4a9c8c92a04b67433e0581818880ffacdb0e1685ddd0534d3551",
+  "cross_device_sample_RGB_and_key_hashes_exact": true,
+  "cross_device_normalized_GCO_and_canonical_camera_hashes_exact": true,
+  "rdna2_exe_sha256": "e874fdace700af1e2128a3ba85ed4f6ac221baa4d6e90e2c9fbefe8223999916",
+  "rdna2_runs": [
+    {
+      "result": {
+        "renderer": "native C++ HIP",
+        "model_sha256": "dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222",
+        "model_source": "independent Stage18",
+        "G_sha256": "1794d6478920742a0899ba48ba9a410fe03b21736c2aca9a9bca9f23b8ac4a34",
+        "C_sha256": "daaab669ff3d7e4f91951e928a883ecb41a5fc4fa2adc5e15a462b9fef77f435",
+        "O_sha256": "3cab295128a64f832936aa285cd494b322c8c947eb258410e01f623a44cc5088",
+        "camera_sha256": "79dd5648e7e30caa9c2a6147ba7f1bfbd29dbaed0ad8829b6626b7e281435c04",
+        "points": 779726,
+        "coeff_rows": 1652764,
+        "blend": 0,
+        "setup_ms": 2026.8341,
+        "quality": {
+          "frames": 300,
+          "mean_psnr_db": 34.0279010020829,
+          "mean_rgb8_psnr_db": 34.0137756744588,
+          "max_rgb_delta": 0,
+          "max_rmse": 0,
+          "key_count_mismatch_frames": 0,
+          "key_mismatch_frames": 0,
+          "sample_frames": [
+            0,
+            150,
+            299
+          ],
+          "sample_rgb_sha256": [
+            "481281332123b6fdf42bb6e2f022d4ea5bfcc6c569bf103747d61ffc09d0bcff",
+            "e6521f70de88dc396f2b4150c1c16ee5733aff0ddda97a5f7f9c309f4dc5026c",
+            "672b1f77de65d78599080691b6975323870d61ff8ed34ecaf6431a5af68dd0a1"
+          ],
+          "sample_keys_sha256": [
+            "d1283b9b3cbf67bf77ae3235610b7df96be60b6a8dcc78a7914e76d916c3d477",
+            "a0c9d0189f4f62be721a34e8c92ceaa29f0cb6b0206b77cc0cd9773f708739d2",
+            "0fa4baced38cfa7578c26c7e6280ddd1596dd305ce5ad3f435da933a65e6f778"
+          ]
+        },
+        "base_mode0": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 729.489190339569,
+          "plain_mean_ms": 1.37082223183391,
+          "plain_p95_ms": 1.64525,
+          "gpu_stream_fps": 901.961048771199,
+          "gpu_mean_ms": 1.10869532710128,
+          "gpu_p95_ms": 1.27050003409386,
+          "event_wall_fps": 718.768155735421,
+          "event_wall_mean_ms": 1.39126920415225,
+          "event_wall_p95_ms": 1.64225,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            732.630818964643,
+            726.838499000534,
+            760.553135294771,
+            700.431674344351
+          ],
+          "gpu_per_pass_fps": [
+            893.585972054557,
+            867.14420659734,
+            959.11737434572,
+            892.969703291328
+          ],
+          "event_wall_per_pass_fps": [
+            704.842806640155,
+            677.967374051726,
+            793.79401402406,
+            708.440641253994
+          ]
+        },
+        "stable_mode4": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 757.152008090261,
+          "plain_mean_ms": 1.32073875432526,
+          "plain_p95_ms": 1.58,
+          "gpu_stream_fps": 975.268838896468,
+          "gpu_mean_ms": 1.02535830133926,
+          "gpu_p95_ms": 1.1853249669075,
+          "event_wall_fps": 781.191081230627,
+          "event_wall_mean_ms": 1.28009653979239,
+          "event_wall_p95_ms": 1.519075,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            779.551895228225,
+            774.266489665953,
+            739.834128676355,
+            736.937339416509
+          ],
+          "gpu_per_pass_fps": [
+            969.722514021328,
+            969.361796097572,
+            995.871100864563,
+            966.690008090852
+          ],
+          "event_wall_per_pass_fps": [
+            773.490422368594,
+            775.665885006593,
+            811.48182196482,
+            765.686843618927
+          ]
+        }
+      },
+      "monitor": {
+        "samples": 4,
+        "other_compute_over_1pct_observed": false,
+        "other_3d_peak_sample_pct": 5.22,
+        "angelo_observed": false,
+        "note": "Sparse host counter samples. Interactive browser/UI 3D activity was present; not an exclusive GPU benchmark."
+      }
+    },
+    {
+      "result": {
+        "renderer": "native C++ HIP",
+        "model_sha256": "dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222",
+        "model_source": "independent Stage18",
+        "G_sha256": "1794d6478920742a0899ba48ba9a410fe03b21736c2aca9a9bca9f23b8ac4a34",
+        "C_sha256": "daaab669ff3d7e4f91951e928a883ecb41a5fc4fa2adc5e15a462b9fef77f435",
+        "O_sha256": "3cab295128a64f832936aa285cd494b322c8c947eb258410e01f623a44cc5088",
+        "camera_sha256": "79dd5648e7e30caa9c2a6147ba7f1bfbd29dbaed0ad8829b6626b7e281435c04",
+        "points": 779726,
+        "coeff_rows": 1652764,
+        "blend": 0,
+        "setup_ms": 2055.4987,
+        "quality": {
+          "frames": 300,
+          "mean_psnr_db": 34.0279010020829,
+          "mean_rgb8_psnr_db": 34.0137756744588,
+          "max_rgb_delta": 0,
+          "max_rmse": 0,
+          "key_count_mismatch_frames": 0,
+          "key_mismatch_frames": 0,
+          "sample_frames": [
+            0,
+            150,
+            299
+          ],
+          "sample_rgb_sha256": [
+            "481281332123b6fdf42bb6e2f022d4ea5bfcc6c569bf103747d61ffc09d0bcff",
+            "e6521f70de88dc396f2b4150c1c16ee5733aff0ddda97a5f7f9c309f4dc5026c",
+            "672b1f77de65d78599080691b6975323870d61ff8ed34ecaf6431a5af68dd0a1"
+          ],
+          "sample_keys_sha256": [
+            "d1283b9b3cbf67bf77ae3235610b7df96be60b6a8dcc78a7914e76d916c3d477",
+            "a0c9d0189f4f62be721a34e8c92ceaa29f0cb6b0206b77cc0cd9773f708739d2",
+            "0fa4baced38cfa7578c26c7e6280ddd1596dd305ce5ad3f435da933a65e6f778"
+          ]
+        },
+        "base_mode0": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 657.466720439407,
+          "plain_mean_ms": 1.52098953287197,
+          "plain_p95_ms": 1.7392,
+          "gpu_stream_fps": 855.84840524887,
+          "gpu_mean_ms": 1.16843122434657,
+          "gpu_p95_ms": 1.46760001778603,
+          "event_wall_fps": 675.137776872922,
+          "event_wall_mean_ms": 1.48117915224914,
+          "event_wall_p95_ms": 1.920525,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            683.830415735766,
+            664.051666436508,
+            639.790874722527,
+            644.043720985997
+          ],
+          "gpu_per_pass_fps": [
+            841.108986677075,
+            862.585891553248,
+            859.90023585045,
+            860.150027179295
+          ],
+          "event_wall_per_pass_fps": [
+            652.383751536149,
+            685.016090767239,
+            681.924953804894,
+            682.305228417612
+          ]
+        },
+        "stable_mode4": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 668.574455828975,
+          "plain_mean_ms": 1.49571972318339,
+          "plain_p95_ms": 1.7171,
+          "gpu_stream_fps": 932.08300063853,
+          "gpu_mean_ms": 1.07286582773738,
+          "gpu_p95_ms": 1.25524997711182,
+          "event_wall_fps": 732.988655351968,
+          "event_wall_mean_ms": 1.36427759515571,
+          "event_wall_p95_ms": 1.65085,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            660.385162219388,
+            687.963542217156,
+            656.753252803416,
+            670.059936745414
+          ],
+          "gpu_per_pass_fps": [
+            934.953450418005,
+            908.377981031025,
+            954.94730452549,
+            931.22890855866
+          ],
+          "event_wall_per_pass_fps": [
+            732.210576667768,
+            701.96557648255,
+            774.15096533143,
+            727.233563263281
+          ]
+        }
+      },
+      "monitor": {
+        "samples": 4,
+        "other_compute_over_1pct_observed": false,
+        "other_3d_peak_sample_pct": 10.68,
+        "angelo_observed": false,
+        "note": "Sparse host counter samples. Interactive browser/UI 3D activity was present; not an exclusive GPU benchmark."
+      }
+    },
+    {
+      "result": {
+        "renderer": "native C++ HIP",
+        "model_sha256": "dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222",
+        "model_source": "independent Stage18",
+        "G_sha256": "1794d6478920742a0899ba48ba9a410fe03b21736c2aca9a9bca9f23b8ac4a34",
+        "C_sha256": "daaab669ff3d7e4f91951e928a883ecb41a5fc4fa2adc5e15a462b9fef77f435",
+        "O_sha256": "3cab295128a64f832936aa285cd494b322c8c947eb258410e01f623a44cc5088",
+        "camera_sha256": "79dd5648e7e30caa9c2a6147ba7f1bfbd29dbaed0ad8829b6626b7e281435c04",
+        "points": 779726,
+        "coeff_rows": 1652764,
+        "blend": 1,
+        "setup_ms": 1981.2788,
+        "quality": {
+          "frames": 300,
+          "mean_psnr_db": 34.0279010020829,
+          "mean_rgb8_psnr_db": 34.0137756744588,
+          "max_rgb_delta": 0,
+          "max_rmse": 0,
+          "key_count_mismatch_frames": 0,
+          "key_mismatch_frames": 0,
+          "sample_frames": [
+            0,
+            150,
+            299
+          ],
+          "sample_rgb_sha256": [
+            "481281332123b6fdf42bb6e2f022d4ea5bfcc6c569bf103747d61ffc09d0bcff",
+            "e6521f70de88dc396f2b4150c1c16ee5733aff0ddda97a5f7f9c309f4dc5026c",
+            "672b1f77de65d78599080691b6975323870d61ff8ed34ecaf6431a5af68dd0a1"
+          ],
+          "sample_keys_sha256": [
+            "d1283b9b3cbf67bf77ae3235610b7df96be60b6a8dcc78a7914e76d916c3d477",
+            "a0c9d0189f4f62be721a34e8c92ceaa29f0cb6b0206b77cc0cd9773f708739d2",
+            "0fa4baced38cfa7578c26c7e6280ddd1596dd305ce5ad3f435da933a65e6f778"
+          ]
+        },
+        "base_mode0": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 671.974451019835,
+          "plain_mean_ms": 1.488151816609,
+          "plain_p95_ms": 1.69675,
+          "gpu_stream_fps": 917.727479653516,
+          "gpu_mean_ms": 1.08964809507235,
+          "gpu_p95_ms": 1.24377501010895,
+          "event_wall_fps": 728.64406336304,
+          "event_wall_mean_ms": 1.37241219723183,
+          "event_wall_p95_ms": 1.625425,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            666.598084718389,
+            664.522260231056,
+            659.371147013756,
+            698.804246795414
+          ],
+          "gpu_per_pass_fps": [
+            919.766451223598,
+            902.767562362897,
+            918.153746023232,
+            930.654335300118
+          ],
+          "event_wall_per_pass_fps": [
+            729.354105203651,
+            710.649038963977,
+            731.635937957272,
+            743.711009856616
+          ]
+        },
+        "stable_mode4": {
+          "passes": 4,
+          "discard_first": 11,
+          "frames_included": 1156,
+          "plain_fps": 715.330067896953,
+          "plain_mean_ms": 1.39795605536332,
+          "plain_p95_ms": 1.63985,
+          "gpu_stream_fps": 936.823647720104,
+          "gpu_mean_ms": 1.06743676083929,
+          "gpu_p95_ms": 1.21617501974106,
+          "event_wall_fps": 739.110066723864,
+          "event_wall_mean_ms": 1.35297846020761,
+          "event_wall_p95_ms": 1.568175,
+          "median_pairs": 626041,
+          "plain_per_pass_fps": [
+            692.29632294833,
+            691.011140582032,
+            737.079995113338,
+            744.326442518811
+          ],
+          "gpu_per_pass_fps": [
+            930.482346871514,
+            925.804019032341,
+            949.325718618986,
+            942.050532780554
+          ],
+          "event_wall_per_pass_fps": [
+            726.459933095303,
+            726.236851720528,
+            755.883994561821,
+            748.805732587222
+          ]
+        }
+      },
+      "monitor": {
+        "samples": 4,
+        "other_compute_over_1pct_observed": false,
+        "other_3d_peak_sample_pct": 5.44,
+        "angelo_observed": false,
+        "note": "Sparse host counter samples. Interactive browser/UI 3D activity was present; not an exclusive GPU benchmark."
+      }
+    }
+  ],
+  "rdna2_pooled_mode40": {
+    "sessions": 2,
+    "frames_included_per_timer": 2312,
+    "plain_mean_ms": 1.4082292387543252,
+    "plain_fps": 710.1116583011501,
+    "plain_fps_range": [
+      668.574455828975,
+      757.152008090261
+    ],
+    "gpu_mean_ms": 1.04911206453832,
+    "gpu_stream_fps": 953.1870176710505,
+    "gpu_stream_fps_range": [
+      932.08300063853,
+      975.268838896468
+    ],
+    "event_wall_mean_ms": 1.32218706747405,
+    "event_wall_fps": 756.3226298306133,
+    "event_wall_fps_range": [
+      732.988655351968,
+      781.191081230627
+    ]
+  },
+  "strix_exe_sha256": "6f6fc66116d5236704ad334da9b6b357f1e9cac26282a2cf7c03bb7f08fe1208",
+  "strix_runs": [
+    {
+      "stable_mode4": {
+        "plain_fps": 521.446588465015,
+        "plain_mean_ms": 1.917741955,
+        "plain_p95_ms": 2.16775,
+        "gpu_stream_fps": 494.745723762571,
+        "gpu_mean_ms": 2.02124031,
+        "gpu_p95_ms": 2.301725,
+        "event_wall_fps": 454.967308276835,
+        "event_wall_mean_ms": 2.19796012,
+        "event_wall_p95_ms": 2.560875,
+        "median_pairs": 626041,
+        "frames_included": 1156
+      },
+      "base_mode0": {
+        "plain_fps": 501.79909735,
+        "gpu_stream_fps": 479.73129177,
+        "event_wall_fps": 431.40406648
+      },
+      "monitor": {
+        "samples": 12,
+        "other_gt_1pct_observed": false,
+        "own_compute_peak_pct": 79.63
+      }
+    },
+    {
+      "stable_mode4": {
+        "plain_fps": 519.449776868011,
+        "plain_mean_ms": 1.92511392733564,
+        "plain_p95_ms": 2.1616,
+        "gpu_stream_fps": 494.352832582134,
+        "gpu_mean_ms": 2.02284670804199,
+        "gpu_p95_ms": 2.3069999218,
+        "event_wall_fps": 452.14237259285,
+        "event_wall_mean_ms": 2.21169273356401,
+        "event_wall_p95_ms": 2.588725,
+        "median_pairs": 626041,
+        "frames_included": 1156
+      },
+      "base_mode0": {
+        "plain_fps": 486.939696056959,
+        "gpu_stream_fps": 480.37787435758,
+        "event_wall_fps": 440.434559558773
+      },
+      "monitor": {
+        "samples": 12,
+        "other_gt_1pct_observed": false,
+        "own_compute_peak_pct": 79.44
+      }
+    }
+  ],
+  "strix_quality": {
+    "frames": 300,
+    "mean_psnr_db": 34.0279010170152,
+    "mean_rgb8_psnr_db": 34.0137756885437,
+    "max_rgb_delta": 0,
+    "max_rmse": 0,
+    "key_count_mismatch_frames": 0,
+    "key_mismatch_frames": 0,
+    "sample_frames": [
+      0,
+      150,
+      299
+    ],
+    "sample_rgb_sha256": [
+      "481281332123b6fdf42bb6e2f022d4ea5bfcc6c569bf103747d61ffc09d0bcff",
+      "e6521f70de88dc396f2b4150c1c16ee5733aff0ddda97a5f7f9c309f4dc5026c",
+      "672b1f77de65d78599080691b6975323870d61ff8ed34ecaf6431a5af68dd0a1"
+    ],
+    "sample_keys_sha256": [
+      "d1283b9b3cbf67bf77ae3235610b7df96be60b6a8dcc78a7914e76d916c3d477",
+      "a0c9d0189f4f62be721a34e8c92ceaa29f0cb6b0206b77cc0cd9773f708739d2",
+      "0fa4baced38cfa7578c26c7e6280ddd1596dd305ce5ad3f435da933a65e6f778"
+    ]
+  },
+  "strix_pooled_mode40": {
+    "sessions": 2,
+    "frames_included_per_timer": 2312,
+    "plain_mean_ms": 1.9214279411678201,
+    "plain_fps": 520.4462673670242,
+    "plain_fps_range": [
+      519.449776868011,
+      521.446588465015
+    ],
+    "gpu_mean_ms": 2.022043509020995,
+    "gpu_stream_fps": 494.5492001399458,
+    "gpu_stream_fps_range": [
+      494.352832582134,
+      494.745723762571
+    ],
+    "event_wall_mean_ms": 2.204826426782005,
+    "event_wall_fps": 453.5504417045751,
+    "event_wall_fps_range": [
+      452.14237259285,
+      454.967308276835
+    ]
+  },
+  "official_rdna2_regression_quality": {
+    "frames": 300,
+    "mean_psnr_db": 34.1298628721542,
+    "mean_rgb8_psnr_db": 34.1152005009404,
+    "max_rgb_delta": 0,
+    "max_rmse": 0,
+    "key_count_mismatch_frames": 0,
+    "key_mismatch_frames": 0,
+    "sample_frames": [
+      0,
+      150,
+      299
+    ],
+    "sample_rgb_sha256": [
+      "87f3cd960d67dfcc54e5a1a03aa91901a42b4a377585244023a374116c7db18c",
+      "4ce5ee7f79a096ec4cf03e07c5ae7db624c569d12ec8844f281b6eb4d0af8651",
+      "66b0341dede00dd95908443d66749038300aa9afde519a9c460dd45487a16af2"
+    ],
+    "sample_keys_sha256": [
+      "693171ae6e19f193a589663022a7ddf4a23cf711c1fef7dcc62aa87f3c168303",
+      "dc51fa3d5f834ab285ae9b8b77ff43634c51910740d0e1ad135ccc85bb38a316",
+      "eb3300e6032fe22a81d234306cab466a386c0af33a4b2f3b654852364522f6bf"
+    ]
+  }
+}

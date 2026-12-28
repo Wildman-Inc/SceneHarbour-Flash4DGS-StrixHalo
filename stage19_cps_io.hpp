@@ -62,10 +62,10 @@ inline Npy npy_header(const Byte* p,size_t n){
  return a;
 }
 struct Entry {size_t pos,size;};
-inline std::map<std::string,Entry> zip_stored(const Bytes& b){
+inline std::map<std::string,Entry> zip_stored(const Bytes& b,unsigned expected_fields=11){
  req(b.size()>22,"ZIP truncated");size_t e=b.size()-22,lower=b.size()>65557?b.size()-65557:0;
  while(e>lower&&u32(b,e)!=0x06054b50)--e;req(u32(b,e)==0x06054b50,"ZIP EOCD");
- req(u16(b,e+4)==0&&u16(b,e+6)==0,"multidisk ZIP");auto n=u16(b,e+10);size_t k=u32(b,e+16);req(n==11,"unexpected CPS field count");
+ req(u16(b,e+4)==0&&u16(b,e+6)==0,"multidisk ZIP");auto n=u16(b,e+10);size_t k=u32(b,e+16);req(n==expected_fields,"unexpected CPS field count");
  std::map<std::string,Entry> out;
  for(unsigned i=0;i<n;i++){
   req(u32(b,k)==0x02014b50,"ZIP central header");req(u16(b,k+10)==0,"compressed NPZ unsupported (original checkpoint is STORED)");req((u16(b,k+8)&1)==0,"encrypted ZIP");
@@ -110,8 +110,34 @@ inline Model model(const std::filesystem::path& p){
  for(float x:m.G)req(std::isfinite(x),"nonfinite Gaussian");for(float x:m.C)req(std::isfinite(x),"nonfinite SH");
  return m;
 }
+
+inline Model independent_model(const std::filesystem::path& p){
+ Bytes b=read(p);Model m;m.npz_sha=hash(b);req(m.npz_sha=="dd92379aa837f50b37e4e72a19e65b1a996167d797146386bac0606405cbd222","unexpected Stage18 model SHA");auto z=zip_stored(b,12);const size_t n=779726;m.n=n;
+ auto mu=arr<float>(b,z,"mu","<f4",{n,3}),mt=arr<float>(b,z,"mt","<f4",{n,1}),vel=arr<float>(b,z,"vel","<f4",{n,3}),ls=arr<float>(b,z,"ls","<f4",{n,3}),off=arr<float>(b,z,"off","<f4",{n,3}),lt=arr<float>(b,z,"lt","<f4",{n,1}),opacity=arr<float>(b,z,"opacity","<f4",{n,1});
+ auto lv=arr<uint8_t>(b,z,"levels","|u1",{n});m.O=arr<int>(b,z,"offsets","<i4",{n+1});m.C=arr<float>(b,z,"coefficients","<f4",{1652764,3});
+ const int bands[]={1,4,9,16,32,48};req(m.O[0]==0&&m.O[n]==1652764,"independent SH offsets");m.G.resize(n*18);
+ for(size_t i=0;i<n;i++){
+  req(lv[i]<6&&m.O[i+1]-m.O[i]==bands[lv[i]],"independent SH bands");
+  float x=std::exp(std::clamp(ls[3*i],-8.f,-.1f)),y=std::exp(std::clamp(ls[3*i+1],-8.f,-.1f)),w=std::exp(std::clamp(ls[3*i+2],-8.f,-.1f));float L[3][3]={{x,0,0},{off[3*i],y,0},{off[3*i+1],off[3*i+2],w}};
+  float* g=m.G.data()+18*i;for(int k=0;k<3;k++){g[k]=mu[3*i+k];g[4+k]=vel[3*i+k];}g[3]=mt[i];g[7]=std::exp(-lt[i]);g[8]=1.f/(1.f+std::exp(-opacity[i]));
+  for(int a=0;a<3;a++)for(int c=0;c<3;c++){float s=0.f;for(int k=0;k<3;k++)s+=L[a][k]*L[c][k];g[9+a*3+c]=s;}
+ }
+ for(float x:m.G)req(std::isfinite(x),"nonfinite independent Gaussian");for(float x:m.C)req(std::isfinite(x),"nonfinite independent SH");return m;
+}
 #pragma clang fp contract(on)
 struct Camera{std::array<float,3> pos;std::array<float,9> R;float focal;};
+
+inline std::pair<Camera,std::string> independent_camera(const std::filesystem::path& p){
+ auto b=read(p);std::array<float,13> a{};
+ if(b.size()==52){std::memcpy(a.data(),b.data(),b.size());}
+ else{
+  req(hash(b)=="58faa4fdf12da5034cdff0792a602a0f263ac534487fb363eff95ea19ec392c3","independent views SHA");auto z=zip_stored(b,4);
+  auto c=arr<float>(b,z,"camera","<f4",{1260,3}),r=arr<float>(b,z,"rot","<f4",{1260,3,3}),f=arr<float>(b,z,"focal","<f4",{1260});auto t=arr<uint8_t>(b,z,"train","|b1",{1260});req(!t[0],"expected held-out view");
+  std::copy_n(c.begin(),3,a.begin());std::copy_n(r.begin(),9,a.begin()+3);a[12]=f[0];
+ }
+ auto h=sha256(a.data(),sizeof(a));req(h=="79dd5648e7e30caa9c2a6147ba7f1bfbd29dbaed0ad8829b6626b7e281435c04","independent cam00 float32 SHA");
+ Camera out{};std::copy_n(a.begin(),3,out.pos.begin());std::copy_n(a.begin()+3,9,out.R.begin());out.focal=a[12];return {out,h};
+}
 inline std::vector<double> json_numbers(const std::string& o,const char* key,size_t count){
  auto k=o.find(std::string("\"")+key+"\"");req(k!=std::string::npos,"missing camera field");k=o.find(':',k)+1;
  std::vector<double> v;while(v.size()<count&&k<o.size()){char c=o[k];if(c=='-'||c=='+'||c=='.'||(c>='0'&&c<='9')){size_t consumed=0;double x=std::stod(o.substr(k),&consumed);req(consumed>0&&std::isfinite(x),"camera number");v.push_back(x);k+=consumed;}else{req(c!='}'&&c!='"',"camera field bounds");++k;}}

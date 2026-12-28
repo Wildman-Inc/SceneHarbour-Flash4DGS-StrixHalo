@@ -22,6 +22,10 @@ The [updated upstream Sear Steak result](https://github.com/BinCVER/Flash4DGS/bl
 
 [Native Strix implementation and WMMA analysis](README_STAGE19_NATIVE_WMMA.md) · [Native RX 6900 XT port and measurement](README_STAGE19_NATIVE_RDNA2.md) · [Strix aggregate](stage19_native_summary.json) · [RX aggregate](stage19_native_rdna2_summary.json).
 
+## Stage 19 native C++ with the independently trained Stage 18 model (2026-12-28 JST)
+
+The original Stage18 checkpoint is now loaded and normalized directly in C++ and benchmarked on both Radeon GPUs at the same independent heldout cam00 (not the authors' CPS camera). Same model/normalized G/C/O/canonical camera hashes; all 300 local RGB/key parity gates pass, and 3 sampled cross-device RGB/key hashes agree. Mode4/0 (two sessions pooled by mean latency): RX 6900 XT **953.19 GPU FPS / 710.11 plain sync / 34.027901 dB**; Radeon 8060S **494.55 GPU FPS / 520.45 plain sync / 34.027901 dB**. RX had interactive browser/UI 3D activity, no competing compute observed in sparse samples. Separate PY/DLL and native mode4/1 results and caveats: [native independent model benchmark](README_STAGE19_NATIVE_INDEPENDENT.md).
+
 ## Current Stage 18: independent full-resolution training exceeds 34 dB (2026-12-28 JST)
 
 Stage 18 is the preferred quality/throughput checkpoint in our Strix Halo research. It refines the independently trained Stage 15 model with a conservative contribution-aware 2% prune and 250 additional low-learning-rate updates. Inspired by [Fast4DGS](https://arxiv.org/abs/2612.21437) and [Prog4DGS](https://arxiv.org/abs/2612.33815), it ranks actual compositing contributions and residuals, protects poorly observed/short-duration Gaussians, and vetoes local image degradation on training-only observations. The 300-frame held-out camera is used only after candidate selection. All checkpoints and Neural3DV noncommercial data remain local; only research code and aggregate metrics are distributed.
