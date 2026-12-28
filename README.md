@@ -5,7 +5,25 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
-## Current Stage 14: upstream-informed HIP training and synchronized inference (2026-12-28 JST)
+## Current Stage 18: independent full-resolution training exceeds 34 dB (2026-12-28 JST)
+
+Stage 18 is the preferred quality/throughput checkpoint in our Strix Halo research. It refines the independently trained Stage 15 model with a conservative contribution-aware 2% prune and 250 additional low-learning-rate updates. Inspired by [Fast4DGS](https://arxiv.org/abs/2612.21437) and [Prog4DGS](https://arxiv.org/abs/2612.33815), it ranks actual compositing contributions and residuals, protects poorly observed/short-duration Gaussians, and vetoes local image degradation on training-only observations. The 300-frame held-out camera is used only after candidate selection. All checkpoints and Neural3DV noncommercial data remain local; only research code and aggregate metrics are distributed.
+
+| Sear Steak, held-out cam00 × 300, 1352×1014 | RGB float PSNR (dB) | GPU stream FPS | Synchronous E2E FPS | Gaussians |
+|---|---:|---:|---:|---:|
+| Stage 14 (throughput-oriented) | 30.9136 | 653.41 | 596.93 | 439,472 |
+| Stage 15 (official-aligned independent recipe) | 33.8790 | 517.17 | 482.93 | 795,611 |
+| Stage 16 (SO(4), rejected) | 33.8597 | 428.27 | 393.56 | 1,611,728 |
+| Stage 17 (appearance-only, rejected) | 33.7415 | 525.47 | 492.51 | 795,611 |
+| **Stage 18 (preferred independent model)** | **34.0279** | **524.61** | **488.94** | **779,726** |
+
+Stage 18 exceeds 34 dB in both RGB float and rounded RGB8 (34.0138 dB) and exceeds 500 GPU-stream FPS, but does **not** reach 500 sustained synchronized FPS. Versus Stage 15, held-out PSNR increases 0.1489 dB and synchronized FPS increases 1.25%, with 15,885 fewer Gaussians. The separate no-topology control was not evaluated on the held-out set; the quality gain is attributable to the combined refinement, not proven to arise solely from pruning. The paper reports 34.17 dB / 1,930 FPS for Sear Steak on RTX 4090; our earlier separate official-weight interoperability test measured 34.130 dB / 504.48 GPU-stream FPS. These are different training and timing contexts and must not be conflated.
+
+**Optional exact inference dispatch:** stable prefix emission allows rocPRIM to skip the lowest 20 slot-ID bits while retaining full packed-key order. In a separate interleaved paired benchmark with the frozen Stage 18 model, fixed-camera plain synchronized FPS rose 467.35 → 475.77 (+1.80%), and continuously moving-camera FPS rose 412.39 → 427.30 (+3.61%). All 600 fixed/moving RGB frames and valid packed keys were bit-identical. Two individual fixed passes exceeded 500 FPS, but the four-pass mean did not. Those paired results are not additive with the historical timing above; timing drift was observed. Moving-view PSNR was not measured. Mode 4 is opt-in and the existing renderer remains unchanged.
+
+[Stage 15 recipe](README_STAGE15.md) · [Stage 16 SO(4) and initialization](README_STAGE16.md) · [Stage 17 refit](README_STAGE17.md) · [Stage 18 refinement](README_STAGE18.md) · [Stage 18 aggregate results](reports/stage18_training_summary.json) · [Exact inference dispatch and paired results](stage18_inference_dispatch.md).
+
+## Historical Stage 14: upstream-informed HIP training and synchronized inference (2026-12-28 JST)
 
 We reviewed the new Apache-2.0 Flash4DGS source at [f7fb06749a4bed65e61614422fa6e565e253f08f](https://github.com/BinCVER/Flash4DGS/tree/f7fb06749a4bed65e61614422fa6e565e253f08f), and independently implemented 300k first-timestamp calibrated MVS / spatial KNN initialization, FP32 fused loss and Adam, checkpoint-state continuity, and wave32 pair reservation / guarded padded sort. No author code or weights are distributed. The independent model and published numeric CPS interoperability experiments remain distinct.
 
