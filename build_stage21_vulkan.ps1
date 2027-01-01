@@ -151,5 +151,16 @@ foreach($s in $stage27){
  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
 }
+# Stage28 opt-in, exact-time camera-independent cache.
+foreach($n in 3,5){
+ $common=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048')
+ $pre=Join-Path $out ("time_cache${n}32.spv")
+ & $g @common "-DCACHE_COMPONENTS=$n" -o $pre vulkan21/time_cache.comp
+ if($LASTEXITCODE){throw "Compile failed $pre"};& $val --target-env vulkan1.3 $pre;if($LASTEXITCODE){throw "Validate failed $pre"}
+ $dst=Join-Path $out ("project_big32unrollcachedtime${n}32.spv")
+ & $g @common -DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH "-DTIME_CACHE=$n" -o $dst vulkan21/project.comp
+ if($LASTEXITCODE){throw "Compile failed $dst"};& $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
+}
+
 & cmake -S vulkan21 -B outputs/stage21_vkbuild -G $Generator -A x64 "-DVulkan_INCLUDE_DIR=$SdkPath/Include" "-DVulkan_LIBRARY=$SdkPath/Lib/vulkan-1.lib"
 if($LASTEXITCODE){throw 'CMake failed'};& cmake --build outputs/stage21_vkbuild --config Release;if($LASTEXITCODE){throw 'Build failed'}

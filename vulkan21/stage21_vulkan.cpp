@@ -2,6 +2,7 @@
 #include <vulkan/vulkan.h>
 #include "temporal.hpp"
 #include "camera21.hpp"
+#include "resident_budget.hpp"
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -14,9 +15,9 @@ static void ck(VkResult r,const char* what){if(r!=VK_SUCCESS)throw std::runtime_
 static double ms(Clock::time_point a,Clock::time_point b){return std::chrono::duration<double,std::milli>(b-a).count();}
 struct Frame {float cam[4]{},r0[4]{},r1[4]{},r2[4]{};float t,focal;uint32_t n,ofs,w=W,h=H,tilesX=TX,tilesY=TY;};
 static_assert(sizeof(Frame)==96,"push constants");
-struct Storage {VkBuffer b{};VkDeviceMemory mem{};void* map{};VkDeviceSize bytes{};bool local{};};
+struct Storage {VkBuffer b{};VkDeviceMemory mem{};void* map{};VkDeviceSize bytes{};bool local{};uint32_t heap{};VkDeviceSize allocated{};};
 struct Options {
- uint32_t shards=32;bool moving=false,waveProject=true,waveCompose=false,isa=false,profileCpu=false;bool big()const{return project.find("big")==0;}
+ uint32_t shards=32,timeCache=0;uint64_t timeCacheLimit=UINT64_MAX;bool moving=false,waveProject=true,waveCompose=false,isa=false,profileCpu=false;bool big()const{return project.find("big")==0;}
  std::string project="big32fma",sort="wave",compose="base";bool fused()const{return sort=="fused"||sort=="fused64";}bool payload()const{return sort.find("payload")==0;}bool smallSort()const{return sort=="small"||sort=="small64";}uint32_t projectWG()const{return project.find("wg64")!=std::string::npos?64u:project.find("wg256")!=std::string::npos?256u:128u;}bool preDC()const{return project.find("predc")!=std::string::npos;}bool grouped()const{return project.find("group")!=std::string::npos;}bool adaptive()const{return sort=="isaadaptive";}bool compact()const{return sort.find("isacompact")==0;}bool halfList()const{return sort.find("halflist")==0;}bool nearest()const{return project.find("nearest")!=std::string::npos;}bool cache()const{return project.find("cache")!=std::string::npos;}bool direct()const{return compose.find("direct")==0;}bool rowBlend()const{return compose.find("row")==0||compose.find("packed")==0;}bool halfRow()const{return compose.find("rowhalf")==0||compose.find("packed")==0;}
 };
 struct FrameTimes {std::array<double,4> time{},compact_time{};double update=0,submit=0,wait=0,query=0;};
@@ -26,7 +27,9 @@ struct VkRender {
  VkDescriptorSetLayout dsl{};VkDescriptorPool pool{};VkDescriptorSet set{};
  VkPipelineLayout layout{};VkPipeline pipes[10]{},graphics{};VkImage colorImage{};VkDeviceMemory colorMem{};VkImageView colorView{};VkCommandPool cp{};VkCommandBuffer cmd{},commands[3]{};
  VkQueryPool qp{};VkFence fence{};uint32_t family{},tsbits{};
- Storage buf[20];Frame frame{};uint32_t shards=8,tilecap=2048;Camera baseCamera{};Options opt;temporal21::Profile cpu;
+ Storage buf[20];Frame frame{};
+ bool memoryBudget=false,timeCacheReady=false;uint32_t timeStride=0,cacheFrames=0;uint64_t cacheRequested=0,cacheAllocated=0,cacheHits=0,cacheMisses=0,cacheCalls=0;double cacheBuildMs=0;resident28::Budget cacheBudget{};std::string cacheReason="disabled";
+uint32_t shards=8,tilecap=2048;Camera baseCamera{};Options opt;temporal21::Profile cpu;
  std::array<uint32_t,128> offsets{},lengths{};
  uint32_t count_peak{},capacity_overflows{},big_peak{},compactPairPeak{};uint64_t compactPairTotal{},compactCheckedFrames{},compactCheckedKeys{};std::array<uint64_t,7> tileHistogram{};
  VkRender(const Model& m,const Camera& camera,const std::filesystem::path& shaders,const Options& o):shards(o.shards),tilecap(2048),baseCamera(camera),opt(o){
@@ -48,7 +51,10 @@ struct VkRender {
   float priority=1;VkDeviceQueueCreateInfo qi{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};qi.queueFamilyIndex=family;qi.queueCount=1;qi.pQueuePriorities=&priority;
   VkDeviceCreateInfo di{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};di.queueCreateInfoCount=1;di.pQueueCreateInfos=&qi;di.pNext=&enabled;
   VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR pe{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR};const char* execExt=VK_KHR_PIPELINE_EXECUTABLE_PROPERTIES_EXTENSION_NAME;
-  if(opt.isa){pe.pipelineExecutableInfo=VK_TRUE;pe.pNext=enabled.pNext;enabled.pNext=&pe;di.enabledExtensionCount=1;di.ppEnabledExtensionNames=&execExt;}
+  std::vector<const char*> extensions;
+  if(opt.isa){pe.pipelineExecutableInfo=VK_TRUE;pe.pNext=enabled.pNext;enabled.pNext=&pe;extensions.push_back(execExt);}
+  if(opt.timeCache){uint32_t ne=0;ck(vkEnumerateDeviceExtensionProperties(pd,nullptr,&ne,nullptr),"extensions");std::vector<VkExtensionProperties> ext(ne);ck(vkEnumerateDeviceExtensionProperties(pd,nullptr,&ne,ext.data()),"extensions");for(auto& e:ext)if(std::strcmp(e.extensionName,VK_EXT_MEMORY_BUDGET_EXTENSION_NAME)==0)memoryBudget=true;if(memoryBudget)extensions.push_back(VK_EXT_MEMORY_BUDGET_EXTENSION_NAME);}
+  di.enabledExtensionCount=uint32_t(extensions.size());di.ppEnabledExtensionNames=extensions.data();
   ck(vkCreateDevice(pd,&di,nullptr,&device),"device");vkGetDeviceQueue(device,family,0,&queue);
   auto bins=opt.profileCpu?temporal21::select(m,cpu):temporal21::fast(m,cpu);offsets=bins.ofs;lengths=bins.len;auto& idx=bins.idx;
   for(uint32_t n:lengths)req(n>0&&n<=1048576,"temporal bin");
@@ -62,7 +68,7 @@ struct VkRender {
     for(uint32_t j=0;j<len;j++){auto id=idx[start+j];int k=m.O[id+1]-m.O[id];auto at=std::find(std::begin(levels),std::end(levels),k);grouped[idx.size()+start+position[at-levels]++]=int(j);}
    }
    make(3,grouped.size()*sizeof(int),grouped.data());
-  }else make(3,idx.size()*sizeof(int),idx.data());make(4,m.n*48);make(5,(NT*shards+1)*sizeof(uint32_t));make(6,size_t(NT)*tilecap*sizeof(uint32_t));make(7,PIX*sizeof(float));make(8,(opt.compose=="raster"?4ull*W*H:PIX)*sizeof(float),nullptr,true);make(9,sizeof(Frame)+sizeof(VkDispatchIndirectCommand));make(10,opt.adaptive()?size_t(NT)*2*sizeof(uint32_t):opt.compact()?(2*NT+2*((NT+7)/8)+1)*sizeof(uint32_t):opt.halfList()?NT*2*sizeof(uint32_t):opt.compose=="raster"?(NT+(NT+127)/128)*sizeof(uint32_t):opt.sort=="micro"||opt.sort=="microellipse"?NT*4*sizeof(uint32_t):4);make(11,opt.compact()?2097152ull*8:opt.halfList()?size_t(NT)*2*tilecap*sizeof(uint32_t):opt.compose=="raster"?size_t(NT)*tilecap*8:opt.sort=="micro"||opt.sort=="microellipse"?size_t(NT)*4*1024*sizeof(uint32_t):opt.big()?m.n*sizeof(uint32_t):8);uint32_t args[5]={0,1,1,0,0};make(12,opt.adaptive()?32:sizeof(VkDrawIndexedIndirectCommand),opt.adaptive()?nullptr:args);if(opt.adaptive())std::memcpy(buf[12].map,args,sizeof(args));uint16_t indices[]={0,1,2,2,1,3};make(13,sizeof(indices),indices);make(14,opt.payload()?size_t(NT)*1024*48:opt.cache()?m.n*20:4);if(opt.compact()){make(15,buf[6].bytes,nullptr,true);make(16,buf[11].bytes,nullptr,true);make(17,buf[14].bytes,nullptr,true);make(18,buf[10].bytes,nullptr,true);make(19,buf[5].bytes,nullptr,true);}
+  }else make(3,idx.size()*sizeof(int),idx.data());make(4,m.n*48);make(5,(NT*shards+1)*sizeof(uint32_t));make(6,size_t(NT)*tilecap*sizeof(uint32_t));make(7,PIX*sizeof(float));make(8,(opt.compose=="raster"?4ull*W*H:PIX)*sizeof(float),nullptr,true);make(9,sizeof(Frame)+sizeof(VkDispatchIndirectCommand));if(opt.timeCache)make_time_buffer();else make(10,opt.adaptive()?size_t(NT)*2*sizeof(uint32_t):opt.compact()?(2*NT+2*((NT+7)/8)+1)*sizeof(uint32_t):opt.halfList()?NT*2*sizeof(uint32_t):opt.compose=="raster"?(NT+(NT+127)/128)*sizeof(uint32_t):opt.sort=="micro"||opt.sort=="microellipse"?NT*4*sizeof(uint32_t):4);make(11,opt.compact()?2097152ull*8:opt.halfList()?size_t(NT)*2*tilecap*sizeof(uint32_t):opt.compose=="raster"?size_t(NT)*tilecap*8:opt.sort=="micro"||opt.sort=="microellipse"?size_t(NT)*4*1024*sizeof(uint32_t):opt.big()?m.n*sizeof(uint32_t):8);uint32_t args[5]={0,1,1,0,0};make(12,opt.adaptive()?32:sizeof(VkDrawIndexedIndirectCommand),opt.adaptive()?nullptr:args);if(opt.adaptive())std::memcpy(buf[12].map,args,sizeof(args));uint16_t indices[]={0,1,2,2,1,3};make(13,sizeof(indices),indices);make(14,opt.payload()?size_t(NT)*1024*48:opt.cache()?m.n*20:4);if(opt.compact()){make(15,buf[6].bytes,nullptr,true);make(16,buf[11].bytes,nullptr,true);make(17,buf[14].bytes,nullptr,true);make(18,buf[10].bytes,nullptr,true);make(19,buf[5].bytes,nullptr,true);}
   for(int k=0;k<3;k++){frame.cam[k]=camera.pos[k];frame.r0[k]=camera.R[k];frame.r1[k]=camera.R[3+k];frame.r2[k]=camera.R[6+k];}frame.focal=camera.focal;
   VkDescriptorSetLayoutBinding bs[13]{};for(int k=0;k<13;k++){bs[k].binding=k;bs[k].descriptorType=k==8?VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;bs[k].descriptorCount=1;bs[k].stageFlags=VK_SHADER_STAGE_COMPUTE_BIT|(opt.compose=="raster"?(VK_SHADER_STAGE_VERTEX_BIT|VK_SHADER_STAGE_FRAGMENT_BIT):0);}
   VkDescriptorSetLayoutCreateInfo li{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};li.bindingCount=13;li.pBindings=bs;ck(vkCreateDescriptorSetLayout(device,&li,nullptr,&dsl),"descriptor layout");
@@ -71,7 +77,7 @@ struct VkRender {
   for(int k=0;k<13;k++){auto& b=buf[k==12?14:k>=8?k+1:k];bi[k]={b.b,0,k==8?sizeof(Frame):b.bytes};wr[k].sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;wr[k].dstSet=set;wr[k].dstBinding=k;wr[k].descriptorCount=1;wr[k].descriptorType=k==8?VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;wr[k].pBufferInfo=&bi[k];}vkUpdateDescriptorSets(device,13,wr,0,nullptr);
   VkPushConstantRange range{VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof(Frame)};VkPipelineLayoutCreateInfo pl{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};pl.setLayoutCount=1;pl.pSetLayouts=&dsl;pl.pushConstantRangeCount=0;pl.pPushConstantRanges=nullptr;ck(vkCreatePipelineLayout(device,&pl,nullptr,&layout),"pipeline layout");
   std::string suffix=std::to_string(shards);
-  std::string names[]={"project_"+opt.project+suffix+".spv","sort_"+(opt.smallSort()?(opt.sort=="small64"?std::string("large64"):std::string("large")):opt.sort)+suffix+".spv","compose_"+opt.compose+suffix+".spv"};
+  std::string names[]={"project_"+opt.project+(opt.timeCache?std::string("time")+std::to_string(opt.timeCache):std::string())+suffix+".spv","sort_"+(opt.smallSort()?(opt.sort=="small64"?std::string("large64"):std::string("large")):opt.sort)+suffix+".spv","compose_"+opt.compose+suffix+".spv"};
   for(int k=0;k<(opt.compose=="raster"||opt.fused()?2:3);k++){
    auto bytes=read(shaders/names[k]);req(bytes.size()%4==0,"SPIRV bytes");VkShaderModuleCreateInfo sm{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};sm.codeSize=bytes.size();sm.pCode=(const uint32_t*)bytes.data();VkShaderModule mod;ck(vkCreateShaderModule(device,&sm,nullptr,&mod),"shader module");
    VkComputePipelineCreateInfo ci{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};ci.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;ci.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;ci.stage.module=mod;ci.stage.pName="main";ci.layout=layout;
@@ -87,6 +93,7 @@ struct VkRender {
   if(opt.smallSort()){auto mod=shader(shaders/(opt.sort=="small64"?"sort_small6432.spv":"sort_small32.spv"));VkComputePipelineCreateInfo ci{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};ci.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;ci.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;ci.stage.module=mod;ci.stage.pName="main";ci.layout=layout;VkPipelineShaderStageRequiredSubgroupSizeCreateInfo sg{VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO};sg.requiredSubgroupSize=32;ci.stage.pNext=&sg;ci.stage.flags=VK_PIPELINE_SHADER_STAGE_CREATE_REQUIRE_FULL_SUBGROUPS_BIT;ck(vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&ci,nullptr,&pipes[4]),"small tile pipeline");vkDestroyShaderModule(device,mod,nullptr);}if(opt.compose=="raster")make_raster(shaders,suffix);if(opt.big()){auto mod=shader(shaders/((opt.nearest()?"project_big_nearest":"project_big_")+suffix+".spv"));VkComputePipelineCreateInfo ci{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};ci.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;ci.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;ci.stage.module=mod;ci.stage.pName="main";ci.layout=layout;VkPipelineShaderStageRequiredSubgroupSizeCreateInfo sg{VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO};sg.requiredSubgroupSize=32;ci.stage.pNext=&sg;ci.stage.flags=VK_PIPELINE_SHADER_STAGE_CREATE_REQUIRE_FULL_SUBGROUPS_BIT;ck(vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&ci,nullptr,&pipes[3]),"large splat pipeline");vkDestroyShaderModule(device,mod,nullptr);}
   VkCommandPoolCreateInfo cpi{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};cpi.flags=VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;cpi.queueFamilyIndex=family;ck(vkCreateCommandPool(device,&cpi,nullptr,&cp),"command pool");VkCommandBufferAllocateInfo cb{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};cb.commandPool=cp;cb.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY;cb.commandBufferCount=3;ck(vkAllocateCommandBuffers(device,&cb,commands),"command buffers");VkFenceCreateInfo fi{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};ck(vkCreateFence(device,&fi,nullptr,&fence),"fence");VkQueryPoolCreateInfo qpi{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};qpi.queryType=VK_QUERY_TYPE_TIMESTAMP;qpi.queryCount=opt.compact()?7:4;ck(vkCreateQueryPool(device,&qpi,nullptr,&qp),"query pool");
  for(int k=0;k<3;k++){cmd=commands[k];record(k==1,k==2);}
+  if(timeCacheReady)build_time_cache(shaders,suffix);
  }
  void make(int k,VkDeviceSize bytes,const void* data=nullptr,bool cached=false){
   req(bytes<=props.limits.maxStorageBufferRange,"storage buffer range");auto& s=buf[k];s.bytes=bytes;
@@ -94,7 +101,55 @@ struct VkRender {
   int type=-1;const auto want=VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|(cached?VK_MEMORY_PROPERTY_HOST_CACHED_BIT:0);
   // Prefer genuinely device-local UMA data while retaining direct host readout.
   for(uint32_t i=0;i<memprops.memoryTypeCount;i++)if((mr.memoryTypeBits&(1u<<i))&&(memprops.memoryTypes[i].propertyFlags&want)==want){type=int(i);if(memprops.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT){s.local=true;break;}}
-  req(type>=0,"host visible coherent memory unavailable");VkMemoryAllocateInfo mi{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};mi.allocationSize=mr.size;mi.memoryTypeIndex=uint32_t(type);ck(vkAllocateMemory(device,&mi,nullptr,&s.mem),"memory");ck(vkBindBufferMemory(device,s.b,s.mem,0),"bind");ck(vkMapMemory(device,s.mem,0,bytes,0,&s.map),"map");if(data)std::memcpy(s.map,data,size_t(bytes));
+  req(type>=0,"host visible coherent memory unavailable");s.heap=memprops.memoryTypes[type].heapIndex;s.allocated=mr.size;
+  if(k==10&&opt.timeCache&&bytes>4){cacheBudget=budget_for(s.heap);if(!resident28::fits(cacheBudget,mr.size,props.limits.maxStorageBufferRange)){cacheReason="budget insufficient";vkDestroyBuffer(device,s.b,nullptr);s={};make(k,4);return;}}
+  VkMemoryAllocateInfo mi{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};mi.allocationSize=mr.size;mi.memoryTypeIndex=uint32_t(type);auto result=vkAllocateMemory(device,&mi,nullptr,&s.mem);if(k==10&&opt.timeCache&&bytes>4&&result!=VK_SUCCESS){cacheReason="allocation failed";vkDestroyBuffer(device,s.b,nullptr);s={};make(k,4);return;}ck(result,"memory");ck(vkBindBufferMemory(device,s.b,s.mem,0),"bind");ck(vkMapMemory(device,s.mem,0,bytes,0,&s.map),"map");if(data)std::memcpy(s.map,data,size_t(bytes));
+ }
+ resident28::Budget budget_for(uint32_t heap)const{
+  MEMORYSTATUSEX os{};os.dwLength=sizeof(os);resident28::Budget b{};if(!GlobalMemoryStatusEx(&os))return b;
+  b.availablePhysical=os.ullAvailPhys;b.totalPhysical=os.ullTotalPhys;b.availableCommit=os.ullAvailPageFile;
+  if(!memoryBudget||heap>=memprops.memoryHeapCount)return b;
+  VkPhysicalDeviceMemoryBudgetPropertiesEXT mb{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT};VkPhysicalDeviceMemoryProperties2 mp{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2};mp.pNext=&mb;vkGetPhysicalDeviceMemoryProperties2(pd,&mp);
+  b.heapBudget=mb.heapBudget[heap];b.heapUsage=mb.heapUsage[heap];b.reported=true;return b;
+ }
+ void make_time_buffer(){
+  timeStride=(*std::max_element(lengths.begin(),lengths.end())+127)/128*128;
+  const uint64_t frameBytes=uint64_t(timeStride)*opt.timeCache*4;
+  cacheRequested=(901ull+300ull*timeStride*opt.timeCache)*4;
+  if(!memoryBudget){cacheReason="VK_EXT_memory_budget unsupported";make(10,4);return;}
+  cacheBudget=budget_for(buf[0].heap);
+  const uint64_t available=std::min({uint64_t(resident28::allowance(cacheBudget)),uint64_t(props.limits.maxStorageBufferRange),opt.timeCacheLimit});
+  // Leave allocation alignment slack, then scale resident timestamps to available memory.
+  cacheFrames=uint32_t(std::min<uint64_t>(300,resident28::positive(available,901*4+65536)/frameBytes));
+  if(!cacheFrames){cacheReason="budget insufficient";make(10,4);return;}
+  const uint64_t bytes=901*4+uint64_t(cacheFrames)*frameBytes;
+  make(10,bytes);
+  if(buf[10].bytes!=bytes){cacheFrames=0;return;}
+  cacheAllocated=buf[10].allocated;timeCacheReady=true;cacheReason=cacheFrames==300?"ready":"partial timestamp residency";
+  std::array<uint32_t,601> header{};header[0]=timeStride;std::array<float,300> times{};
+  for(uint32_t fr=0;fr<300;fr++){double t=double(fr)/299;uint32_t bin=std::min(127u,uint32_t(t*128));header[1+2*fr]=lengths[bin];header[2+2*fr]=offsets[bin];times[fr]=float(t);}
+  std::memcpy(buf[10].map,header.data(),sizeof(header));std::memcpy((char*)buf[10].map+sizeof(header),times.data(),sizeof(times));
+ }
+ void build_time_cache(const std::filesystem::path& shaders,const std::string& suffix){
+  auto start=Clock::now();auto mod=shader(shaders/("time_cache"+std::to_string(opt.timeCache)+suffix+".spv"));
+  VkComputePipelineCreateInfo ci{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};ci.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;ci.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;ci.stage.module=mod;ci.stage.pName="main";ci.layout=layout;
+  VkPipelineShaderStageRequiredSubgroupSizeCreateInfo sg{VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO};sg.requiredSubgroupSize=32;ci.stage.pNext=&sg;ci.stage.flags=VK_PIPELINE_SHADER_STAGE_CREATE_REQUIRE_FULL_SUBGROUPS_BIT;
+  ck(vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&ci,nullptr,&pipes[5]),"time cache pipeline");vkDestroyShaderModule(device,mod,nullptr);
+  VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};ai.commandPool=cp;ai.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY;ai.commandBufferCount=1;VkCommandBuffer build;ck(vkAllocateCommandBuffers(device,&ai,&build),"time cache command");
+  cmd=build;VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};ck(vkBeginCommandBuffer(cmd,&begin),"time cache begin");
+  barrier(VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT);vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,layout,0,1,&set,0,nullptr);
+  dispatch(5,timeStride/128,cacheFrames);barrier(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT);ck(vkEndCommandBuffer(cmd),"time cache end");
+  VkSubmitInfo sub{VK_STRUCTURE_TYPE_SUBMIT_INFO};sub.commandBufferCount=1;sub.pCommandBuffers=&build;ck(vkQueueSubmit(queue,1,&sub,fence),"time cache submit");ck(vkWaitForFences(device,1,&fence,VK_TRUE,UINT64_MAX),"time cache wait");vkFreeCommandBuffers(device,cp,1,&build);
+  cacheBuildMs=ms(start,Clock::now());
+ }
+ void maybe_evict_time_cache(){
+  if(!timeCacheReady||(++cacheCalls%300)!=0)return;auto now=budget_for(buf[10].heap);
+  if(now.reported&&now.availablePhysical>=std::max(8*resident28::GiB,now.totalPhysical/10)&&now.availableCommit>=std::max(8*resident28::GiB,now.totalPhysical/10)&&now.heapUsage<=now.heapBudget)return;
+  // All render submissions have completed at entry. Existing command buffers
+  // reference the descriptor set; re-record after changing its binding.
+  ck(vkDeviceWaitIdle(device),"time cache eviction");auto& x=buf[10];if(x.map)vkUnmapMemory(device,x.mem);vkDestroyBuffer(device,x.b,nullptr);vkFreeMemory(device,x.mem,nullptr);x={};make(10,4);
+  VkDescriptorBufferInfo info{x.b,0,x.bytes};VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};w.dstSet=set;w.dstBinding=9;w.descriptorCount=1;w.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;w.pBufferInfo=&info;vkUpdateDescriptorSets(device,1,&w,0,nullptr);
+  for(int k=0;k<3;k++){cmd=commands[k];ck(vkResetCommandBuffer(cmd,0),"reset after cache eviction");record(k==1,k==2);}timeCacheReady=false;cacheFrames=0;cacheReason="evicted due to runtime pressure";
  }
  void barrier(VkPipelineStageFlags from,VkPipelineStageFlags to,VkAccessFlags src,VkAccessFlags dst){VkMemoryBarrier b{VK_STRUCTURE_TYPE_MEMORY_BARRIER};b.srcAccessMask=src;b.dstAccessMask=dst;vkCmdPipelineBarrier(cmd,from,to,0,1,&b,0,nullptr,0,nullptr);}
  void dispatch(int p,uint32_t x,uint32_t y=1){vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pipes[p]);vkCmdDispatch(cmd,x,y,1);}
@@ -184,9 +239,10 @@ struct VkRender {
   ck(vkEndCommandBuffer(cmd),"end");
  }
  FrameTimes run(double t,bool timing=true,bool validate=false){
-  auto start=Clock::now();uint32_t bin=std::min(127u,uint32_t(t*128));frame.t=float(t);frame.n=lengths[bin];frame.ofs=offsets[bin];
+  auto start=Clock::now();maybe_evict_time_cache();uint32_t bin=std::min(127u,uint32_t(t*128));frame.t=float(t);frame.n=lengths[bin];frame.ofs=offsets[bin];
   auto c=stage21_camera(baseCamera,t,opt.moving);
-  for(int k=0;k<3;k++){frame.cam[k]=c.pos[k];frame.r0[k]=c.R[k];frame.r1[k]=c.R[3+k];frame.r2[k]=c.R[6+k];}frame.focal=c.focal;
+  for(int k=0;k<3;k++){frame.cam[k]=c.pos[k];frame.r0[k]=c.R[k];frame.r1[k]=c.R[3+k];frame.r2[k]=c.R[6+k];}frame.focal=c.focal;frame.cam[3]=0;
+  if(opt.timeCache){uint32_t fr=uint32_t(std::llround(t*299));if(timeCacheReady&&fr<cacheFrames&&t==double(fr)/299){frame.cam[3]=float(fr+1);cacheHits++;}else cacheMisses++;}
   std::memcpy(buf[9].map,&frame,sizeof(frame));uint32_t wg=opt.projectWG();VkDispatchIndirectCommand indirect{(frame.n+wg-1)/wg,1,1};std::memcpy((char*)buf[9].map+sizeof(Frame),&indirect,sizeof(indirect));
   FrameTimes out;auto prepared=Clock::now();out.update=ms(start,prepared);ck(vkResetFences(device,1,&fence),"fence reset");VkCommandBuffer use=commands[validate?2:timing?1:0];
   VkSubmitInfo sub{VK_STRUCTURE_TYPE_SUBMIT_INFO};sub.commandBufferCount=1;sub.pCommandBuffers=&use;ck(vkQueueSubmit(queue,1,&sub,fence),"submit");auto queued=Clock::now();out.submit=ms(prepared,queued);
@@ -224,8 +280,9 @@ static void vector_json(std::ostream& f,const std::vector<double>& v){f<<"[";for
 int main(int argc,char** argv){try{
  req(argc>=4,"usage stage21_vulkan data shaders report [--moving] [--project base|fma] [--wave-project] [--sort base|wave] [--compose base|micro|microfma|half|nativehalf] [--shards 8|16|32] [--quality-only|--timing-only] [--pipe name] [--isa]");
  std::filesystem::path data=argv[1],shaders=argv[2],out=argv[3];int count=300,passes=4;bool quality=true,measure=true;Options opt;std::string pipe;
- for(int i=4;i<argc;i++){std::string a=argv[i];if(a=="--frames"&&i+1<argc)count=std::stoi(argv[++i]);else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else if(a=="--timing-only")quality=false;else if(a=="--quality-only")measure=false;else if(a=="--moving")opt.moving=true;else if(a=="--wave-project")opt.waveProject=true;else if(a=="--no-wave-project")opt.waveProject=false;else if(a=="--wave-compose")opt.waveCompose=true;else if(a=="--isa")opt.isa=true;else if(a=="--profile-cpu")opt.profileCpu=true;else if(a=="--project"&&i+1<argc)opt.project=argv[++i];else if(a=="--sort"&&i+1<argc)opt.sort=argv[++i];else if(a=="--compose"&&i+1<argc)opt.compose=argv[++i];else if(a=="--shards"&&i+1<argc)opt.shards=std::stoi(argv[++i]);else if(a=="--pipe"&&i+1<argc)pipe=argv[++i];else throw std::runtime_error("unknown argument");}
+ for(int i=4;i<argc;i++){std::string a=argv[i];if(a=="--frames"&&i+1<argc)count=std::stoi(argv[++i]);else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else if(a=="--timing-only")quality=false;else if(a=="--quality-only")measure=false;else if(a=="--moving")opt.moving=true;else if(a=="--wave-project")opt.waveProject=true;else if(a=="--no-wave-project")opt.waveProject=false;else if(a=="--wave-compose")opt.waveCompose=true;else if(a=="--isa")opt.isa=true;else if(a=="--profile-cpu")opt.profileCpu=true;else if(a=="--time-cache"&&i+1<argc)opt.timeCache=std::stoi(argv[++i]);else if(a=="--cache-limit-mib"&&i+1<argc)opt.timeCacheLimit=uint64_t(std::stoul(argv[++i]))*1024*1024;else if(a=="--project"&&i+1<argc)opt.project=argv[++i];else if(a=="--sort"&&i+1<argc)opt.sort=argv[++i];else if(a=="--compose"&&i+1<argc)opt.compose=argv[++i];else if(a=="--shards"&&i+1<argc)opt.shards=std::stoi(argv[++i]);else if(a=="--pipe"&&i+1<argc)pipe=argv[++i];else throw std::runtime_error("unknown argument");}
  req((opt.shards==1||opt.shards==2||opt.shards==4||opt.shards==8||opt.shards==16||opt.shards==32)&&count>=1&&count<=300&&passes>=1&&passes<=4,"bounds");req(!opt.moving||!quality||!pipe.empty(),"moving quality requires HIP reference pipe");
+ req(!opt.timeCache||((opt.timeCache==3||opt.timeCache==5)&&opt.project=="big32unrollcached"&&opt.sort=="depth256wg"&&opt.compose=="packedpipebranch32"&&opt.shards==32),"time cache requires accepted Stage25 pipeline");
  req(!opt.adaptive()||(opt.project=="big32unrollcached"&&opt.shards==32&&opt.compose=="packedpipebranch32"),"adaptive mode combination");req(opt.compact()==(opt.compose=="packedcompact"),"compact writer/reader mismatch");req(!opt.compact()||(opt.project=="big32unrollcached"&&opt.shards==32),"compact requires depth cache and 32 shards");req(opt.halfList()==(opt.compose=="packedhalflist"),"half-list writer/reader mismatch");req(!opt.halfList()||(opt.project=="big32unrollcached"&&opt.shards==32),"half-list requires matching depth cache and 32 shards");req(!(opt.rowBlend()||opt.compose=="early")||opt.shards==32||opt.compose=="packedpipebranch32","Stage23 diagnostic blend modes require 32 shards except tested compact path");req(!opt.cache()||(!opt.payload()&&(opt.shards==32||(opt.project=="big32unrollcached"||opt.project=="big32unrollcachednearest"||opt.project=="big32unrollcachedgroup2"||opt.project=="big32unrollcachedgroup4"))),"projection cache requires matching compact shader without tile payload");
  req((opt.compose!="packedcache"&&opt.compose.find("packeddirectrows")!=0)||opt.project=="big32cachef"||opt.project=="big32cachefd"||opt.project=="big32unrollcachefd","factor cache requires matching writer");
  req((opt.sort.find("depth")==std::string::npos&&opt.sort.find("isa")!=0)||opt.project=="big32cached"||opt.project=="big32cachefd"||opt.project=="big32groupcached"||opt.project=="big32predccached"||opt.project=="big32unrollcached"||opt.project=="big32unrollcachednearest"||opt.project=="big32unrollcachedgroup2"||opt.project=="big32unrollcachedgroup4"||opt.project=="big32unrollcachefd","depth cache requires matching writer");
@@ -258,6 +315,7 @@ int main(int argc,char** argv){try{
   std::cout<<(event?"event":"plain")<<" pass "<<rep<<" wall "<<1000/mean(w)<<" gpu "<<(event?1000/mean(gp):0)<<" fps\n"<<std::flush;
  }
  std::ofstream f(out);req(bool(f),"report write");f<<std::setprecision(15)<<"{\n\"renderer\":\"Vulkan Stage21\",\"project\":\""<<opt.project<<"\",\"sort\":\""<<opt.sort<<"\",\"compose\":\""<<opt.compose<<"\",\"shards\":"<<opt.shards<<",\"moving\":"<<(opt.moving?"true":"false")<<",\"wave_project\":"<<(opt.waveProject?"true":"false")<<",\"wave_compose\":"<<(opt.waveCompose?"true":"false")<<",\"device\":\""<<r.props.deviceName<<"\",\"setup_ms\":"<<setup<<",\"model_sha256\":\""<<m.npz_sha<<"\",\"G_sha256\":\""<<g<<"\",\"C_sha256\":\""<<h<<"\",\"O_sha256\":\""<<o<<"\",\"camera_sha256\":\""<<c.second<<"\",\"camera_path_sha256\":\""<<stage21_camera_path_sha(c.first,opt.moving)<<"\",\"frames\":"<<count<<",\"passes\":"<<(measure?passes:0)<<",\"max_tile_count\":"<<r.count_peak<<",\"max_large_count\":"<<r.big_peak<<",\"capacity_overflows\":"<<r.capacity_overflows<<",\"tile_count_histogram_0_32_64_128_256_512_over\":[";for(size_t i=0;i<r.tileHistogram.size();i++)f<<(i?",":"")<<r.tileHistogram[i];f<<"]";
+ f<<",\"memory_cache\":{\"components\":"<<opt.timeCache<<",\"reason\":\""<<r.cacheReason<<"\",\"ready\":"<<(r.timeCacheReady?"true":"false")<<",\"requested_bytes\":"<<r.cacheRequested<<",\"allocated_bytes\":"<<r.cacheAllocated<<",\"resident_timestamps\":"<<r.cacheFrames<<",\"build_ms\":"<<r.cacheBuildMs<<",\"hits\":"<<r.cacheHits<<",\"misses\":"<<r.cacheMisses<<",\"os_available_physical\":"<<r.cacheBudget.availablePhysical<<",\"os_total_physical\":"<<r.cacheBudget.totalPhysical<<",\"os_available_commit\":"<<r.cacheBudget.availableCommit<<",\"heap_budget\":"<<r.cacheBudget.heapBudget<<",\"heap_usage\":"<<r.cacheBudget.heapUsage<<",\"policy_limit_bytes\":"<<opt.timeCacheLimit<<",\"allowed_bytes\":"<<resident28::allowance(r.cacheBudget)<<"}";
  f<<",\"quality\":{\"frames\":"<<(quality?count:0)<<",\"hip_reference_frames\":"<<refFrames;
  if(opt.compact())f<<",\"compact_checked_frames\":"<<r.compactCheckedFrames<<",\"compact_checked_keys\":"<<r.compactCheckedKeys<<",\"compact_pair_peak\":"<<r.compactPairPeak<<",\"compact_pair_total\":"<<r.compactPairTotal;
  if(quality&&!opt.moving)f<<",\"mean_psnr_db\":"<<psnr<<",\"mean_rgb8_psnr_db\":"<<quant;

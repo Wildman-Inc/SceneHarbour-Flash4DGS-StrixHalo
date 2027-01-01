@@ -1,0 +1,26 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common_body.glsl"
+layout(local_size_x=128) in;
+layout(std430,binding=9) buffer TimeCache {float tc[];};
+#ifndef CACHE_COMPONENTS
+#define CACHE_COMPONENTS 3
+#endif
+// Header: float bit patterns for max slots, then 300 pairs of length/offset.
+// The input geometry and candidate IDs are unchanged; entries do not depend on camera.
+void main(){
+ uint fr=gl_GlobalInvocationID.y,slot=gl_GlobalInvocationID.x;
+ uint stride=floatBitsToUint(tc[0]);
+ uint n=floatBitsToUint(tc[1+2*fr]),ofs=floatBitsToUint(tc[2+2*fr]);
+ if(fr>=300||slot>=n)return;
+ int i=I[ofs+slot],m=G.length()/18;
+ float t=float(fr)*(1.0/299.0); // overwritten below by exact CPU-derived binary32 timestamp
+ t=tc[601+fr];
+ float dt=t-G[3*m+i],tw=exp(-.5*dt*dt*G[7*m+i]*G[7*m+i]),op=G[8*m+i]*tw;
+ uint at=901+fr*stride*CACHE_COMPONENTS+slot;
+ tc[at]=dt;tc[at+stride]=(tw<.05||op<=AC)?0.:op;tc[at+2*stride]=maxq(op);
+#if CACHE_COMPONENTS==5
+ float ft=6.28318530718*dt;int count=O[i+1]-O[i];
+ tc[at+3*stride]=count>16?cos(ft):0.;tc[at+4*stride]=count>32?cos(2.*ft):0.;
+#endif
+}
