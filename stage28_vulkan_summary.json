@@ -1,0 +1,174 @@
+{
+  "stage": 28,
+  "status": "GPU device lost; tests aborted; no adoption",
+  "records": [
+    {
+      "cache_components": 0,
+      "pilot_frames": 100,
+      "passes": 1,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "timing": {
+        "plain_sync_fps": 774.617608711924,
+        "event_wall_fps": 762.32634591286,
+        "gpu_fps": 845.425771617252,
+        "gpu_p95_ms": 1.19576,
+        "project_ms": 0.391947415730337,
+        "sort_ms": 0.258651235955056,
+        "compose_ms": 0.532237303370787,
+        "cpu_update_ms": 0.000266292134831461,
+        "cpu_submit_ms": 0.059061797752809,
+        "cpu_fence_wait_ms": 1.25244606741573,
+        "cpu_query_read_ms": 0.00697303370786516,
+        "plain_pass_fps": [
+          774.617608711924
+        ],
+        "gpu_pass_fps": [
+          845.425771617252
+        ],
+        "event_pass_fps": [
+          762.32634591286
+        ]
+      },
+      "memory_cache": {
+        "components": 0,
+        "reason": "disabled",
+        "ready": false,
+        "requested_bytes": 0,
+        "allocated_bytes": 0,
+        "resident_timestamps": 0,
+        "build_ms": 0,
+        "hits": 0,
+        "misses": 0,
+        "os_available_physical": 0,
+        "os_total_physical": 0,
+        "os_available_commit": 0,
+        "heap_budget": 0,
+        "heap_usage": 0,
+        "policy_limit_bytes": 18446744073709551615,
+        "allowed_bytes": 0
+      },
+      "capacity_overflows": 0
+    },
+    {
+      "cache_components": 3,
+      "pilot_frames": 30,
+      "passes": 1,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "timing": {
+        "plain_sync_fps": 719.152157456472,
+        "event_wall_fps": 772.813243578532,
+        "gpu_fps": 862.723445372351,
+        "gpu_p95_ms": 1.16816,
+        "project_ms": 0.371576842105263,
+        "sort_ms": 0.258023157894737,
+        "compose_ms": 0.52952,
+        "cpu_update_ms": 0.000378947368421053,
+        "cpu_submit_ms": 0.0650526315789474,
+        "cpu_fence_wait_ms": 1.22854210526316,
+        "cpu_query_read_ms": 0.00722631578947368,
+        "plain_pass_fps": [
+          719.152157456472
+        ],
+        "gpu_pass_fps": [
+          862.723445372351
+        ],
+        "event_pass_fps": [
+          772.813243578532
+        ]
+      },
+      "memory_cache": {
+        "components": 3,
+        "reason": "ready",
+        "ready": true,
+        "requested_bytes": 537757204,
+        "allocated_bytes": 537757204,
+        "resident_timestamps": 300,
+        "build_ms": 20.5493,
+        "hits": 1563,
+        "misses": 0,
+        "os_available_physical": 90998820864,
+        "os_total_physical": 128470290432,
+        "os_available_commit": 84513079296,
+        "heap_budget": 70531891200,
+        "heap_usage": 208655500,
+        "policy_limit_bytes": 18446744073709551615,
+        "allowed_bytes": 45499410432
+      },
+      "capacity_overflows": 0
+    },
+    {
+      "cache_components": 5,
+      "pilot_frames": 100,
+      "passes": 1,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "timing": {
+        "plain_sync_fps": 785.042211455089,
+        "event_wall_fps": 772.908262736703,
+        "gpu_fps": 855.772193057591,
+        "gpu_p95_ms": 1.17936,
+        "project_ms": 0.377845393258427,
+        "sort_ms": 0.258636853932584,
+        "compose_ms": 0.532053033707865,
+        "cpu_update_ms": 0.00030561797752809,
+        "cpu_submit_ms": 0.0602213483146067,
+        "cpu_fence_wait_ms": 1.23328764044944,
+        "cpu_query_read_ms": 0.0069438202247191,
+        "plain_pass_fps": [
+          785.042211455089
+        ],
+        "gpu_pass_fps": [
+          855.772193057591
+        ],
+        "event_pass_fps": [
+          772.908262736703
+        ]
+      },
+      "memory_cache": {
+        "components": 5,
+        "reason": "ready",
+        "ready": true,
+        "requested_bytes": 896259604,
+        "allocated_bytes": 896259604,
+        "resident_timestamps": 300,
+        "build_ms": 23.4201,
+        "hits": 1744,
+        "misses": 0,
+        "os_available_physical": 90939682816,
+        "os_total_physical": 128470290432,
+        "os_available_commit": 84400500736,
+        "heap_budget": 70531891200,
+        "heap_usage": 208655500,
+        "policy_limit_bytes": 18446744073709551615,
+        "allowed_bytes": 45469841408
+      },
+      "capacity_overflows": 0
+    }
+  ],
+  "quality_gate": "not completed",
+  "full_5pass_gate": "not completed",
+  "pressure_gate": "CPU policy passed; GPU limit test not completed",
+  "withdrawn_experimental_variant": {
+    "components": 20,
+    "requested_model_bytes": 3585027604,
+    "result": "VK_ERROR_DEVICE_LOST (-4) on submit; mode removed",
+    "cause": "unknown"
+  },
+  "recovery": {
+    "hip_baseline_startup": "unspecified launch failure",
+    "wmi_device_status": "OK",
+    "wmi_config_error": 0,
+    "driver": "32.0.32029.2010",
+    "system_event_4101_found": false,
+    "one_frame_vulkan_baseline": "VK_ERROR_DEVICE_LOST (-4)",
+    "os_or_driver_restart": false,
+    "further_gpu_run": false
+  },
+  "retained_stage25": {
+    "gpu_fps": 845.577654,
+    "synchronized_fps": 762.583485,
+    "mean_psnr_db": 34.1231458085317
+  }
+}

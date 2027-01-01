@@ -7,7 +7,7 @@ projection, view-dependent SH, binning, exact depth/ID sorting and composition.
 The cached temporal terms only depend on immutable checkpoint and normalized time.
 
 The existing accepted Stage25 path remains default. The Stage28 variants are
-**not benchmarked or accepted until GPU-exclusive runs and quality gates complete**.
+**experimental, pilot measurements only; not accepted**.
 
 ## Memory policy
 
@@ -46,7 +46,7 @@ device residency; the OS budget can change.
 
 - Same 300 fixed and 300 moving frames versus HIP 10.4, full float RGB
   parity and quality gate already declared in Stage25/27.
-- Four passes of 289 measured samples per trajectory; GPU timestamp and
+- Five passes of 289 measured samples per trajectory; GPU timestamp and
   synchronized end-to-end FPS reported separately; project/sort/compose
   and cache setup timings recorded. No fixed-path RGB playback cache.
 - Full-cache timing is accepted only when all timed and warmup requests are
@@ -55,11 +55,59 @@ device residency; the OS budget can change.
 - `--cache-limit-mib` can force partial or zero cache to exercise fallback.
 - CMake CPU-only budget unit-test checks absent budget, low physical memory,
   low commit, near-full heap, max storage range and per-process cap.
-- This change was prepared while another GPU job was in progress. Only C++/HIP
-  offline compilation, SPIR-V validation, and the CPU policy test may be
-  reported until the GPU is explicitly available for exclusive measurement.
+- Offline C++/HIP compilation, SPIR-V validation and CPU policy test passed. GPU-exclusive pilots below completed before the subsequent device loss.
 
 Sources: [Vulkan memory budget extension](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_memory_budget.html), [GlobalMemoryStatusEx](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-globalmemorystatusex), [HIP memory management API](https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/memory_management.html).
 
 Run `build_stage21_vulkan.ps1` and `build_stage21_hip104.ps1` as in Stage21,
 then `run_stage28_compare.ps1 -Data <official-sear-steak-directory>`.
+
+
+## Initial hardware pilot and abort (2027-01-01)
+
+MS-S1 Max / gfx1151, Adrenalin driver 32.0.32029.2010, Vulkan SDK 1.4.370.0.
+The other GPU job was completed and stopped before the exclusive test.
+These numbers are short pilot runs, **not** the required full 600-frame
+quality / five-pass acceptance benchmark. Cache 3 used 30 frame samples;
+baseline and cache 5 used 100, so these figures are not matched statistics.
+
+| Pilot | GPU FPS | sync FPS | project ms | cache bytes | build ms |
+|---|---:|---:|---:|---:|---:|
+| Stage25 baseline (100f, 1 pass) | 845.426 | 774.618 | 0.391947 | 0 | 0 |
+| Cache 3 (30f, 1 pass) | 862.723 | 719.152 | 0.371577 | 537,757,204 | 20.549 |
+| Cache 5 (100f, 1 pass) | 855.772 | 785.042 | 0.377845 | 896,259,604 | 23.420 |
+
+Both cache pilots resident 300/300 exact timestamps, no misses. Cache 3 reported
+available physical RAM 90,998,820,864 bytes, available system commit 84,513,079,296,
+selected heap budget 70,531,891,200, heap usage 208,655,500; safety allowance
+45,499,410,432 bytes. This is an actual runtime budget observation, not a claim of
+dedicated VRAM or of using all available RAM. Cache 5 pilot reports its own budget
+in the accompanying JSON.
+
+Fresh Stage25 compared with historical Stage25 (845.578 GPU / 762.583 sync FPS):
+GPU difference −0.02%, sync +1.58%. Differences reflect timing conditions and
+sampling, not a proven change in algorithm performance.
+
+A further experimental 20-component temporal geometry cache would require
+approximately 3.585 GB in one storage buffer. The device became lost
+(`VK_ERROR_DEVICE_LOST`, result −4) when its warmup submission was attempted
+after initialization. This design is withdrawn; it is not included in the
+released source or supported modes. The cause of device loss is not established;
+a large-single-buffer/driver limitation is a hypothesis, not verified.
+The following baseline HIP reference startup returned
+`HIP: unspecified launch failure`; no further full suite was run.
+Windows WMI still reported AMD Radeon 8060S status OK, configuration
+error 0, and no System event 4101 was found during the checked time window.
+An explicitly authorized one-frame, original Stage25 Vulkan smoke check also
+returned device lost, so all further GPU testing was immediately stopped.
+Only the benchmark's own processes were terminated; the OS and driver were not
+restarted. Neither pressure/partial-residency GPU test nor the 600-frame quality
+test nor five-pass comparison is complete.
+
+**Decision:** keep Stage25 as the accepted renderer. The memory-budget policy and
+opt-in 3/5 cache modes remain experimental, without a production performance
+claim. Before resuming, confirm GPU health on the original baseline after a
+normal recovery/restart approved by the operator, then rerun the full gate
+for all modes, including forced 0/partial cache. Do not retry multi-GB single
+SSBOs until a safer split-allocation design and device-specific limits have been
+validated. Use the existing CTest for the CPU budget policy.

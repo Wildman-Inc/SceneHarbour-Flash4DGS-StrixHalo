@@ -25,7 +25,7 @@ int main(int argc,char** argv){try{
  req(argc>=3,"usage stage21_hip_compare data report [--moving] [--frames N] [--passes N] [--pipe name]");
  std::filesystem::path data=argv[1],dst=argv[2];bool moving=false;int count=300,passes=4;std::string pipe;
  for(int i=3;i<argc;i++){std::string a=argv[i];if(a=="--moving")moving=true;else if(a=="--frames"&&i+1<argc)count=std::stoi(argv[++i]);else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else if(a=="--pipe"&&i+1<argc)pipe=argv[++i];else throw std::runtime_error("unknown argument");}
- req(count>=1&&count<=300&&passes>=1&&passes<=4,"bounds");
+ req(count>=1&&count<=300&&passes>=1&&passes<=5,"bounds");
  hipDeviceProp_t prop{};hc(hipGetDeviceProperties(&prop,0));req(std::string(prop.gcnArchName).find("gfx1151")!=std::string::npos,"expected gfx1151");int runtime=0;hc(hipRuntimeGetVersion(&runtime));
  auto m=model(data/"cps_export.npz");auto c=camera(data/"cameras.json");auto g=hash(m.G),h=hash(m.C),o=hash(m.O);req(g=="b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643"&&h=="03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf"&&o=="68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501","normalized hash");
  size_t hipFreeBefore=0,hipTotalBefore=0,hipFreeAfter=0,hipTotalAfter=0;hc(hipMemGetInfo(&hipFreeBefore,&hipTotalBefore));

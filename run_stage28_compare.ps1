@@ -40,14 +40,14 @@ foreach($variant in $Modes){
    if(!$moving){$passed=$passed -and ([math]::Abs($q.quality.mean_psnr_db-$q.quality.hip_mean_psnr_db) -le 0.01)}
    @{passed=$passed;mean_limit=$meanLimit;frame_limit=$frameLimit;max_abs_delta_limit=0.1;psnr_delta_limit_dB=0.01}|ConvertTo-Json|Set-Content "${prefix}_gate.json"
    Write-Host "GATE $mode $tag passed=$passed"
-  }catch{if(!$p.HasExited){Stop-Process -Id $p.Id};Write-Warning "$mode $tag failed $_"}
+  }catch{if(!$p.HasExited){Stop-Process -Id $p.Id};throw "$mode $tag failed; abort further GPU tests: $_"}
  }
  # Timing apart from quality pipe, both fixed and moving.
  foreach($moving in @($false,$true)){
   $tag=if($moving){'moving'}else{'fixed'}
-  $va=@($data,$shaders,"$dir\${mode}_${tag}_timing.json",'--compose',$compose,'--project',$project,'--sort',$sort,'--passes','4','--timing-only')
+  $va=@($data,$shaders,"$dir\${mode}_${tag}_timing.json",'--compose',$compose,'--project',$project,'--sort',$sort,'--passes','5','--timing-only')
   if($variant){$va+=@("--time-cache","$variant")};if($moving){$va+='--moving'}
-  & $vk @va;if($LASTEXITCODE){Write-Warning "$mode $tag timing failed"}
+  & $vk @va;if($LASTEXITCODE){throw "$mode $tag timing failed; abort further GPU tests"}
  }
 }
 
