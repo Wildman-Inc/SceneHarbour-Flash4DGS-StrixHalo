@@ -7,7 +7,7 @@ projection, view-dependent SH, binning, exact depth/ID sorting and composition.
 The cached temporal terms only depend on immutable checkpoint and normalized time.
 
 The existing accepted Stage25 path remains default. The Stage28 variants are
-**experimental, pilot measurements only; not accepted**.
+**experimental; quality validated after recovery, speed adoption gate not met**.
 
 ## Memory policy
 
@@ -111,3 +111,65 @@ normal recovery/restart approved by the operator, then rerun the full gate
 for all modes, including forced 0/partial cache. Do not retry multi-GB single
 SSBOs until a safer split-allocation design and device-specific limits have been
 validated. Use the existing CTest for the CPU budget policy.
+
+
+## Authorized restart recovery and complete 26.11.2 gate
+
+Windows restarted normally after operator approval, boot time 2027-01-01
+23:30:23. Driver remained 32.0.32029.2010 (26.11.2), no update.
+Original Stage25 Vulkan one-frame render and minimal HIP render passed;
+no recurrence of device lost in the following tests.
+
+The original public Sear Steak checkpoint and camera path, 1352×1014, 300 fixed
+plus 300 continuously moving frames per variant, identical HIP 10.4 reference.
+Full-frame checks passed for all three modes: fixed PSNR 34.1231458085 dB
+versus HIP 34.1298625508 dB; fixed mean RMSE 0.000235011034; moving mean RMSE
+0.000235077666. Same aggregate metrics and sampled RGB hashes, zero overflow.
+No moving GT. Both timestamp-cache modes had 300 hits in each quality run and
+no misses in 5-pass timing warmups or measurements.
+
+| 5 passes x 289 samples | Fixed GPU FPS | Fixed sync FPS | Moving GPU FPS | Moving sync FPS |
+|---|---:|---:|---:|---:|
+| Initial Stage25 after restart | 792.177 | 659.075 | 847.432 | 704.893 |
+| Stage25 same-session retest | 845.255 | 731.876 | 849.635 | 757.946 |
+| Cache 3 | 861.975 | 765.705 | 862.757 | 757.048 |
+| Cache 5 | 856.356 | 761.183 | 857.897 | 767.243 |
+
+All timing samples retained in JSON. The initial fixed Stage25 run was variable
+(event-wall pass low 187.61 FPS), so comparing against it would overstate the
+improvement. No other GPU workload was observed during the measurement checks,
+but startup/background CPU activity was present; the cause is not proven.
+Same-session retest selected conservatively for adoption; compared with
+historical Stage25 845.578 GPU /762.583 sync, −0.04% GPU / −4.03% sync.
+Cache 3 improves retested fixed GPU by 1.98% / fixed sync by 4.62%; cache 5
+by 1.31% / 4.01%. Moving GPU gains 1.54% and 0.97%; moving sync −0.12% and
++1.23%, respectively. **Neither exceeds both predeclared 3% gates.** Keep Stage25
+as default. Cache 3 reduces fixed projection 0.391807 to 0.369619 ms (−5.66%);
+cache 5 to 0.376917 ms (−3.80%), indicating that extra memory traffic can offset
+saved computation. Sort and compose phases remain almost unchanged.
+
+### Observed memory and bounded fallback
+
+| Cache | Allocated | Startup generation | OS physical available | Vulkan heap budget | Safety allowance |
+|---|---:|---:|---:|---:|---:|
+| 3 components, fixed | 537,757,204 B | 5.513 ms | 104,608,915,456 B | 70,531,891,200 B | 52,304,457,728 B |
+| 5 components, fixed | 896,259,604 B | 6.640 ms | 104,761,843,712 B | 70,531,891,200 B | 52,380,921,856 B |
+
+HIP reference logs now include reported free/total and OS headroom at setup;
+these are not peak dedicated-memory measurements. Runtime budget checking did
+not need to evict during these healthy runs.
+
+On real GPU, deliberately limited cache-size policy rather than consuming
+system memory: 1 MiB limit → 0 resident timestamps, 0 hits/30 misses, zero
+additional allocation. 64 MiB limit → 66,326,548 B, 37 timestamps,
+4 hits/26 misses. All three 30-frame fixed runs produced the same
+34.1373062787 dB RGB float PSNR, identical sampled first/last image SHA,
+no overflow. No artificial system pressure was imposed. This tests budget
+fallback, not forced runtime eviction under memory pressure.
+Reproduce with `run_stage28_budget_test.ps1 -Data <official-sear-steak-directory>`.
+
+Further driver comparison must repeat these same five-pass conditions after
+an independently authorized update; do not compare to the anomalous first
+run. A future geometry-residency candidate must use smaller separate allocations,
+validate descriptor and max allocation limits, and never repeat the failed
+3.59 GB monolithic allocation.
