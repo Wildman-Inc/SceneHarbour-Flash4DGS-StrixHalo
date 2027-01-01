@@ -1,10 +1,10 @@
-param([Parameter(Mandatory=$true)][string]$Data,[int[]]$Modes=@(0,3,5))
+param([Parameter(Mandatory=$true)][string]$Data,[int[]]$Modes=@(0,3,5),[string]$OutputDirectory="outputs/stage28_results")
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $data=(Resolve-Path -LiteralPath $Data).Path
 $vk=(Resolve-Path 'outputs/stage21_vkbuild/Release/stage21_vulkan.exe').Path
 $hip=(Resolve-Path 'outputs/stage21_hip104/stage21_hip_compare.exe').Path
-$dir=(New-Item -ItemType Directory -Force outputs/stage28_results).FullName
+$dir=(New-Item -ItemType Directory -Force $OutputDirectory).FullName
 $shaders=(Resolve-Path outputs/stage21_shaders).Path
 foreach($variant in $Modes){
  $compose="packedpipebranch32";$project="big32unrollcached";$sort="depth256wg";$mode="cache$variant"
