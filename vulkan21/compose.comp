@@ -42,6 +42,9 @@ void main(){
 }
   barrier();
   if(inside)for(uint j=0;j<min(128,n-base);j++){
+#ifdef EARLY_BREAK
+   if(tr==0.)break;
+#endif
    Proj g=s[j];float dx=px-g.x,dy=py-g.y;if(abs(dx)>g.rx||abs(dy)>g.ry)continue;
    float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);if(q>40.)continue;
    float a=clamp(g.alpha*exp(-.5*q),0.,.99);

@@ -1,0 +1,127 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#ifdef NATIVE_HALF
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#endif
+#include "common_body.glsl"
+
+// Independently expressed row-factorized Cholesky conic.
+layout(local_size_x=16,local_size_y=8) in;
+#ifndef ROW_BATCH
+#define ROW_BATCH 16
+#endif
+shared Proj geom[ROW_BATCH];
+shared vec4 factor[ROW_BATCH];
+#ifdef NATIVE_HALF
+shared uvec4 rowTerms[8*ROW_BATCH/2];
+#else
+shared vec4 rowTerms[8*ROW_BATCH];
+#endif
+const float K=0.7213475204444817; // 0.5*log2(e)
+vec4 terms(Proj g,vec4 f,float x0,float py,float dxstep){
+ float A=f.x,B=f.y,C=f.z;
+ float dy=py-g.y,dx=x0-g.x;
+ float u=fma(B,dy,A*dx),v=C*dy;
+ return vec4(fma(-v,v,f.w),u,A*dxstep,0.);
+}
+bool bounds(Proj g,float px,float py){return abs(px-g.x)<=g.rx&&abs(py-g.y)<=g.ry;}
+#ifdef HALF_TRANSMITTANCE
+void blend(float a,Proj g,inout float16_t T,inout vec3 rgb){
+ float16_t ah=float16_t(a);
+ if(ah<float16_t(AC)||T==float16_t(0.))return;
+ float16_t weight=T*ah;
+ float16_t after=T-weight;
+ if(after<float16_t(.0128)){T=float16_t(0.);return;}
+ rgb=fma(vec3(float(weight)),vec3(g.r,g.g,g.b),rgb);
+ T=after;
+}
+#else
+void blend(float a,Proj g,inout float T,inout vec3 rgb){
+ if(a<AC||T==0.)return;
+ float next=T*(1.-a);
+ if(next<.0001){T=0.;return;}
+ rgb=fma(vec3(T*a),vec3(g.r,g.g,g.b),rgb);
+ T=next;
+}
+#endif
+void main(){
+ uint tile=gl_WorkGroupID.y/2*pc.tilesX+gl_WorkGroupID.x;
+ uint tid=gl_LocalInvocationIndex,n=min(N[tile*SHARDS],CAP);
+ uint x=gl_GlobalInvocationID.x,y=gl_GlobalInvocationID.y,row=gl_LocalInvocationID.y,lx=gl_LocalInvocationID.x;
+ bool inside=x<pc.w&&y<pc.h;
+ float x0=((float(gl_WorkGroupID.x*16)+.5)/pc.w)*2.-1.;
+ float step=2./pc.w,px=((x+.5)/pc.w)*2.-1.,py=1.-((y+.5)/pc.h)*2.;
+#ifdef HALF_TRANSMITTANCE
+ float16_t T=float16_t(128.);
+#else
+ float T=1.;
+#endif
+ vec3 rgb=vec3(0.);
+ for(uint base=0;base<n;base+=ROW_BATCH){
+  uint cnt=min(ROW_BATCH,n-base);
+  if(tid<cnt){
+   Proj g=P[L[tile*CAP+base+tid]];geom[tid]=g;
+   float a=sqrt(max(g.ia*K,1e-30)),b=g.ib*K/a,c=sqrt(max(0.,fma(-b,b,g.ic*K)));
+   factor[tid]=vec4(a,b,c,log2(max(g.alpha,1e-30)));
+  }
+  barrier();
+#ifdef NATIVE_HALF
+  for(uint ix=tid;ix<8*ROW_BATCH/2;ix+=128){
+   uint r=ix/(ROW_BATCH/2),p=ix%(ROW_BATCH/2),j=2*p;
+   float rowPy=1.-((float(gl_WorkGroupID.y*8+r)+.5)/pc.h)*2.;
+   vec4 a=j<cnt?terms(geom[j],factor[j],x0,rowPy,step):vec4(-32.,0.,0.,0.);
+   vec4 b=j+1<cnt?terms(geom[j+1],factor[j+1],x0,rowPy,step):vec4(-32.,0.,0.,0.);
+   // Pack two splats to produce native packed FP16 operations without requiring
+   // shaderFloat16 shared storage or 16-bit buffer access.
+   rowTerms[ix]=uvec4(packHalf2x16(vec2(a.x,b.x)),packHalf2x16(vec2(a.y,b.y)),packHalf2x16(vec2(a.z,b.z)),0);
+  }
+#else
+  for(uint ix=tid;ix<8*ROW_BATCH;ix+=128){uint r=ix/ROW_BATCH,j=ix%ROW_BATCH;
+   if(j<cnt)rowTerms[ix]=terms(geom[j],factor[j],x0,1.-((float(gl_WorkGroupID.y*8+r)+.5)/pc.h)*2.,step);
+  }
+#endif
+  barrier();
+  if(inside&&T!=0.){
+#ifdef NATIVE_HALF
+   for(uint j=0;j<cnt;j+=2){
+#ifdef EARLY_BREAK
+    if(T==0.)break;
+#endif
+    uvec4 a=rowTerms[row*(ROW_BATCH/2)+j/2];
+    f16vec2 peak=f16vec2(unpackHalf2x16(a.x)),offset=f16vec2(unpackHalf2x16(a.y)),slope=f16vec2(unpackHalf2x16(a.z));
+    f16vec2 u=fma(slope,f16vec2(float16_t(lx)),offset);
+    f16vec2 power=fma(-u,u,peak);
+    // Evaluate paired log2 opacity; exp2 uses FP32 if the device lowers
+    // the half exponential to a scalar operation. Keep the pair conic native half.
+    #ifdef HALF_EXP
+    vec2 alpha=vec2(min(f16vec2(float16_t(.99)),exp2(power)));
+#else
+    vec2 alpha=min(vec2(.99),exp2(vec2(power)));
+#endif
+    #ifdef IMPLICIT_BOUNDS
+    blend(alpha.x,geom[j],T,rgb);
+    if(j+1<cnt)blend(alpha.y,geom[j+1],T,rgb);
+#else
+    if(bounds(geom[j],px,py))blend(alpha.x,geom[j],T,rgb);
+    if(j+1<cnt&&bounds(geom[j+1],px,py))blend(alpha.y,geom[j+1],T,rgb);
+#endif
+   }
+#else
+   for(uint j=0;j<cnt;j++){
+#ifdef EARLY_BREAK
+    if(T==0.)break;
+#endif
+    vec4 a=rowTerms[row*ROW_BATCH+j];
+    float u=fma(a.z,float(lx),a.y);
+    float alpha=min(.99,exp2(fma(-u,u,a.x)));
+    if(bounds(geom[j],px,py))blend(alpha,geom[j],T,rgb);
+   }
+#endif
+  }
+  barrier();
+ }
+#ifdef HALF_TRANSMITTANCE
+ rgb*=1./128.;
+#endif
+ if(inside){uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
+}

@@ -34,7 +34,10 @@ $stage22=@(
  @('compose_direct32','compose.comp','-DDIRECT_THRESHOLD=32'),
  @('compose_direct64','compose.comp','-DDIRECT_THRESHOLD=64'),
  @('compose_direct128','compose.comp','-DDIRECT_THRESHOLD=128'),
- @('compose_direct256','compose.comp','-DDIRECT_THRESHOLD=256')
+ @('compose_direct256','compose.comp','-DDIRECT_THRESHOLD=256'),
+ @('compose_rowfp32','compose_row.comp',''),@('compose_rowhalf','compose_row.comp','-DNATIVE_HALF'),@('compose_rowhalft','compose_row.comp','-DNATIVE_HALF -DHALF_TRANSMITTANCE'),
+ @('compose_rowfp3264','compose_row.comp','-DROW_BATCH=64'),@('compose_rowhalf64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF'),@('compose_rowhalft64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE'),@('compose_rowfp32128','compose_row.comp','-DROW_BATCH=128'),@('compose_rowhalf128','compose_row.comp','-DROW_BATCH=128 -DNATIVE_HALF'),@('compose_rowhalft128','compose_row.comp','-DROW_BATCH=128 -DNATIVE_HALF -DHALF_TRANSMITTANCE'),@('compose_rowhalfte64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP'),
+ @('compose_early','compose.comp','-DEARLY_BREAK'),@('compose_rowhalftfast','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP -DEARLY_BREAK -DIMPLICIT_BOUNDS'),@('compose_rowhalftfast16','compose_row.comp','-DROW_BATCH=16 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP -DEARLY_BREAK -DIMPLICIT_BOUNDS'),@('compose_rowhalfearly64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DEARLY_BREAK')
 )
 foreach($s in $stage22){
  $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
