@@ -278,3 +278,6 @@ Final train-camera model: 340k→320k points, mean total SH rows 29.52→8.10, G
 
 ## Stage20: Vulkan inference
 Native Vulkan compute backend on MS-S1 Max, 300-frame official Sear Steak CPS quality gate and fresh ROCm 10.4 comparison. [Implementation, benchmark, and reproduction](README_STAGE20_VULKAN.md).
+
+## Stage21: large-splat Vulkan, wave32/FMA and Zen5 SIMD
+Exact original CPS, 300 fixed + 300 moving quality gates, 4-pass HIP 10.4 vs Vulkan speed comparison. [Results, ISA evidence and reproduction](README_STAGE21_VULKAN.md).

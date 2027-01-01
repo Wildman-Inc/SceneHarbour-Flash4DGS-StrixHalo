@@ -1,0 +1,60 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#include "common_body.glsl"
+layout(local_size_x=128) in;
+const uint BATCH=128;
+shared float X[BATCH],Y[BATCH],RX[BATCH],RY[BATCH],A[BATCH],B[BATCH],Cq[BATCH],OP[BATCH],R[BATCH],Gg[BATCH],BB[BATCH];
+shared uint compact[4][BATCH];
+void main(){
+ uint tile=gl_WorkGroupID.y/2*pc.tilesX+gl_WorkGroupID.x;
+ uint tid=gl_LocalInvocationIndex,n=min(N[tile*SHARDS],CAP);
+ uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID;
+ uint wx=(wave&1)*8,wy=(wave>>1)*4;
+ uint x=gl_WorkGroupID.x*16+wx+(lane&7),y=gl_WorkGroupID.y*8+wy+(lane>>3);
+ bool inside=x<pc.w&&y<pc.h;
+ float px=((x+.5)/pc.w)*2.-1.,py=1.-((y+.5)/pc.h)*2.;
+ float minx=((gl_WorkGroupID.x*16+wx+.5)/pc.w)*2.-1.,maxx=minx+14./pc.w;
+ float maxy=1.-((gl_WorkGroupID.y*8+wy+.5)/pc.h)*2.,miny=maxy-6./pc.h;
+ float tr=1.;vec3 rgb=vec3(0.);
+ for(uint base=0;base<n;base+=BATCH){
+  if(base+tid<n){Proj g=P[L[tile*CAP+base+tid]];X[tid]=g.x;Y[tid]=g.y;RX[tid]=g.rx;RY[tid]=g.ry;A[tid]=g.ia;B[tid]=g.ib;Cq[tid]=g.ic;OP[tid]=g.alpha;R[tid]=g.r;Gg[tid]=g.g;BB[tid]=g.b;}
+  barrier();
+  uint count=0;
+#ifdef COMPACT
+  for(uint b=0;b<BATCH;b+=32){uint j=b+lane;bool hit=base+j<n;
+   if(hit)hit=!(X[j]+RX[j]+2e-6<minx||X[j]-RX[j]-2e-6>maxx||Y[j]+RY[j]+2e-6<miny||Y[j]-RY[j]-2e-6>maxy);
+   uvec4 v=subgroupBallot(hit);if(hit)compact[wave][count+subgroupBallotExclusiveBitCount(v)]=j;count+=subgroupBallotBitCount(v);
+  }
+  barrier();
+#else
+  count=min(BATCH,n-base);
+#endif
+  if(inside)for(uint k=0;k<count;k++){
+#ifdef COMPACT
+   uint j=compact[wave][k];
+#else
+   uint j=k;
+#endif
+   if(tr==0.)break;
+   float dx=px-X[j],dy=py-Y[j];if(abs(dx)>RX[j]||abs(dy)>RY[j])continue;
+#ifdef USE_FMA
+   float q=max(0.,fma(A[j]*dx,dx,fma(2.*B[j]*dx,dy,Cq[j]*dy*dy)));
+#else
+   float q=max(0.,A[j]*dx*dx+2.*B[j]*dx*dy+Cq[j]*dy*dy);
+#endif
+   if(q>40.)continue;float a=clamp(OP[j]*exp(-.5*q),0.,.99);if(a<AC)continue;
+   if(tr*(1.-a)<.0001){tr=0.;continue;}
+   float weight=tr*a;
+#ifdef USE_FMA
+   rgb=fma(vec3(weight),vec3(R[j],Gg[j],BB[j]),rgb);
+#else
+   rgb+=weight*vec3(R[j],Gg[j],BB[j]);
+#endif
+   tr*=1.-a;
+  }
+  barrier();
+ }
+ if(inside){uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
+}

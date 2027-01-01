@@ -1,0 +1,76 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#ifdef NATIVE_HALF
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#endif
+#include "common_body.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+const uint BATCH=128;
+shared Proj s[BATCH];
+shared uint compact[2][BATCH];
+#ifdef PACK_RGB16
+shared uvec2 rgb16[BATCH];
+#endif
+void main(){
+ uint tile=gl_WorkGroupID.y*pc.tilesX+gl_WorkGroupID.x;
+ uint tid=gl_LocalInvocationIndex,n=min(N[tile*SHARDS],CAP),wave=gl_SubgroupID,lane=gl_SubgroupInvocationID;
+ uint x0=gl_WorkGroupID.x*16+wave*8+(lane&3)*2,y0=gl_WorkGroupID.y*16+(lane>>2)*2;
+ float stepx=2./pc.w,stepy=2./pc.h;
+ float pminx=((gl_WorkGroupID.x*16+wave*8+.5)/pc.w)*2.-1.;
+ float pmaxx=pminx+7.*stepx;
+ float pmaxy=1.-((gl_WorkGroupID.y*16+.5)/pc.h)*2.;
+ float pminy=pmaxy-15.*stepy;
+ float px[4],py[4],tr[4];vec3 rg[4];bool inside[4];
+ for(int i=0;i<4;i++){uint x=x0+uint(i&1),y=y0+uint(i>>1);inside[i]=x<pc.w&&y<pc.h;px[i]=((x+.5)/pc.w)*2.-1.;py[i]=1.-((y+.5)/pc.h)*2.;tr[i]=1.;rg[i]=vec3(0.);}
+ for(uint base=0;base<n;base+=BATCH){
+  for(uint k=tid;k<BATCH&&base+k<n;k+=64){
+   Proj g=P[L[tile*CAP+base+k]];
+#ifdef PACK_RGB16
+   rgb16[k]=uvec2(packHalf2x16(vec2(g.r,g.g)),packHalf2x16(vec2(g.b,0.)));
+#endif
+   s[k]=g;
+  }
+  barrier();
+  uint count=0;
+  for(uint b=0;b<BATCH;b+=32){
+   uint j=b+lane;bool hit=base+j<n;
+   if(hit){Proj g=s[j];hit=!(g.x+g.rx+2e-6<pminx||g.x-g.rx-2e-6>pmaxx||g.y+g.ry+2e-6<pminy||g.y-g.ry-2e-6>pmaxy);}
+   uvec4 votes=subgroupBallot(hit);uint off=subgroupBallotExclusiveBitCount(votes);
+   if(hit)compact[wave][count+off]=j;
+   count+=subgroupBallotBitCount(votes);
+  }
+  barrier();
+  for(uint k=0;k<count;k++){
+   uint j=compact[wave][k];Proj g=s[j];
+#ifdef PACK_RGB16
+   vec3 color=vec3(unpackHalf2x16(rgb16[j].x),unpackHalf2x16(rgb16[j].y).x);
+#else
+   vec3 color=vec3(g.r,g.g,g.b);
+#endif
+   for(int i=0;i<4;i++){
+    if(!inside[i]||tr[i]==0.)continue;
+    float dx=px[i]-g.x,dy=py[i]-g.y;if(abs(dx)>g.rx||abs(dy)>g.ry)continue;
+#ifdef USE_FMA
+    float q=max(0.,fma(g.ia*dx,dx,fma(2.*g.ib*dx,dy,g.ic*dy*dy)));
+#else
+    float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);
+#endif
+    if(q>40.)continue;float a=clamp(g.alpha*exp(-.5*q),0.,.99);
+    if(a<AC)continue;if(tr[i]*(1.-a)<.0001){tr[i]=0.;continue;}
+    float weight=tr[i]*a;
+#ifdef NATIVE_HALF
+    rg[i]+=vec3(f16vec3(float16_t(weight))*f16vec3(color));
+#elif defined(USE_FMA)
+    rg[i]=fma(vec3(weight),color,rg[i]);
+#else
+    rg[i]+=weight*color;
+#endif
+    tr[i]*=1.-a;
+   }
+  }
+  barrier();
+ }
+ for(int i=0;i<4;i++)if(inside[i]){uint x=x0+uint(i&1),y=y0+uint(i>>1),at=3*(y*pc.w+x);RGB[at]=rg[i].r;RGB[at+1]=rg[i].g;RGB[at+2]=rg[i].b;}
+}

@@ -1,0 +1,40 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common_body.glsl"
+layout(std430,binding=9) readonly buffer MicroCounts {uint microCounts[];};
+layout(std430,binding=10) readonly buffer MicroLists {uint microLists[];};
+layout(local_size_x=8,local_size_y=8) in;
+const uint MICROCAP=1024;
+const uint BATCH=64;
+shared Proj s[BATCH];
+void main(){
+ uint tile=(gl_WorkGroupID.y/2)*pc.tilesX+gl_WorkGroupID.x/2,subtile=tile*4+(gl_WorkGroupID.y&1)*2+(gl_WorkGroupID.x&1);
+ uint n=microCounts[subtile],tid=gl_LocalInvocationIndex,x=gl_GlobalInvocationID.x,y=gl_GlobalInvocationID.y;
+ bool inside=x<pc.w&&y<pc.h;
+ float px=((x+.5)/pc.w)*2.-1.,py=1.-((y+.5)/pc.h)*2.;
+ float tr=1.;vec3 rgb=vec3(0.);
+ for(uint base=0;base<n;base+=BATCH){
+  if(base+tid<n)s[tid]=P[microLists[subtile*MICROCAP+base+tid]];
+  barrier();
+  if(inside)for(uint j=0;j<min(BATCH,n-base);j++){
+   if(tr==0.)break;
+   Proj g=s[j];float dx=px-g.x,dy=py-g.y;if(abs(dx)>g.rx||abs(dy)>g.ry)continue;
+#ifdef USE_FMA
+   float q=max(0.,fma(g.ia*dx,dx,fma(2.*g.ib*dx,dy,g.ic*dy*dy)));
+#else
+   float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);
+#endif
+   if(q>40.)continue;float a=clamp(g.alpha*exp(-.5*q),0.,.99);if(a<AC)continue;
+   if(tr*(1.-a)<.0001){tr=0.;continue;}
+   float weight=tr*a;
+#ifdef USE_FMA
+   rgb=fma(vec3(weight),vec3(g.r,g.g,g.b),rgb);
+#else
+   rgb+=weight*vec3(g.r,g.g,g.b);
+#endif
+   tr*=1.-a;
+  }
+  barrier();
+ }
+ if(inside){uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
+}

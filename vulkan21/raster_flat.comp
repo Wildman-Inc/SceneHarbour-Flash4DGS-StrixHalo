@@ -1,0 +1,11 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common_body.glsl"
+layout(std430,binding=9) readonly buffer Prefix {uint offsets[];};
+layout(std430,binding=10) buffer Flat {uvec2 pairs[];};
+layout(local_size_x=128) in;
+void main(){
+ uint t=gl_WorkGroupID.x,tid=gl_LocalInvocationID.x,nt=pc.tilesX*pc.tilesY,n=min(N[t*SHARDS],CAP);
+ uint start=offsets[t]+offsets[nt+t/128];
+ for(uint k=tid;k<n;k+=128)pairs[start+k]=uvec2(t,L[t*CAP+k]);
+}

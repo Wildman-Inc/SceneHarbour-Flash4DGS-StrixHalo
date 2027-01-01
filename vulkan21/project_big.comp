@@ -1,0 +1,30 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "common_body.glsl"
+layout(std430,binding=10) readonly buffer BigList {uint bigList[];};
+layout(local_size_x=32) in;
+float cq(Proj g,float x,float y){return max(0.,g.ia*x*x+2.*g.ib*x*y+g.ic*y*y);}
+bool hit(Proj g,int tx,int ty,float limit){
+ float ax=2.*(tx*16+.5)/pc.w-1.-g.x;
+ float bx=2.*(min((tx+1)*16,int(pc.w))-.5)/pc.w-1.-g.x;
+ float by=1.-2.*(ty*16+.5)/pc.h-g.y;
+ float ay=1.-2.*(min((ty+1)*16,int(pc.h))-.5)/pc.h-g.y;
+ if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+ float q=min(cq(g,ax,clamp(-g.ib*ax/g.ic,ay,by)),cq(g,bx,clamp(-g.ib*bx/g.ic,ay,by)));
+ q=min(q,cq(g,clamp(-g.ib*ay/g.ia,ax,bx),ay));q=min(q,cq(g,clamp(-g.ib*by/g.ia,ax,bx),by));return q<=limit+.001;
+}
+void main(){
+ uint slot=bigList[gl_WorkGroupID.x],tid=gl_LocalInvocationID.x;Proj g=P[slot];
+ float bx=g.rx*sqrt(.5),by=g.ry*sqrt(.5);
+ int x0=max(0,int(floor((g.x-bx+1.)*.5*pc.w/16.))),x1=min(int(pc.tilesX)-1,int(floor((g.x+bx+1.)*.5*pc.w/16.)));
+ int y0=max(0,int(floor((1.-g.y-by)*.5*pc.h/16.))),y1=min(int(pc.tilesY)-1,int(floor((1.-g.y+by)*.5*pc.h/16.)));
+ uint nx=uint(max(0,x1-x0+1)),ny=uint(max(0,y1-y0+1)),n=nx*ny;
+ float qmax=.5*maxq(g.alpha);
+ for(uint k=tid;k<n;k+=32){
+  int x=x0+int(k%nx),y=y0+int(k/nx);
+  if(hit(g,x,y,qmax)){
+   uint tile=uint(y)*pc.tilesX+uint(x),shard=slot%SHARDS,j=atomicAdd(N[tile*SHARDS+shard],1);
+   if(j<CAP/SHARDS)L[tile*CAP+shard*(CAP/SHARDS)+j]=slot;else atomicAdd(N[pc.tilesX*pc.tilesY*SHARDS],1);
+  }
+ }
+}

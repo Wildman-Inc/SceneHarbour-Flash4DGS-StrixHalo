@@ -1,0 +1,2 @@
+# Generated shader modules are reproducible from the checked-in GLSL.
+*.spv
