@@ -6,6 +6,9 @@
 #endif
 #include "common_body.glsl"
 layout(local_size_x=16,local_size_y=8) in;
+#ifdef CACHE_FACTOR
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+#endif
 #ifndef ROW_BATCH
 #define ROW_BATCH 64
 #endif
@@ -88,10 +91,14 @@ void main(){
  for(uint base=0;base<n;base+=ROW_BATCH){
   uint cnt=min(ROW_BATCH,n-base);
   if(tid<cnt){
-   Proj g=P[L[tile*CAP+base+tid]];
+   uint slot=L[tile*CAP+base+tid];Proj g=P[slot];
    center[tid]=vec2(g.x,g.y);
-   float a=sqrt(max(g.ia*K,1e-30)),b=g.ib*K/a,c=sqrt(max(0.,fma(-b,b,g.ic*K)));
-   factor[tid]=vec4(a,b,c,log2(max(g.alpha,1e-30)));
+   #ifdef CACHE_FACTOR
+ factor[tid]=vec4(cache[4*slot],cache[4*slot+1],cache[4*slot+2],cache[4*slot+3]);
+#else
+ float a=sqrt(max(g.ia*K,1e-30)),b=g.ib*K/a,c=sqrt(max(0.,fma(-b,b,g.ic*K)));
+ factor[tid]=vec4(a,b,c,log2(max(g.alpha,1e-30)));
+#endif
 #ifdef PACK_COLOR
    color[tid]=uvec2(packHalf2x16(vec2(g.r,g.g)),packHalf2x16(vec2(g.b,0.)));
 #else

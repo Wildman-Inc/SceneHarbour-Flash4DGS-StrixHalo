@@ -1,0 +1,45 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#include "common_body.glsl"
+layout(local_size_x=128) in;
+shared uvec2 s[CAP];
+shared uvec2 ping[CAP];
+shared uint ends[SHARDS+1];
+bool greater(uvec2 a,uvec2 b){return a.x>b.x||(a.x==b.x&&a.y>b.y);}
+uvec2 exch(uvec2 v,uint k,uint size,uint stride){
+ uvec2 o=subgroupShuffleXor(v,stride);bool minSide=((k&stride)==0)==((k&size)==0);
+ return greater(v,o)==minSide?o:v;
+}
+void main(){
+ uint tile=gl_WorkGroupID.x,tid=gl_LocalInvocationID.x,c=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0;
+ uint pref=subgroupInclusiveAdd(c);
+ if(tid<SHARDS)ends[tid+1]=pref;if(tid==0)ends[0]=0;
+ barrier();uint n=ends[SHARDS];
+ if(n==0){if(tid==0)N[tile*SHARDS]=0;return;}
+ uint m=max(32u,n<=1?1u:1u<<uint(findMSB(n-1)+1));
+ for(uint k=tid;k<m;k+=128){
+  uvec2 v=uvec2(0xffffffffu);
+  if(k<n){uint lo=0,hi=SHARDS;while(lo+1<hi){uint mid=(lo+hi)/2;if(ends[mid]<=k)lo=mid;else hi=mid;}uint id=L[tile*CAP+lo*(CAP/SHARDS)+k-ends[lo]];v=uvec2(floatBitsToUint(P[id].z),id);}
+  // independently ascending 32-key runs; every valid depth-slot key unique
+  for(uint size=2;size<=32;size*=2)for(uint stride=size/2;stride>0;stride/=2)v=exch(v,k%32,size,stride);
+  s[k]=v;
+ }
+ barrier();
+ bool fromS=true;
+ for(uint run=32;run<m;run*=2){
+  for(uint k=tid;k<m;k+=128){
+   uint block=(k/(2*run))*(2*run),side=(k/run)&1u,other=block+(1u-side)*run,rank=k%run;
+   uvec2 key=fromS?s[k]:ping[k];
+   uint lo=0,hi=run;
+   // Lower-bound in other run for left; upper for right incl identical sentinels.
+   while(lo<hi){uint mid=(lo+hi)/2;uvec2 z=fromS?s[other+mid]:ping[other+mid];bool before=greater(key,z)||(side==1u&&!greater(z,key));if(before)lo=mid+1;else hi=mid;}
+   uint dst=block+rank+lo;if(fromS)ping[dst]=key;else s[dst]=key;
+  }
+  barrier();fromS=!fromS;
+ }
+ for(uint k=tid;k<n;k+=128)L[tile*CAP+k]=(fromS?s[k]:ping[k]).y;
+ if(tid==0)N[tile*SHARDS]=n;
+}

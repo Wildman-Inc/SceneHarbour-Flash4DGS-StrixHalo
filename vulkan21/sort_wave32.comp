@@ -5,9 +5,18 @@
 #extension GL_KHR_shader_subgroup_shuffle : require
 #extension GL_KHR_shader_subgroup_ballot : require
 #include "common_body.glsl"
-layout(local_size_x=128) in;
+#ifndef SORT_WG
+#define SORT_WG 128
+#endif
+layout(local_size_x=SORT_WG) in;
 shared uvec2 s[CAP];
 shared uint ends[SHARDS+1];
+#ifdef CACHE_DEPTH
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+float depth(uint i){return cache[4*(G.length()/18)+i];}
+#else
+float depth(uint i){return P[i].z;}
+#endif
 #ifdef TILE_PAYLOAD
 layout(std430,binding=12) buffer Payload {Proj payload[];};
 const uint PAYLOAD_CAP=1024;
@@ -60,14 +69,26 @@ void main(){
 #endif
  return;}
  uint m=max(32u,n<=1?1u:1u<<uint(findMSB(n-1)+1));
- for(uint k=tid;k<m;k+=128){
+ #ifdef FLATTEN_SCATTER
+ uint shard=tid%SHARDS,stripe=tid/SHARDS;
+ for(uint j=stripe;j<ends[shard+1]-ends[shard];j+=SORT_WG/SHARDS){
+  uint id=L[tile*CAP+shard*(CAP/SHARDS)+j];s[ends[shard]+j]=uvec2(floatBitsToUint(depth(id)),id);
+ }
+ for(uint k=n+tid;k<m;k+=SORT_WG)s[k]=uvec2(0xffffffffu);
+ barrier();
+#endif
+ for(uint k=tid;k<m;k+=SORT_WG){
+#ifdef FLATTEN_SCATTER
+  uvec2 v=s[k];
+#else
   uvec2 v=uvec2(0xffffffffu);
   if(k<n){
    uint lo=0,hi=SHARDS;
    while(lo+1<hi){uint mid=(lo+hi)/2;if(ends[mid]<=k)lo=mid;else hi=mid;}
    uint i=L[tile*CAP+lo*(CAP/SHARDS)+k-ends[lo]];
-   v=uvec2(floatBitsToUint(P[i].z),i);
+   v=uvec2(floatBitsToUint(depth(i)),i);
   }
+ #endif
   for(uint size=2;size<=32;size*=2)
    for(uint stride=size/2;stride>0;stride/=2)v=exchange(v,k,size,stride);
   s[k]=v;
@@ -75,14 +96,14 @@ void main(){
  barrier();
  for(uint size=64;size<=m;size*=2){
   for(uint stride=size/2;stride>=32;stride/=2){
-   for(uint k=tid;k<m/2;k+=128){
+   for(uint k=tid;k<m/2;k+=SORT_WG){
     uint p=(k/stride)*(2*stride)+(k%stride),q=p+stride;
     uvec2 a=s[p],b=s[q];
     if(greater(a,b)==((p&size)==0)){s[p]=b;s[q]=a;}
    }
    barrier();
   }
-  for(uint k=tid;k<m;k+=128){
+  for(uint k=tid;k<m;k+=SORT_WG){
    uvec2 v=s[k];for(uint stride=16;stride>0;stride/=2)v=exchange(v,k,size,stride);s[k]=v;
   }
   barrier();
@@ -99,7 +120,7 @@ void main(){
  }
  if(lane==0)microCounts[subtile]=min(count,MICROCAP);
 #else
- for(uint k=tid;k<n;k+=128){
+ for(uint k=tid;k<n;k+=SORT_WG){
  uint id=s[k].y;L[tile*CAP+k]=id;
 #ifdef TILE_PAYLOAD
  if(n>=PAYLOAD_THRESHOLD&&n<=PAYLOAD_CAP)payload[tile*PAYLOAD_CAP+k]=P[id];

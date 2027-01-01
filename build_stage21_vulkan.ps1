@@ -61,7 +61,32 @@ $stage24=@(
  @('project_big32rcp','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DRCP_PROJ'),
  @('project_big32rcphit','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DFAST_HIT -DRCP_PROJ')
 )
-foreach($s in ($stage22+$stage24)){
+$stage25=@(
+ @('project_big32cachef','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DCACHE_FACTOR'),
+ @('project_big32cached','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DCACHE_DEPTH'),
+ @('project_big32cachefd','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DCACHE_FACTOR -DCACHE_DEPTH'),
+ @('project_big32group','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DGROUP_SH'),
+ @('project_big32groupcached','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DGROUP_SH -DCACHE_DEPTH'),
+ @('project_big32predc','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DPRECOMPUTED_DC'),
+ @('project_big32predccached','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DPRECOMPUTED_DC -DCACHE_DEPTH'),
+ @('project_big32unroll','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH'),
+ @('project_big32unrollpredc','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DPRECOMPUTED_DC'),
+ @('project_big32unrollcached','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH'),
+ @('project_big32unrollwg64','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DPROJ_WG=64'),
+ @('project_big32unrollwg256','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DPROJ_WG=256'),
+ @('sort_scatter','sort_wave32.comp','-DFLATTEN_SCATTER'),
+ @('sort_depth','sort_wave32.comp','-DCACHE_DEPTH'),
+ @('sort_scatterdepth','sort_wave32.comp','-DFLATTEN_SCATTER -DCACHE_DEPTH'),
+ @('sort_wave32wg','sort_wave32.comp','-DSORT_WG=32'),
+ @('sort_wave64wg','sort_wave32.comp','-DSORT_WG=64'),
+ @('sort_wave256wg','sort_wave32.comp','-DSORT_WG=256'),
+ @('sort_depth64wg','sort_wave32.comp','-DSORT_WG=64 -DCACHE_DEPTH'),
+ @('sort_depth256wg','sort_wave32.comp','-DSORT_WG=256 -DCACHE_DEPTH'),
+ @('sort_wave512wg','sort_wave32.comp','-DSORT_WG=512'),
+ @('sort_merge','sort_merge.comp',''),
+ @('compose_packedcache','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCACHE_FACTOR')
+)
+foreach($s in ($stage22+$stage24+$stage25)){
  $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
