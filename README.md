@@ -5,6 +5,26 @@ Experimental project by [Wildman Inc.](https://wildman.co.jp/) for SceneHarbour 
 
 > **Research preview, not an official port.** This implementation is independently written from published mathematical descriptions and does not copy or execute the authors' source code; independent training does not use pretrained weights. An optional, separate numeric-checkpoint interoperability benchmark uses the authors' published weights locally for noncommercial research and consults the public serialization conventions. It is **not a formally established legal clean-room implementation**, a patent clearance, a drop-in reproduction of the original backbone, or an AMD-endorsed project. Third-party dependencies have their own terms.
 
+## Stage 29: memory-budgeted Vulkan geometry residency (2027-01-02 JST)
+
+On Radeon 8060S (Ryzen AI Max+ 395 integrated GPU), optional camera-independent
+bin-local geometry residency achieved **945.01 GPU / 826.36 synchronized FPS
+fixed**, **948.05 / 829.09 FPS moving**, at 1352×1014 and fixed 34.12315 dB.
+The original official Sear Steak checkpoint, 600 full-frame quality checks
+against HIP 10.4 and five passes x289 samples per trajectory passed. All frames
+still project, bin, sort and composite. The selected cache uses 1.3167 GB in
+32 independent allocations, peak 42.95 MB each; safe dynamic budget fallback.
+This is 2.683× the historical 352.209 GPU-FPS HIP simple-port baseline,
+not a matched RTX4090 timer comparison.
+Use `--project big32unrollcached --sort depth256wg --compose packedpipebranch32 --geometry-cache 4`.
+Stage25 remains the low-memory/default path.
+
+[Stage29 geometry design and validation](README_STAGE29_GEOMETRY.md) ·
+[Geometry measurements](stage29_geometry_summary.json) ·
+[Matched Radeon driver 26.11.2 vs 26.12.1](README_STAGE29_DRIVER.md) ·
+[Stage28 temporal-cache experiment](README_STAGE28_MEMORY.md) ·
+[Stage27 RDNA3.5 sorting experiments](README_STAGE27_RDNA35.md).
+
 ## Stage 19: standalone C++/HIP inference on RDNA 2 and RDNA 3.5 (2026-12-28 JST)
 
 Native executable reads the authors' original Sear Steak 7k CPS NPZ, camera JSON and local RGB NPY, performs FP64 model normalization, builds temporal candidate lists, manages persistent GPU buffers, renders and evaluates quality without Python/Torch/ctypes in the executable. Both AMD GPUs have byte-identical checkpoint and normalized G/C/O hashes. All 300 held-out frames are RGB and valid packed-key identical against each local exact reference; cross-device raw RGB/key hashes agree on sampled frames 0/150/299. The separately trained Stage 18 model remains unchanged.

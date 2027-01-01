@@ -162,5 +162,8 @@ foreach($n in 3,5){
  if($LASTEXITCODE){throw "Compile failed $dst"};& $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
 }
 
+$dst=Join-Path $out 'project_big32unrollcachedgeo32.spv'
+& $g -V --target-env vulkan1.3 -Os -DSHARDS=32 -DTILE_CAP=2048 -DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH -DGEOMETRY_CACHE -o $dst vulkan21/project.comp
+if($LASTEXITCODE){throw "Compile failed $dst"};& $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
 & cmake -S vulkan21 -B outputs/stage21_vkbuild -G $Generator -A x64 "-DVulkan_INCLUDE_DIR=$SdkPath/Include" "-DVulkan_LIBRARY=$SdkPath/Lib/vulkan-1.lib"
 if($LASTEXITCODE){throw 'CMake failed'};& cmake --build outputs/stage21_vkbuild --config Release;if($LASTEXITCODE){throw 'Build failed'}
