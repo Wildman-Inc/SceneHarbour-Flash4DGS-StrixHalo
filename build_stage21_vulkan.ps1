@@ -39,7 +39,29 @@ $stage22=@(
  @('compose_rowfp3264','compose_row.comp','-DROW_BATCH=64'),@('compose_rowhalf64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF'),@('compose_rowhalft64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE'),@('compose_rowfp32128','compose_row.comp','-DROW_BATCH=128'),@('compose_rowhalf128','compose_row.comp','-DROW_BATCH=128 -DNATIVE_HALF'),@('compose_rowhalft128','compose_row.comp','-DROW_BATCH=128 -DNATIVE_HALF -DHALF_TRANSMITTANCE'),@('compose_rowhalfte64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP'),
  @('compose_early','compose.comp','-DEARLY_BREAK'),@('compose_rowhalftfast','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP -DEARLY_BREAK -DIMPLICIT_BOUNDS'),@('compose_rowhalftfast16','compose_row.comp','-DROW_BATCH=16 -DNATIVE_HALF -DHALF_TRANSMITTANCE -DHALF_EXP -DEARLY_BREAK -DIMPLICIT_BOUNDS'),@('compose_rowhalfearly64','compose_row.comp','-DROW_BATCH=64 -DNATIVE_HALF -DEARLY_BREAK')
 )
-foreach($s in $stage22){
+$stage24=@(
+ @('compose_packedsoa','compose_packed.comp',''),
+ @('compose_packednopad','compose_packed.comp','-DPAD=0'),
+ @('compose_packedaos','compose_packed.comp','-DAOS_ROWS'),
+ @('compose_packedpipe','compose_packed.comp','-DPIPE4'),
+ @('compose_packedcolor','compose_packed.comp','-DPACK_COLOR'),
+ @('compose_packedbranch','compose_packed.comp','-DBRANCHLESS'),
+ @('compose_packedall','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR'),
+ @('compose_packedpipe32','compose_packed.comp','-DPIPE4 -DROW_BATCH=32'),
+ @('compose_packedpipe128','compose_packed.comp','-DPIPE4 -DROW_BATCH=128'),
+ @('compose_packedall32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DROW_BATCH=32'),
+ @('compose_packedall48','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DROW_BATCH=48'),
+ @('compose_packedall96','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DROW_BATCH=96'),
+ @('compose_packedallnopad','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DPAD=0'),
+ @('compose_packedallpad2','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DPAD=2'),
+ @('compose_packedallskip','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DSKIP_ZERO'),
+ @('compose_packedpipebranch32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32'),@('compose_packedpipecolor32','compose_packed.comp','-DPIPE4 -DPACK_COLOR -DROW_BATCH=32'),@('compose_packedpipebranch64','compose_packed.comp','-DPIPE4 -DBRANCHLESS'),
+ @('compose_packedprecise32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DPACK_COLOR -DROW_BATCH=32 -DPRECISE_T'),@('compose_packedprecisef32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DPRECISE_T'),
+ @('project_big32hit','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DFAST_HIT'),
+ @('project_big32rcp','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DRCP_PROJ'),
+ @('project_big32rcphit','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DFAST_HIT -DRCP_PROJ')
+)
+foreach($s in ($stage22+$stage24)){
  $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}

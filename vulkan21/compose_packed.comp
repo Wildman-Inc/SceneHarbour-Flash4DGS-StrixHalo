@@ -1,0 +1,130 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#ifdef SKIP_ZERO
+#extension GL_KHR_shader_subgroup_vote : require
+#endif
+#include "common_body.glsl"
+layout(local_size_x=16,local_size_y=8) in;
+#ifndef ROW_BATCH
+#define ROW_BATCH 64
+#endif
+#ifndef PAD
+#define PAD 1
+#endif
+const uint PAIRS=ROW_BATCH/2+PAD;
+const float K=0.7213475204444817;
+shared vec4 factor[ROW_BATCH];
+shared vec2 center[ROW_BATCH];
+#ifdef PACK_COLOR
+shared uvec2 color[ROW_BATCH];
+vec3 readColor(uint j){vec2 a=unpackHalf2x16(color[j].x);return vec3(a,unpackHalf2x16(color[j].y).x);}
+#else
+shared vec3 color[ROW_BATCH];
+vec3 readColor(uint j){return color[j];}
+#endif
+#ifdef AOS_ROWS
+shared uvec4 rowTerms[8*PAIRS];
+uvec3 loadRow(uint ix){return rowTerms[ix].xyz;}
+void writeRow(uint ix,uvec3 v){rowTerms[ix]=uvec4(v,0);}
+#else
+shared uint rowPeak[8*PAIRS],rowOffset[8*PAIRS],rowSlope[8*PAIRS];
+uvec3 loadRow(uint ix){return uvec3(rowPeak[ix],rowOffset[ix],rowSlope[ix]);}
+void writeRow(uint ix,uvec3 v){rowPeak[ix]=v.x;rowOffset[ix]=v.y;rowSlope[ix]=v.z;}
+#endif
+vec3 terms(uint j,float x0,float py,float dxstep){
+ vec4 f=factor[j];vec2 c=center[j];
+ float dy=py-c.y,dx=x0-c.x;
+ float u=fma(f.y,dy,f.x*dx),v=f.z*dy;
+ return vec3(fma(-v,v,f.w),u,f.x*dxstep);
+}
+f16vec2 evaluate(uvec3 a,float16_t lx){
+ f16vec2 peak=f16vec2(unpackHalf2x16(a.x)),offset=f16vec2(unpackHalf2x16(a.y)),slope=f16vec2(unpackHalf2x16(a.z));
+ f16vec2 u=fma(slope,f16vec2(lx),offset);
+ return min(f16vec2(float16_t(.99)),exp2(fma(-u,u,peak)));
+}
+void blend(float16_t ah,uint j,inout float16_t T,inout vec3 rgb){
+#ifdef BRANCHLESS
+ ah=ah<float16_t(AC)?float16_t(0.):ah;
+ #ifdef PRECISE_T
+ precise float16_t weight=T*ah;
+ precise float16_t after=T-weight;
+#else
+ float16_t weight=T*ah,after=T-weight;
+#endif
+ bool closed=after<float16_t(.0128);
+ weight=closed?float16_t(0.):weight;
+ T=closed?float16_t(0.):after;
+ rgb=fma(vec3(float(weight)),readColor(j),rgb);
+#else
+ if(ah<float16_t(AC)||T==float16_t(0.))return;
+ #ifdef PRECISE_T
+ precise float16_t weight=T*ah;
+ precise float16_t after=T-weight;
+#else
+ float16_t weight=T*ah,after=T-weight;
+#endif
+ if(after<float16_t(.0128)){T=float16_t(0.);return;}
+ rgb=fma(vec3(float(weight)),readColor(j),rgb);
+ T=after;
+#endif
+}
+void blendPair(f16vec2 a,uint j,inout float16_t T,inout vec3 rgb){
+#ifdef SKIP_ZERO
+ if(subgroupAll(a.x<float16_t(AC)&&a.y<float16_t(AC)))return;
+#endif
+ blend(a.x,j,T,rgb); blend(a.y,j+1,T,rgb);
+}
+void main(){
+ uint tile=gl_WorkGroupID.y/2*pc.tilesX+gl_WorkGroupID.x;
+ uint tid=gl_LocalInvocationIndex,n=min(N[tile*SHARDS],CAP);
+ uint x=gl_GlobalInvocationID.x,y=gl_GlobalInvocationID.y,row=gl_LocalInvocationID.y;
+ float16_t lx=float16_t(gl_LocalInvocationID.x);
+ bool inside=x<pc.w&&y<pc.h;
+ float x0=((float(gl_WorkGroupID.x*16)+.5)/pc.w)*2.-1.;
+ float step=2./pc.w;
+ float16_t T=float16_t(128.);
+ vec3 rgb=vec3(0.);
+ for(uint base=0;base<n;base+=ROW_BATCH){
+  uint cnt=min(ROW_BATCH,n-base);
+  if(tid<cnt){
+   Proj g=P[L[tile*CAP+base+tid]];
+   center[tid]=vec2(g.x,g.y);
+   float a=sqrt(max(g.ia*K,1e-30)),b=g.ib*K/a,c=sqrt(max(0.,fma(-b,b,g.ic*K)));
+   factor[tid]=vec4(a,b,c,log2(max(g.alpha,1e-30)));
+#ifdef PACK_COLOR
+   color[tid]=uvec2(packHalf2x16(vec2(g.r,g.g)),packHalf2x16(vec2(g.b,0.)));
+#else
+   color[tid]=vec3(g.r,g.g,g.b);
+#endif
+  }
+  barrier();
+  for(uint ix=tid;ix<8*ROW_BATCH/2;ix+=128){
+   uint r=ix/(ROW_BATCH/2),p=ix%(ROW_BATCH/2),j=2*p;
+   float py=1.-((float(gl_WorkGroupID.y*8+r)+.5)/pc.h)*2.;
+   vec3 a=j<cnt?terms(j,x0,py,step):vec3(-32.,0.,0.);
+   vec3 b=j+1<cnt?terms(j+1,x0,py,step):vec3(-32.,0.,0.);
+   writeRow(r*PAIRS+p,uvec3(packHalf2x16(vec2(a.x,b.x)),packHalf2x16(vec2(a.y,b.y)),packHalf2x16(vec2(a.z,b.z))));
+  }
+  barrier();
+  if(inside&&T!=0.){
+#ifdef PIPE4
+   uint j=0;
+   for(;j+3<cnt;j+=4){
+    if(T==0.)break;
+    f16vec2 a=evaluate(loadRow(row*PAIRS+j/2),lx),b=evaluate(loadRow(row*PAIRS+j/2+1),lx);
+    blendPair(a,j,T,rgb);blendPair(b,j+2,T,rgb);
+   }
+   for(;j<cnt;j+=2){
+#else
+   for(uint j=0;j<cnt;j+=2){
+#endif
+    if(T==0.)break;
+    f16vec2 a=evaluate(loadRow(row*PAIRS+j/2),lx);
+    blend(a.x,j,T,rgb);if(j+1<cnt)blend(a.y,j+1,T,rgb);
+   }
+  }
+  barrier();
+ }
+ if(inside){rgb*=1./128.;uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
+}

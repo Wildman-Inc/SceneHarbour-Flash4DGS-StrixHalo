@@ -13,15 +13,27 @@ void sh(float x,float y,float z,out float b[16],int count) {
  b[4]=1.09254843059*x*y;b[5]=-1.09254843059*y*z;b[6]=.31539156525*(3*zz-1);b[7]=-1.09254843059*x*z;b[8]=.5462742153*(xx-yy);if(count==9)return;
  b[9]=-.59004358993*y*(3*xx-yy);b[10]=2.89061144264*x*y*z;b[11]=-.45704579946*y*(5*zz-1);b[12]=.37317633259*z*(5*zz-3);b[13]=-.45704579946*x*(5*zz-1);b[14]=1.44530572132*z*(xx-yy);b[15]=-.59004358993*x*(xx-3*yy);
 }
-float cq(Proj g,float x,float y){return max(0.,g.ia*x*x+2.*g.ib*x*y+g.ic*y*y);}
+float cq(Proj g,float x,float y){
+#ifdef FAST_HIT
+ return max(0.,fma(g.ia*x,x,fma(2.*g.ib*x,y,g.ic*y*y)));
+#else
+ return max(0.,g.ia*x*x+2.*g.ib*x*y+g.ic*y*y);
+#endif
+}
 bool hit(Proj g,int tx,int ty,float limit){
  float ax=2.*(tx*16+.5)/pc.w-1.-g.x;
  float bx=2.*(min((tx+1)*16,int(pc.w))-.5)/pc.w-1.-g.x;
  float by=1.-2.*(ty*16+.5)/pc.h-g.y;
  float ay=1.-2.*(min((ty+1)*16,int(pc.h))-.5)/pc.h-g.y;
  if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+ #ifdef FAST_HIT
+ float sx=-g.ib/g.ic,sy=-g.ib/g.ia;
+ float q=min(cq(g,ax,clamp(sx*ax,ay,by)),cq(g,bx,clamp(sx*bx,ay,by)));
+ q=min(q,cq(g,clamp(sy*ay,ax,bx),ay));q=min(q,cq(g,clamp(sy*by,ax,bx),by));return q<=limit+.001;
+#else
  float q=min(cq(g,ax,clamp(-g.ib*ax/g.ic,ay,by)),cq(g,bx,clamp(-g.ib*bx/g.ic,ay,by)));
  q=min(q,cq(g,clamp(-g.ib*ay/g.ia,ax,bx),ay));q=min(q,cq(g,clamp(-g.ib*by/g.ia,ax,bx),by));return q<=limit+.001;
+#endif
 }
 void main(){
  uint slot=gl_GlobalInvocationID.x;if(slot>=pc.n)return;
@@ -43,13 +55,23 @@ void main(){
  vec3 R0=pc.r0.xyz,R1=pc.r1.xyz,R2=pc.r2.xyz;
  float X=dot(v,R0),Y=dot(v,R1),Z=dot(v,R2);if(Z<=.2)return;
  float fx=pc.focal*pc.h/pc.w,fy=pc.focal;
+ #ifdef RCP_PROJ
+ float zi=1./Z,xx=X*zi,yy=Y*zi;
+ float cx=clamp(xx,-1.3/fx,1.3/fx),cy=clamp(yy,-1.3/fy,1.3/fy);
+ vec3 j0=(fx*zi)*fma(vec3(-cx),R2,R0),j1=(fy*zi)*fma(vec3(-cy),R2,R1);
+#else
  float cx=clamp(X/Z,-1.3/fx,1.3/fx),cy=clamp(Y/Z,-1.3/fy,1.3/fy);
  vec3 j0=fx*(R0-cx*R2)/Z,j1=fy*(R1-cy*R2)/Z;
+#endif
  vec3 c00=vec3(V(9),V(10),V(11)),c01=vec3(V(12),V(13),V(14)),c02=vec3(V(15),V(16),V(17));
  vec3 c0=vec3(dot(c00,j0),dot(c01,j0),dot(c02,j0)),c1=vec3(dot(c00,j1),dot(c01,j1),dot(c02,j1));
  float A=dot(j0,c0)+1.2/(pc.w*float(pc.w)),B=dot(j0,c1),Cv=dot(j1,c1)+1.2/(pc.h*float(pc.h)),D=max(A*Cv-B*B,1e-24);
  float qmax=maxq(op);float rx=sqrt(qmax*A),ry=sqrt(qmax*Cv);
+ #ifdef RCP_PROJ
+ float gx=fx*xx,gy=fy*yy;
+#else
  float gx=fx*X/Z,gy=fy*Y/Z;
+#endif
  float brx=rx*sqrt(.5),bry=ry*sqrt(.5);
  int x0=max(0,int(floor((gx-brx+1.)*.5*pc.w/16.))),x1=min(int(pc.tilesX)-1,int(floor((gx+brx+1.)*.5*pc.w/16.)));
  int y0=max(0,int(floor((1.-gy-bry)*.5*pc.h/16.))),y1=min(int(pc.tilesY)-1,int(floor((1.-gy+bry)*.5*pc.h/16.)));
@@ -75,7 +97,12 @@ void main(){
  }
 #endif
  rgb=max(rgb,vec3(0.));
- Proj g=Proj(gx,gy,Cv/D,-B/D,A/D,Z,op,rgb.r,rgb.g,rgb.b,rx,ry);P[slot]=g;
+ #ifdef RCP_PROJ
+ float di=1./D;Proj g=Proj(gx,gy,Cv*di,-B*di,A*di,Z,op,rgb.r,rgb.g,rgb.b,rx,ry);
+#else
+ Proj g=Proj(gx,gy,Cv/D,-B/D,A/D,Z,op,rgb.r,rgb.g,rgb.b,rx,ry);
+#endif
+ P[slot]=g;
 #ifdef BIG_SPLAT
  if((x1-x0+1)*(y1-y0+1)>BIG_THRESHOLD){
   uint k=atomicAdd(bigArgs[0],1);if(k<65535)bigList[k]=slot;else{atomicMin(bigArgs[0],65535);atomicAdd(N[pc.tilesX*pc.tilesY*SHARDS],1);}return;
