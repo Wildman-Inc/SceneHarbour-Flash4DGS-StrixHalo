@@ -91,5 +91,34 @@ foreach($s in ($stage22+$stage24+$stage25)){
  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
 }
+# Stage26 structural diagnostics. The certified Stage25 combination remains unchanged.
+$stage26=@(
+ @('project_big32unrollcached','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH'),
+ @('project_big_','project_big.comp',''),
+ @('sort_depth256wg','sort_wave32.comp','-DSORT_WG=256 -DCACHE_DEPTH'),
+ @('compose_packedpipebranch32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32'),
+ @('project_big32unrollcachednearest','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH -DNEAREST_HIT'),
+ @('project_big_nearest','project_big.comp','-DNEAREST_HIT'),
+ @('project_big32unrollcachedgroup2','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH -DGROUP_RESERVE -DGROUP_RESERVE_MIN=2'),
+ @('project_big32unrollcachedgroup4','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH -DGROUP_RESERVE -DGROUP_RESERVE_MIN=4')
+)
+$stage26extra=@(
+ @('sort_halflisty','sort_wave32.comp','-DSORT_WG=256 -DCACHE_DEPTH -DHALF_LIST'),
+ @('sort_halflistellipse','sort_wave32.comp','-DSORT_WG=256 -DCACHE_DEPTH -DHALF_LIST -DHALF_ELLIPSE'),
+ @('compose_packedhalflist','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DHALF_LIST'),
+ @('compose_packedlocaly','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DLOCAL_CULL'),
+ @('compose_packedlocalellipse','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DLOCAL_CULL -DLOCAL_ELLIPSE'),
+ @('project_big32unrollcachefd','project.comp','-DUSE_SOA -DFAST_DC -DUSE_FMA -DBIG_SPLAT -DBIG_THRESHOLD=32 -DUNROLL_SH -DCACHE_DEPTH -DCACHE_FACTOR'),
+ @('compose_packeddirectrows32','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCACHE_FACTOR -DDIRECT_ROWS'),
+ @('compose_packeddirectrows64','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=64 -DCACHE_FACTOR -DDIRECT_ROWS')
+)
+foreach($shards in @(1,2,4,8,16,32)){
+ $variants=if($shards -eq 32){$stage26+$stage26extra}else{$stage26}
+ foreach($s in $variants){
+  $dst=Join-Path $out ($s[0]+$shards+'.spv');$a=@('-V','--target-env','vulkan1.3','-Os',"-DSHARDS=$shards",'-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
+  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
+  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
+ }
+}
 & cmake -S vulkan21 -B outputs/stage21_vkbuild -G $Generator -A x64 "-DVulkan_INCLUDE_DIR=$SdkPath/Include" "-DVulkan_LIBRARY=$SdkPath/Lib/vulkan-1.lib"
 if($LASTEXITCODE){throw 'CMake failed'};& cmake --build outputs/stage21_vkbuild --config Release;if($LASTEXITCODE){throw 'Build failed'}

@@ -11,6 +11,29 @@
 layout(local_size_x=SORT_WG) in;
 shared uvec2 s[CAP];
 shared uint ends[SHARDS+1];
+#ifdef HALF_LIST
+layout(std430,binding=9) buffer HalfCounts {uint halfCounts[];};
+layout(std430,binding=10) buffer HalfLists {uint halfLists[];};
+bool halfHit(Proj g,uint tile,uint which){
+ uint tx=tile%pc.tilesX,ty=tile/pc.tilesX,sy=ty*16+which*8;
+ if(sy>=pc.h)return false;
+ float by=1.-2.*(sy+.5)/pc.h-g.y,ay=1.-2.*(min(sy+8,pc.h)-.5)/pc.h-g.y;
+ float pad=2./pc.h+.025*g.ry;
+ if(ay>g.ry+pad||by< -g.ry-pad)return false;
+#ifdef HALF_ELLIPSE
+ float ax=2.*(tx*16+.5)/pc.w-1.-g.x,bx=2.*(min((tx+1)*16,pc.w)-.5)/pc.w-1.-g.x;
+ float padx=2./pc.w+.025*g.rx;
+ ax-=padx;bx+=padx;ay-=pad;by+=pad;
+ if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+ float qx=3.402823e38,qy=3.402823e38;
+ if(ax>0.||bx<0.){float x=ax>0.?ax:bx,y=clamp(-g.ib*x/g.ic,ay,by);qx=g.ia*x*x+2.*g.ib*x*y+g.ic*y*y;}
+ if(ay>0.||by<0.){float y=ay>0.?ay:by,x=clamp(-g.ib*y/g.ia,ax,bx);qy=g.ia*x*x+2.*g.ib*x*y+g.ic*y*y;}
+ return min(qx,qy)<=maxq(g.alpha)+.05;
+#else
+ return true;
+#endif
+}
+#endif
 #ifdef CACHE_DEPTH
 layout(std430,binding=12) readonly buffer Cache {float cache[];};
 float depth(uint i){return cache[4*(G.length()/18)+i];}
@@ -64,6 +87,9 @@ void main(){
  if(n<=SMALL_THRESHOLD)return;
 #endif
  if(n==0){if(tid==0)N[tile*SHARDS]=0;
+#ifdef HALF_LIST
+ if(tid<2)halfCounts[tile*2+tid]=0;
+#endif
 #ifdef MICRO_LIST
  if(tid<4)microCounts[tile*4+tid]=0;
 #endif
@@ -108,6 +134,22 @@ void main(){
   }
   barrier();
  }
+ #ifdef HALF_LIST
+ // Two of the 8 wave32 subgroups each stream one half-tile list.
+ uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID,count=0;
+ if(wave<2){
+  uint dest=tile*2+wave;
+  for(uint base=0;base<n;base+=32){
+   uint k=base+lane,id=0;bool hit=k<n;if(hit){id=s[k].y;hit=halfHit(P[id],tile,wave);}
+   uvec4 votes=subgroupBallot(hit);uint offset=count+subgroupBallotExclusiveBitCount(votes);
+   if(hit)halfLists[dest*CAP+offset]=id;
+   count+=subgroupBallotBitCount(votes);
+  }
+  if(lane==0)halfCounts[dest]=count;
+ }
+ if(tid==0)N[tile*SHARDS]=n;
+ return;
+ #endif
  #ifdef MICRO_LIST
  uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID,subtile=tile*4+wave,count=0;
  // One wave per compatible 8x8 sub-tile, retaining globally stable depth order.

@@ -10,6 +10,17 @@ bool hit(Proj g,int tx,int ty,float limit){
  float by=1.-2.*(ty*16+.5)/pc.h-g.y;
  float ay=1.-2.*(min((ty+1)*16,int(pc.h))-.5)/pc.h-g.y;
  if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+#ifdef NEAREST_HIT
+ // A convex positive-definite quadratic cannot attain its constrained
+ // minimum solely on faces farther from the origin. Check the nearest
+ // x and y faces; degenerate cases retain the four-edge test.
+ if(g.ia*g.ic>g.ib*g.ib){
+  float x=ax>0.?ax:bx,y=ay>0.?ay:by;
+  float qx=(ax>0.||bx<0.)?cq(g,x,clamp(-g.ib*x/g.ic,ay,by)):3.402823e38;
+  float qy=(ay>0.||by<0.)?cq(g,clamp(-g.ib*y/g.ia,ax,bx),y):3.402823e38;
+  return min(qx,qy)<=limit+.001;
+ }
+#endif
  float q=min(cq(g,ax,clamp(-g.ib*ax/g.ic,ay,by)),cq(g,bx,clamp(-g.ib*bx/g.ic,ay,by)));
  q=min(q,cq(g,clamp(-g.ib*ay/g.ia,ax,bx),ay));q=min(q,cq(g,clamp(-g.ib*by/g.ia,ax,bx),by));return q<=limit+.001;
 }

@@ -1,5 +1,10 @@
 #version 450
 #extension GL_GOOGLE_include_directive : require
+#ifdef GROUP_RESERVE
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_vote : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#endif
 #include "common_body.glsl"
 #ifndef PROJ_WG
 #define PROJ_WG 128
@@ -32,6 +37,17 @@ bool hit(Proj g,int tx,int ty,float limit){
  float by=1.-2.*(ty*16+.5)/pc.h-g.y;
  float ay=1.-2.*(min((ty+1)*16,int(pc.h))-.5)/pc.h-g.y;
  if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+#ifdef NEAREST_HIT
+ // A convex positive-definite quadratic cannot attain its constrained
+ // minimum solely on faces farther from the origin. Check the nearest
+ // x and y faces; degenerate cases retain the four-edge test.
+ if(g.ia*g.ic>g.ib*g.ib){
+  float x=ax>0.?ax:bx,y=ay>0.?ay:by;
+  float qx=(ax>0.||bx<0.)?cq(g,x,clamp(-g.ib*x/g.ic,ay,by)):3.402823e38;
+  float qy=(ay>0.||by<0.)?cq(g,clamp(-g.ib*y/g.ia,ax,bx),y):3.402823e38;
+  return min(qx,qy)<=limit+.001;
+ }
+#endif
  #ifdef FAST_HIT
  float sx=-g.ib/g.ic,sy=-g.ib/g.ia;
  float q=min(cq(g,ax,clamp(sx*ax,ay,by)),cq(g,bx,clamp(sx*bx,ay,by)));
@@ -191,7 +207,21 @@ for(int k=0;k<count;k++){float phi=basis[k&15];if(k>=32)phi*=c2t;else if(k>=16)p
  }
 #endif
  for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++)if(hit(g,x,y,.5*qmax)){
-  uint tile=uint(y)*pc.tilesX+uint(x),shard=slot%SHARDS,k=atomicAdd(N[tile*SHARDS+shard],1);
+  uint tile=uint(y)*pc.tilesX+uint(x),shard=slot%SHARDS,key=tile*SHARDS+shard,k;
+#ifdef GROUP_RESERVE
+ uint lead=subgroupBroadcastFirst(key);
+ uvec4 mask=subgroupBallot(key==lead);
+ uint count=subgroupBallotBitCount(mask);
+ if(count>=GROUP_RESERVE_MIN){
+  uint start=0;
+  if(subgroupElect())start=atomicAdd(N[lead],count);
+  start=subgroupBroadcastFirst(start);
+  if(key==lead)k=start+subgroupBallotExclusiveBitCount(mask);
+  else k=atomicAdd(N[key],1);
+ }else k=atomicAdd(N[key],1);
+#else
+ k=atomicAdd(N[key],1);
+#endif
   if(k<CAP/SHARDS)L[tile*CAP+shard*(CAP/SHARDS)+k]=slot;
   else atomicAdd(N[pc.tilesX*pc.tilesY*SHARDS],1);
  }
