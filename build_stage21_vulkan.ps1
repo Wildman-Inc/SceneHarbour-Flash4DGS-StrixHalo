@@ -17,5 +17,29 @@ foreach($shards in @(8,16,32)){foreach($s in $spec){
  & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
  & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
 }}
+# Diagnostic Stage22 candidates: shaders are restricted to 32 shards.
+$stage22=@(
+ @('sort_fused','sort_fused.comp',''),
+ @('sort_fused64','sort_fused64.comp',''),
+ @('sort_small','sort_small.comp',''),
+ @('sort_large','sort_wave32.comp','-DLARGE_ONLY'),
+ @('sort_small64','sort_small64.comp',''),
+ @('sort_large64','sort_wave32.comp','-DLARGE_ONLY -DSMALL_THRESHOLD=64'),
+ @('sort_payload0','sort_wave32.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=0'),
+ @('compose_payload0','compose.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=0'),
+ @('sort_payload64','sort_wave32.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=64'),
+ @('compose_payload64','compose.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=64'),
+ @('sort_payload128','sort_wave32.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=128'),
+ @('compose_payload128','compose.comp','-DTILE_PAYLOAD -DPAYLOAD_THRESHOLD=128'),
+ @('compose_direct32','compose.comp','-DDIRECT_THRESHOLD=32'),
+ @('compose_direct64','compose.comp','-DDIRECT_THRESHOLD=64'),
+ @('compose_direct128','compose.comp','-DDIRECT_THRESHOLD=128'),
+ @('compose_direct256','compose.comp','-DDIRECT_THRESHOLD=256')
+)
+foreach($s in $stage22){
+ $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
+ & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
+ & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
+}
 & cmake -S vulkan21 -B outputs/stage21_vkbuild -G $Generator -A x64 "-DVulkan_INCLUDE_DIR=$SdkPath/Include" "-DVulkan_LIBRARY=$SdkPath/Lib/vulkan-1.lib"
 if($LASTEXITCODE){throw 'CMake failed'};& cmake --build outputs/stage21_vkbuild --config Release;if($LASTEXITCODE){throw 'Build failed'}

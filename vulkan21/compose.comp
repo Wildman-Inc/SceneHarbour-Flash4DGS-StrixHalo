@@ -2,6 +2,10 @@
 #extension GL_GOOGLE_include_directive : require
 #include "common_body.glsl"
 layout(local_size_x=16,local_size_y=8) in;
+#ifdef TILE_PAYLOAD
+layout(std430,binding=12) readonly buffer Payload {Proj payload[];};
+const uint PAYLOAD_CAP=1024;
+#endif
 shared Proj s[128];
 void main(){
  uint tile=gl_WorkGroupID.y/2*pc.tilesX+gl_WorkGroupID.x;
@@ -9,8 +13,33 @@ void main(){
  bool inside=x<pc.w&&y<pc.h;
  float px=((x+.5)/pc.w)*2.-1.,py=1.-((y+.5)/pc.h)*2.;
  float tr=1.;vec3 rgb=vec3(0.);
+#ifdef DIRECT_THRESHOLD
+ if(n<=DIRECT_THRESHOLD){
+  for(uint j=0;j<n;j++){
+   Proj g=P[L[tile*CAP+j]];
+   if(inside&&tr>0.){
+    float dx=px-g.x,dy=py-g.y;
+    if(abs(dx)<=g.rx&&abs(dy)<=g.ry){
+     float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);
+     if(q<=40.){
+      float a=clamp(g.alpha*exp(-.5*q),0.,.99);
+      if(a>=AC){if(tr*(1.-a)<.0001)tr=0.;else{float weight=tr*a;rgb+=weight*vec3(g.r,g.g,g.b);tr*=1.-a;}}
+     }
+    }
+   }
+  }
+  if(inside){uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
+  return;
+ }
+#endif
  for(uint base=0;base<n;base+=128){
-  uint k=base+tid;if(k<n)s[tid]=P[L[tile*CAP+k]];
+  uint k=base+tid;if(k<n){
+#ifdef TILE_PAYLOAD
+ s[tid]=(n>=PAYLOAD_THRESHOLD&&n<=PAYLOAD_CAP)?payload[tile*PAYLOAD_CAP+k]:P[L[tile*CAP+k]];
+#else
+ s[tid]=P[L[tile*CAP+k]];
+#endif
+}
   barrier();
   if(inside)for(uint j=0;j<min(128,n-base);j++){
    Proj g=s[j];float dx=px-g.x,dy=py-g.y;if(abs(dx)>g.rx||abs(dy)>g.ry)continue;

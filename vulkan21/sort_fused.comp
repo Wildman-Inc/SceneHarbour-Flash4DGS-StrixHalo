@@ -1,0 +1,124 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#extension GL_KHR_shader_subgroup_ballot : require
+#include "common_body.glsl"
+layout(local_size_x=128) in;
+shared uvec2 s[CAP];
+shared Proj blendBlock[128];
+shared uint ends[SHARDS+1];
+#ifdef MICRO_LIST
+layout(std430,binding=9) buffer MicroCounts {uint microCounts[];};
+layout(std430,binding=10) buffer MicroLists {uint microLists[];};
+const uint MICROCAP=1024;
+float cq(Proj g,float x,float y){return max(0.,g.ia*x*x+2.*g.ib*x*y+g.ic*y*y);}
+bool microHit(Proj g,uint tile,uint wave){
+ uint tx=tile%pc.tilesX,ty=tile/pc.tilesX;
+ int sx=int(tx*16+(wave&1)*8),sy=int(ty*16+(wave>>1)*8);
+ if(sx>=pc.w||sy>=pc.h)return false;
+ float ax=2.*(sx+.5)/pc.w-1.-g.x,bx=2.*(min(sx+8,int(pc.w))-.5)/pc.w-1.-g.x;
+ float by=1.-2.*(sy+.5)/pc.h-g.y,ay=1.-2.*(min(sy+8,int(pc.h))-.5)/pc.h-g.y;
+ if(ax>g.rx+2e-6||bx< -g.rx-2e-6||ay>g.ry+2e-6||by< -g.ry-2e-6)return false;
+#ifdef ELLIPSE_MICRO
+ if(ax<=0.&&bx>=0.&&ay<=0.&&by>=0.)return true;
+ float q=min(cq(g,ax,clamp(-g.ib*ax/g.ic,ay,by)),cq(g,bx,clamp(-g.ib*bx/g.ic,ay,by)));
+ q=min(q,cq(g,clamp(-g.ib*ay/g.ia,ax,bx),ay));q=min(q,cq(g,clamp(-g.ib*by/g.ia,ax,bx),by));
+ return q<=maxq(g.alpha)+.005;
+#else
+ return true;
+#endif
+}
+#endif
+bool greater(uvec2 a,uvec2 b){return a.x>b.x||(a.x==b.x&&a.y>b.y);}
+uvec2 exchange(uvec2 v,uint k,uint size,uint stride){
+ uvec2 other=subgroupShuffleXor(v,stride);
+ bool wantMin=((k&stride)==0)==((k&size)==0);
+ return greater(v,other)==wantMin?other:v;
+}
+void main(){
+ uint tile=gl_WorkGroupID.x,tid=gl_LocalInvocationID.x;
+ uint c=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0;
+ uint pref=subgroupInclusiveAdd(c);
+ if(tid<SHARDS)ends[tid+1]=pref;
+ if(tid==0)ends[0]=0;
+ barrier();
+ uint n=ends[SHARDS];
+ if(n==0){if(tid==0)N[tile*SHARDS]=0;
+#ifdef FUSED
+ uint tx=tile%pc.tilesX,ty=tile/pc.tilesX,x=tx*16+(tid&15),y=ty*16+(tid>>4);for(int i=0;i<2;i++)if(x<pc.w&&y+8*i<pc.h){uint pix=3*((y+8*i)*pc.w+x);RGB[pix]=0;RGB[pix+1]=0;RGB[pix+2]=0;}
+#endif
+#ifdef MICRO_LIST
+ if(tid<4)microCounts[tile*4+tid]=0;
+#endif
+ return;}
+ uint m=max(32u,n<=1?1u:1u<<uint(findMSB(n-1)+1));
+ for(uint k=tid;k<m;k+=128){
+  uvec2 v=uvec2(0xffffffffu);
+  if(k<n){
+   uint lo=0,hi=SHARDS;
+   while(lo+1<hi){uint mid=(lo+hi)/2;if(ends[mid]<=k)lo=mid;else hi=mid;}
+   uint i=L[tile*CAP+lo*(CAP/SHARDS)+k-ends[lo]];
+   v=uvec2(floatBitsToUint(P[i].z),i);
+  }
+  for(uint size=2;size<=32;size*=2)
+   for(uint stride=size/2;stride>0;stride/=2)v=exchange(v,k,size,stride);
+  s[k]=v;
+ }
+ barrier();
+ for(uint size=64;size<=m;size*=2){
+  for(uint stride=size/2;stride>=32;stride/=2){
+   for(uint k=tid;k<m/2;k+=128){
+    uint p=(k/stride)*(2*stride)+(k%stride),q=p+stride;
+    uvec2 a=s[p],b=s[q];
+    if(greater(a,b)==((p&size)==0)){s[p]=b;s[q]=a;}
+   }
+   barrier();
+  }
+  for(uint k=tid;k<m;k+=128){
+   uvec2 v=s[k];for(uint stride=16;stride>0;stride/=2)v=exchange(v,k,size,stride);s[k]=v;
+  }
+  barrier();
+ }
+ #ifdef MICRO_LIST
+ uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID,subtile=tile*4+wave,count=0;
+ // One wave per compatible 8x8 sub-tile, retaining globally stable depth order.
+ for(uint base=0;base<n;base+=32){
+  uint k=base+lane,id=0;bool hit=k<n;
+  if(hit){id=s[k].y;hit=microHit(P[id],tile,wave);}
+  uvec4 votes=subgroupBallot(hit);uint offset=count+subgroupBallotExclusiveBitCount(votes);
+  if(hit){if(offset<MICROCAP)microLists[subtile*MICROCAP+offset]=id;else atomicAdd(N[pc.tilesX*pc.tilesY*SHARDS],1);}
+  count+=subgroupBallotBitCount(votes);
+ }
+ if(lane==0)microCounts[subtile]=min(count,MICROCAP);
+#else
+ #ifdef FUSED
+ uint tx=tile%pc.tilesX,ty=tile/pc.tilesX,x=tx*16+(tid&15),y=ty*16+(tid>>4);
+ float px=((x+.5)/pc.w)*2.-1.;
+ float py0=1.-((y+.5)/pc.h)*2.,py1=1.-((y+8+.5)/pc.h)*2.;
+ bool inside0=x<pc.w&&y<pc.h,inside1=x<pc.w&&y+8<pc.h;
+ float tr0=1.,tr1=1.;vec3 r0=vec3(0.),r1=vec3(0.);
+ for(uint base=0;base<n;base+=128){
+  if(base+tid<n)blendBlock[tid]=P[s[base+tid].y];barrier();
+  for(uint j=0;j<min(128,n-base);j++){
+   Proj g=blendBlock[j];float dx=px-g.x;if(abs(dx)>g.rx)continue;
+   if(inside0&&tr0>0.){float dy=py0-g.y;if(abs(dy)<=g.ry){
+    float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);
+    if(q<=40.){float a=clamp(g.alpha*exp(-.5*q),0.,.99);if(a>=AC){if(tr0*(1.-a)<.0001)tr0=0.;else{float w=tr0*a;r0+=w*vec3(g.r,g.g,g.b);tr0*=1.-a;}}}
+   }}
+   if(inside1&&tr1>0.){float dy=py1-g.y;if(abs(dy)<=g.ry){
+    float q=max(0.,g.ia*dx*dx+2.*g.ib*dx*dy+g.ic*dy*dy);
+    if(q<=40.){float a=clamp(g.alpha*exp(-.5*q),0.,.99);if(a>=AC){if(tr1*(1.-a)<.0001)tr1=0.;else{float w=tr1*a;r1+=w*vec3(g.r,g.g,g.b);tr1*=1.-a;}}}
+   }}
+  }
+  barrier();
+ }
+ if(inside0){uint p=3*(y*pc.w+x);RGB[p]=r0.r;RGB[p+1]=r0.g;RGB[p+2]=r0.b;}
+ if(inside1){uint p=3*((y+8)*pc.w+x);RGB[p]=r1.r;RGB[p+1]=r1.g;RGB[p+2]=r1.b;}
+#else
+ for(uint k=tid;k<n;k+=128)L[tile*CAP+k]=s[k].y;
+#endif
+#endif
+ if(tid==0)N[tile*SHARDS]=n;
+}

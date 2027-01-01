@@ -1,0 +1,26 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#include "common_body.glsl"
+layout(local_size_x=128) in;
+bool greater(uvec2 a,uvec2 b){return a.x>b.x||(a.x==b.x&&a.y>b.y);}
+void main(){
+ uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID,tile=gl_WorkGroupID.x*4+wave;
+ uint nt=pc.tilesX*pc.tilesY;if(tile>=nt)return;
+ uint v=lane<SHARDS?min(N[tile*SHARDS+lane],CAP/SHARDS):0;
+ uint end=subgroupInclusiveAdd(v),n=subgroupAdd(v);
+ if(n>32)return;
+ uvec2 key=uvec2(0xffffffffu);
+ {
+  uint lo=0,hi=SHARDS;
+  for(uint step=SHARDS/2;step>0;step/=2){uint mid=min(lo+step,SHARDS-1);uint p=subgroupShuffle(end,mid>0?mid-1:0);if(mid>lo&&p<=lane)lo=mid;}
+  uint tmp=subgroupShuffle(end,lo>0?lo-1:0);uint before=lo==0?0:tmp;if(lane<n){uint id=L[tile*CAP+lo*(CAP/SHARDS)+lane-before];key=uvec2(floatBitsToUint(P[id].z),id);}
+ }
+ for(uint size=2;size<=32;size*=2)for(uint stride=size/2;stride>0;stride/=2){
+  uvec2 o=subgroupShuffleXor(key,stride);bool wantMin=((lane&stride)==0)==((lane&size)==0);if(greater(key,o)==wantMin)key=o;
+ }
+ if(lane<n)L[tile*CAP+lane]=key.y;
+ if(lane<SHARDS)N[tile*SHARDS+lane]=lane==0?n:0;
+}

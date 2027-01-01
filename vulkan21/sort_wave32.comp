@@ -8,6 +8,10 @@
 layout(local_size_x=128) in;
 shared uvec2 s[CAP];
 shared uint ends[SHARDS+1];
+#ifdef TILE_PAYLOAD
+layout(std430,binding=12) buffer Payload {Proj payload[];};
+const uint PAYLOAD_CAP=1024;
+#endif
 #ifdef MICRO_LIST
 layout(std430,binding=9) buffer MicroCounts {uint microCounts[];};
 layout(std430,binding=10) buffer MicroLists {uint microLists[];};
@@ -44,6 +48,12 @@ void main(){
  if(tid==0)ends[0]=0;
  barrier();
  uint n=ends[SHARDS];
+#ifdef LARGE_ONLY
+#ifndef SMALL_THRESHOLD
+#define SMALL_THRESHOLD 32
+#endif
+ if(n<=SMALL_THRESHOLD)return;
+#endif
  if(n==0){if(tid==0)N[tile*SHARDS]=0;
 #ifdef MICRO_LIST
  if(tid<4)microCounts[tile*4+tid]=0;
@@ -89,7 +99,12 @@ void main(){
  }
  if(lane==0)microCounts[subtile]=min(count,MICROCAP);
 #else
- for(uint k=tid;k<n;k+=128)L[tile*CAP+k]=s[k].y;
+ for(uint k=tid;k<n;k+=128){
+ uint id=s[k].y;L[tile*CAP+k]=id;
+#ifdef TILE_PAYLOAD
+ if(n>=PAYLOAD_THRESHOLD&&n<=PAYLOAD_CAP)payload[tile*PAYLOAD_CAP+k]=P[id];
+#endif
+}
 #endif
  if(tid==0)N[tile*SHARDS]=n;
 }
