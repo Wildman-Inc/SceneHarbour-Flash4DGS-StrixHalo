@@ -275,3 +275,6 @@ Final train-camera model: 340k→320k points, mean total SH rows 29.52→8.10, G
 
 ## Stage 13: native differentiable HIP full-view training
 [Implementation, reproduction and limitations](README_STAGE13.md) | [Japanese results](RESULTS_STAGE13_JA.md) | [Aggregate evidence](reports/evidence/stage13/). Independent 7000-step training and two 2000-step refinements: 569.83 GPU FPS at 31.0762 dB, and 452.62 GPU FPS at 32.6821 dB on native Sear Steak 1352×1014. The joint 34.13 dB / 500 GPU FPS goal is not yet met.
+
+## Stage20: Vulkan inference
+Native Vulkan compute backend on MS-S1 Max, 300-frame official Sear Steak CPS quality gate and fresh ROCm 10.4 comparison. [Implementation, benchmark, and reproduction](README_STAGE20_VULKAN.md).
