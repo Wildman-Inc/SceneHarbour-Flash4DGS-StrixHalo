@@ -1,0 +1,22 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#include "common_body.glsl"
+// Eight waves read eight contiguous shard histograms; first wave scans totals.
+layout(local_size_x=256) in;
+layout(std430,binding=9) buffer Meta {uint meta[];};
+shared uint c[8];
+void main(){
+ uint nt=pc.tilesX*pc.tilesY,tile=gl_WorkGroupID.x*8+gl_SubgroupID,lane=gl_SubgroupInvocationID,tid=gl_LocalInvocationIndex;
+ uint count=tile<nt?min(N[tile*SHARDS+lane],CAP/SHARDS):0;
+ uint sum=subgroupAdd(count);
+ if(lane==0)c[gl_SubgroupID]=sum;
+ barrier();
+ if(tid<32){
+  uint v=tid<8?c[tid]:0,p=subgroupInclusiveAdd(v);
+  uint t=gl_WorkGroupID.x*8+tid;
+  if(tid<8&&t<nt){meta[2*t]=v;meta[2*t+1]=p-v;}
+  if(tid==7)meta[2*nt+gl_WorkGroupID.x]=p;
+ }
+}

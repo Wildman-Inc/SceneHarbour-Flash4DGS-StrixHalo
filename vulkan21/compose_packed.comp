@@ -9,6 +9,10 @@
 #endif
 #include "common_body.glsl"
 layout(local_size_x=16,local_size_y=8) in;
+#ifdef COMPACT_STREAM
+layout(std430,binding=9) readonly buffer Meta {uint meta[];};
+layout(std430,binding=10) readonly buffer Pairs {uvec2 pairs[];};
+#endif
 #ifdef HALF_LIST
 layout(std430,binding=9) readonly buffer HalfCounts {uint halfCounts[];};
 layout(std430,binding=10) readonly buffer HalfLists {uint halfLists[];};
@@ -115,6 +119,11 @@ void blendPair(f16vec2 a,uint j,inout float16_t T,inout vec3 rgb){
 void main(){
  uint tile=gl_WorkGroupID.y/2*pc.tilesX+gl_WorkGroupID.x;
  uint tid=gl_LocalInvocationIndex;
+#ifdef COMPACT_STREAM
+ uint nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8;
+ if(meta[2*nt+2*ng]>2097152)return;
+ uint compactOffset=meta[2*nt+ng+tile/8]+meta[2*tile+1];
+#endif
 #ifdef HALF_LIST
  uint halfID=tile*2+gl_WorkGroupID.y%2,n=min(halfCounts[halfID],CAP);
 #else
@@ -133,7 +142,11 @@ void main(){
    #ifdef HALF_LIST
  uint slot=halfLists[halfID*CAP+base+tid];
 #else
+ #ifdef COMPACT_STREAM
+ uint slot=pairs[compactOffset+base+tid].y;
+#else
  uint slot=L[tile*CAP+base+tid];
+#endif
 #endif
  Proj g=P[slot];
 #ifdef LOCAL_CULL

@@ -1,0 +1,25 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#include "common_body.glsl"
+layout(local_size_x=256) in;
+layout(std430,binding=9) readonly buffer Meta {uint meta[];};
+layout(std430,binding=10) buffer Pairs {uvec2 pairs[];};
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+shared uint ends[SHARDS+1];
+const uint PAIR_CAP=2097152;
+void main(){
+ uint nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8,tile=gl_WorkGroupID.x,tid=gl_LocalInvocationIndex;
+ if(meta[2*nt+2*ng]>PAIR_CAP)return;
+ uint v=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0,p=subgroupInclusiveAdd(v);
+ if(tid<SHARDS)ends[tid+1]=p;if(tid==0)ends[0]=0;
+ barrier();
+ uint offset=meta[2*nt+ng+tile/8]+meta[2*tile+1];
+ uint shard=tid%SHARDS,stripe=tid/SHARDS;
+ for(uint j=stripe;j<ends[shard+1]-ends[shard];j+=256/SHARDS){
+  uint id=L[tile*CAP+shard*(CAP/SHARDS)+j];
+  // Exact 64-bit key within tile: full depth bits and original slot.
+  pairs[offset+ends[shard]+j]=uvec2(floatBitsToUint(cache[4*(G.length()/18)+id]),id);
+ }
+}

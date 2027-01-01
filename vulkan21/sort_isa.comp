@@ -1,0 +1,207 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#ifdef QUAD_DPP
+#extension GL_KHR_shader_subgroup_quad : require
+#endif
+#ifdef RADIX_LOCAL
+#extension GL_KHR_shader_subgroup_ballot : require
+#endif
+#include "common_body.glsl"
+#ifndef WG
+#define WG 256
+#endif
+layout(local_size_x=WG) in;
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+#ifdef ADAPTIVE_LARGE
+layout(std430,binding=9) readonly buffer ClassLists {uint classes[];};
+#endif
+#ifdef COMPACT_STREAM
+layout(std430,binding=9) readonly buffer Meta {uint meta[];};
+layout(std430,binding=10) buffer Pairs {uvec2 pairs[];};
+#endif
+#ifdef SOA_KEYS
+shared uint depths[CAP],slots[CAP];
+uvec2 loadKey(uint k){return uvec2(depths[k],slots[k]);}
+void storeKey(uint k,uvec2 v){depths[k]=v.x;slots[k]=v.y;}
+#else
+shared uvec2 s[CAP];
+uvec2 loadKey(uint k){return s[k];}
+void storeKey(uint k,uvec2 v){s[k]=v;}
+#endif
+shared uint ends[SHARDS+1];
+#ifdef RADIX_LOCAL
+#ifndef RADIX_BITS
+#define RADIX_BITS 8
+#endif
+const uint RADIX=1u<<RADIX_BITS;
+const uint ID_PASSES=(19+RADIX_BITS-1)/RADIX_BITS,DEPTH_PASSES=32/RADIX_BITS;
+shared uvec2 ping[256];
+shared uint hist[RADIX*9],digitBase[RADIX],waveTotal[8],waveBase[8];
+void radixLocal(uint n,uint tid){
+ uint wave=tid/32,lane=tid%32;
+ bool fromS=true;
+ #ifdef RADIX_DEPTH_ONLY
+ for(uint pass=ID_PASSES;pass<ID_PASSES+DEPTH_PASSES;pass++){
+#else
+ for(uint pass=0;pass<ID_PASSES+DEPTH_PASSES;pass++){
+#endif
+  for(uint j=tid;j<RADIX*9;j+=256)hist[j]=0;
+  barrier();
+  uvec2 key=uvec2(0);uint digit=0,rank=0;
+  if(tid<n){
+   key=fromS?loadKey(tid):ping[tid];
+   uint src=pass<ID_PASSES?key.y:key.x,shift=(pass<ID_PASSES?pass:pass-ID_PASSES)*RADIX_BITS;
+   digit=(src>>shift)&(RADIX-1);
+   uvec4 peers=subgroupBallot(true);
+   for(uint bit=0;bit<RADIX_BITS;bit++){
+    bool one=(digit&(1u<<bit))!=0;
+    uvec4 ones=subgroupBallot(one);
+    peers&=one?ones:~ones;
+   }
+   rank=subgroupBallotExclusiveBitCount(peers);
+   if(rank==0)hist[digit*9+wave]=subgroupBallotBitCount(peers);
+  }
+  barrier();
+  if(tid<RADIX){
+   uint sum=0;
+   for(uint j=0;j<8;j++){uint a=hist[tid*9+j];hist[tid*9+j]=sum;sum+=a;}
+   uint p=subgroupInclusiveAdd(sum);
+   if(lane==31||tid==RADIX-1)waveTotal[wave]=p;
+   digitBase[tid]=p-sum;
+  }
+  barrier();
+  if(tid<32){uint v=tid<(RADIX+31)/32?waveTotal[tid]:0,p=subgroupInclusiveAdd(v);if(tid<8)waveBase[tid]=p-v;}
+  barrier();
+  if(tid<n){
+   uint dst=waveBase[digit/32]+digitBase[digit]+hist[digit*9+wave]+rank;
+   if(fromS)ping[dst]=key;else storeKey(dst,key);
+  }
+  barrier();fromS=!fromS;
+ }
+ if(tid<n&&!fromS){uvec2 key=ping[tid];storeKey(tid,key);}
+ barrier();
+}
+#endif
+bool greater(uvec2 a,uvec2 b){return a.x>b.x||(a.x==b.x&&a.y>b.y);}
+uvec2 exchange(uvec2 v,uint k,uint size,uint stride){
+#ifdef QUAD_DPP
+ uvec2 other;
+ if(stride==1u)other=subgroupQuadSwapHorizontal(v);
+ else if(stride==2u)other=subgroupQuadSwapVertical(v);
+ else other=subgroupShuffleXor(v,stride);
+#else
+ uvec2 other=subgroupShuffleXor(v,stride);
+#endif
+ bool wantMin=((k&stride)==0)==((k&size)==0);
+ #ifdef DEPTH_ONLY
+ return ((v.x>other.x&&wantMin)||(v.x<other.x&&!wantMin))?other:v;
+#else
+ return greater(v,other)==wantMin?other:v;
+#endif
+}
+void main(){
+ uint tile=gl_WorkGroupID.x,tid=gl_LocalInvocationID.x;
+#ifdef ADAPTIVE_LARGE
+ tile=classes[pc.tilesX*pc.tilesY+tile];
+#endif
+#ifdef COMPACT_STREAM
+ uint nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8;
+ if(meta[2*nt+2*ng]>2097152)return;
+ uint offset=meta[2*nt+ng+tile/8]+meta[2*tile+1],n=meta[2*tile];
+#else
+ uint c=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0;
+ uint pref=subgroupInclusiveAdd(c);
+ if(tid<SHARDS)ends[tid+1]=pref;
+ if(tid==0)ends[0]=0;
+ barrier();
+ uint n=ends[SHARDS];
+#endif
+ if(n==0){if(tid==0)N[tile*SHARDS]=0;return;}
+ uint m=max(32u,n<=1?1u:1u<<uint(findMSB(n-1)+1));
+ for(uint k=tid;k<m;k+=WG){
+  uvec2 v=uvec2(0xffffffffu);
+  if(k<n){
+#ifdef COMPACT_STREAM
+   v=pairs[offset+k];
+#else
+   uint lo=0,hi=SHARDS;
+   while(lo+1<hi){uint mid=(lo+hi)/2;if(ends[mid]<=k)lo=mid;else hi=mid;}
+   uint id=L[tile*CAP+lo*(CAP/SHARDS)+k-ends[lo]];
+   v=uvec2(floatBitsToUint(cache[4*(G.length()/18)+id]),id);
+#endif
+  }
+#ifdef RADIX_LOCAL
+  if(n>32&&n<=256){storeKey(k,v);continue;}
+#endif
+  // Full wave executes, including sentinel keys in inactive geometric slots.
+  v=exchange(v,k,2,1);
+  v=exchange(v,k,4,2);v=exchange(v,k,4,1);
+  v=exchange(v,k,8,4);v=exchange(v,k,8,2);v=exchange(v,k,8,1);
+  v=exchange(v,k,16,8);v=exchange(v,k,16,4);v=exchange(v,k,16,2);v=exchange(v,k,16,1);
+  v=exchange(v,k,32,16);v=exchange(v,k,32,8);v=exchange(v,k,32,4);v=exchange(v,k,32,2);v=exchange(v,k,32,1);
+  storeKey(k,v);
+ }
+ barrier();
+#ifdef RADIX_LOCAL
+ if(n>32&&n<=256){
+  radixLocal(n,tid);
+  if(tid<n){
+   uint dest=tid;uvec2 key=loadKey(tid);
+#ifdef RADIX_DEPTH_ONLY
+   if((tid>0&&loadKey(tid-1).x==key.x)||(tid+1<n&&loadKey(tid+1).x==key.x)){
+    uint first=tid,rank=0;while(first>0&&loadKey(first-1).x==key.x)--first;
+    for(uint j=first;j<n&&loadKey(j).x==key.x;j++)rank+=uint(loadKey(j).y<key.y);
+    dest=first+rank;
+   }
+#endif
+#ifdef COMPACT_STREAM
+   pairs[offset+dest]=key;
+#else
+   L[tile*CAP+dest]=key.y;
+#endif
+  }
+  if(tid==0)N[tile*SHARDS]=n;
+  return;
+ }
+#endif
+ for(uint size=64;size<=m;size*=2){
+  for(uint stride=size/2;stride>=32;stride/=2){
+   for(uint k=tid;k<m/2;k+=WG){
+    uint p=(k/stride)*(2*stride)+(k%stride),q=p+stride;
+    uvec2 a=loadKey(p),b=loadKey(q);
+    #ifdef DEPTH_ONLY
+ if((a.x>b.x&&(p&size)==0)||(a.x<b.x&&(p&size)!=0)){storeKey(p,b);storeKey(q,a);}
+#else
+ if(greater(a,b)==((p&size)==0)){storeKey(p,b);storeKey(q,a);}
+#endif
+   }
+   barrier();
+  }
+  for(uint k=tid;k<m;k+=WG){
+   uvec2 v=loadKey(k);
+   v=exchange(v,k,size,16);v=exchange(v,k,size,8);v=exchange(v,k,size,4);v=exchange(v,k,size,2);v=exchange(v,k,size,1);
+   storeKey(k,v);
+  }
+  barrier();
+ }
+ for(uint k=tid;k<n;k+=WG){
+ uint dest=k;uvec2 key=loadKey(k);
+#ifdef DEPTH_ONLY
+ if((k>0&&loadKey(k-1).x==key.x)||(k+1<n&&loadKey(k+1).x==key.x)){
+  uint first=k,rank=0;
+  while(first>0&&loadKey(first-1).x==key.x)--first;
+  for(uint j=first;j<n&&loadKey(j).x==key.x;j++)rank+=uint(loadKey(j).y<key.y);
+  dest=first+rank;
+ }
+#endif
+#ifdef COMPACT_STREAM
+ pairs[offset+dest]=key;
+#else
+ L[tile*CAP+dest]=key.y;
+#endif
+ }
+ if(tid==0)N[tile*SHARDS]=n;
+}

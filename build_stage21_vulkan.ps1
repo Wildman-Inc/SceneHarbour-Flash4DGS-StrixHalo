@@ -120,5 +120,36 @@ foreach($shards in @(1,2,4,8,16,32)){
   & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
  }
 }
+# Stage27 RDNA ISA, compact stream, and adaptive tile sort diagnostics.
+$stage27=@(
+ @('sort_isaunroll','sort_isa.comp',''),
+ @('sort_isasoakey','sort_isa.comp','-DSOA_KEYS'),
+ @('sort_isaquad','sort_isa.comp','-DQUAD_DPP'),
+ @('sort_isaquadsoa','sort_isa.comp','-DQUAD_DPP -DSOA_KEYS'),
+ @('sort_isaquadsoa128','sort_isa.comp','-DQUAD_DPP -DSOA_KEYS -DWG=128'),
+ @('sort_isaquadsoa64','sort_isa.comp','-DQUAD_DPP -DSOA_KEYS -DWG=64'),
+ @('sort_isacompact','sort_isa.comp','-DCOMPACT_STREAM'),
+ @('sort_isacompactsoa','sort_isa.comp','-DCOMPACT_STREAM -DSOA_KEYS -DQUAD_DPP'),
+ @('sort_isaradix8','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_BITS=8'),
+ @('sort_isaradix4','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_BITS=4'),
+ @('sort_isacompactradix8','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_BITS=8 -DCOMPACT_STREAM'),
+ @('sort_isacompactradix4','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_BITS=4 -DCOMPACT_STREAM'),
+ @('sort_isadepthonly','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DDEPTH_ONLY'),
+ @('sort_isacompactdepthonly','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DDEPTH_ONLY -DCOMPACT_STREAM'),
+ @('sort_isaradixdepth8','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_DEPTH_ONLY -DRADIX_BITS=8'),
+ @('sort_isaradixdepth4','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_DEPTH_ONLY -DRADIX_BITS=4'),
+ @('sort_isaadaptive','sort_isa.comp','-DADAPTIVE_LARGE -DSOA_KEYS -DQUAD_DPP'),
+ @('compact_prefix','compact_prefix.comp',''),
+ @('compact_scan','compact_scan.comp',''),
+ @('compact_scatter','compact_scatter.comp',''),
+ @('adaptive_classify','adaptive_classify.comp',''),
+ @('adaptive_small','adaptive_small.comp',''),
+ @('compose_packedcompact','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCOMPACT_STREAM')
+)
+foreach($s in $stage27){
+ $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}
+ & $g @a -o $dst "vulkan21/$($s[1])";if($LASTEXITCODE){throw "Compile failed $dst"}
+ & $val --target-env vulkan1.3 $dst;if($LASTEXITCODE){throw "Validate failed $dst"}
+}
 & cmake -S vulkan21 -B outputs/stage21_vkbuild -G $Generator -A x64 "-DVulkan_INCLUDE_DIR=$SdkPath/Include" "-DVulkan_LIBRARY=$SdkPath/Lib/vulkan-1.lib"
 if($LASTEXITCODE){throw 'CMake failed'};& cmake --build outputs/stage21_vkbuild --config Release;if($LASTEXITCODE){throw 'Build failed'}

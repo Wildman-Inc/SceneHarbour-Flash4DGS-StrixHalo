@@ -1,0 +1,26 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#include "common_body.glsl"
+layout(local_size_x=256) in;
+layout(std430,binding=9) buffer Meta {uint meta[];};
+shared uint totals[8],waveOffset[8],carry;
+const uint PAIR_CAP=2097152;
+void main(){
+ uint nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8,tid=gl_LocalInvocationIndex,w=gl_SubgroupID,lane=gl_SubgroupInvocationID;
+ if(tid==0)carry=0;
+ barrier();
+ for(uint base=0;base<ng;base+=256){
+  uint k=base+tid,v=k<ng?meta[2*nt+k]:0,p=subgroupInclusiveAdd(v);
+  if(lane==31)totals[w]=p;
+  barrier();
+  if(tid<32){uint t=tid<8?totals[tid]:0,z=subgroupInclusiveAdd(t);if(tid<8)waveOffset[tid]=z-t;}
+  barrier();
+  if(k<ng)meta[2*nt+ng+k]=carry+waveOffset[w]+p-v;
+  barrier();
+  if(tid==0)carry+=waveOffset[7]+totals[7];
+  barrier();
+ }
+ if(tid==0){meta[2*nt+2*ng]=carry;if(carry>PAIR_CAP)atomicAdd(N[nt*SHARDS],1);}
+}

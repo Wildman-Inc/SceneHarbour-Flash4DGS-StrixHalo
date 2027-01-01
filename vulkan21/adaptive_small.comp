@@ -1,0 +1,42 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#extension GL_KHR_shader_subgroup_quad : require
+#include "common_body.glsl"
+layout(local_size_x=256) in;
+layout(std430,binding=9) readonly buffer ClassLists {uint classes[];};
+layout(std430,binding=11) readonly buffer Args {uint args[];};
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+shared uint ds[8*64],ids[8*64],number[8];
+bool greater(uvec2 a,uvec2 b){return a.x>b.x||(a.x==b.x&&a.y>b.y);}
+uvec2 exch(uvec2 v,uint k,uint size,uint stride){
+ uvec2 o=stride==1u?subgroupQuadSwapHorizontal(v):stride==2u?subgroupQuadSwapVertical(v):subgroupShuffleXor(v,stride);
+ bool minSide=((k&stride)==0)==((k&size)==0);return greater(v,o)==minSide?o:v;
+}
+uvec2 firstSort(uvec2 v,uint k){
+ v=exch(v,k,2,1);v=exch(v,k,4,2);v=exch(v,k,4,1);v=exch(v,k,8,4);v=exch(v,k,8,2);v=exch(v,k,8,1);
+ v=exch(v,k,16,8);v=exch(v,k,16,4);v=exch(v,k,16,2);v=exch(v,k,16,1);
+ v=exch(v,k,32,16);v=exch(v,k,32,8);v=exch(v,k,32,4);v=exch(v,k,32,2);v=exch(v,k,32,1);return v;
+}
+uvec2 mergeSort(uvec2 v,uint k){
+ v=exch(v,k,64,16);v=exch(v,k,64,8);v=exch(v,k,64,4);v=exch(v,k,64,2);v=exch(v,k,64,1);return v;
+}
+void main(){
+ uint wave=gl_SubgroupID,lane=gl_SubgroupInvocationID,index=gl_WorkGroupID.x*8+wave;
+ bool enabledTile=index<args[6];uint tile=enabledTile?classes[index]:0;
+ uint c=enabledTile?min(N[tile*SHARDS+lane],CAP/SHARDS):0,p=subgroupInclusiveAdd(c),n=subgroupAdd(c),base=wave*64;
+ if(lane==0)number[wave]=n;
+ for(uint j=0;j<c;j++){uint id=L[tile*CAP+lane*(CAP/SHARDS)+j],k=base+p-c+j;ds[k]=floatBitsToUint(cache[4*(G.length()/18)+id]);ids[k]=id;}
+ if(lane>=n){ds[base+lane]=0xffffffffu;ids[base+lane]=0xffffffffu;}
+ if(lane+32>=n){ds[base+lane+32]=0xffffffffu;ids[base+lane+32]=0xffffffffu;}
+ barrier();
+ if(!enabledTile)return;
+ uvec2 a=uvec2(ds[base+lane],ids[base+lane]),b=uvec2(ds[base+lane+32],ids[base+lane+32]);
+ a=firstSort(a,lane);b=firstSort(b,lane+32);
+ if(greater(a,b)){uvec2 t=a;a=b;b=t;}
+ a=mergeSort(a,lane);b=mergeSort(b,lane+32);
+ if(lane<n)L[tile*CAP+lane]=a.y;if(lane+32<n)L[tile*CAP+lane+32]=b.y;
+ if(lane==0)N[tile*SHARDS]=n;
+}
