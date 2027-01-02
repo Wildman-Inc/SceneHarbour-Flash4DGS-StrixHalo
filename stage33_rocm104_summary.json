@@ -1,0 +1,1660 @@
+{
+  "status": "completed_hip104_isolated_native_and_training_short_gate",
+  "gpu": "AMD Radeon RX 6900 XT gfx1030",
+  "cpu": "Ryzen Threadripper 3990X 64c/128t",
+  "driver": "32.0.21045.35002",
+  "boot_jst": "2027-01-02 14:54:33",
+  "postboot_wer_gpu_events": 0,
+  "sdk": "10.4.0a20270101",
+  "hip": "7.19.26523",
+  "compiler": "AMD clang version 24.0.0git 86b48cefb21df54e581ca33bf2cc45239094a844",
+  "runtime_file_version": "10.0.3690.0",
+  "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+  "compiled_exe_sha256": "2be618ef8ea2b87fc65221f8d4b3239d7c71344541b8b9d5015a3a569d3ace26",
+  "old_exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+  "official_sources": [
+    "https://github.com/ROCm/TheRock/blob/main/RELEASES.md",
+    "https://github.com/ROCm/TheRock/blob/main/SUPPORTED_GPUS.md",
+    "https://github.com/ROCm/rocm-install-on-windows/blob/develop/docs/conceptual/deployment-guidelines.rst",
+    "https://nightly.repo.amd.com/rocm/whl-next/"
+  ],
+  "artifacts": [
+    {
+      "package": "rocm",
+      "filename": "rocm-10.4.0a20270101.tar.gz",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm/rocm-10.4.0a20270101.tar.gz",
+      "bytes": 36703,
+      "sha256": "3bf31cd8de7196aa1deca97215278f13175a1247cfc6e2558c201a31f03d4890",
+      "published_etag": "87cd86b1073522b29e3f6fb2d870d322",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 05:28:12 GMT",
+      "seconds": 0.75
+    },
+    {
+      "package": "rocm-sdk-core",
+      "filename": "rocm_sdk_core-10.4.0a20270101-py3-none-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.4.0a20270101-py3-none-win_amd64.whl",
+      "bytes": 899238245,
+      "sha256": "ed89c7e21727a7cbf318a9b38acc7df6a9d3fca64e1cb0560153bcbda756e0f1",
+      "published_etag": "edb59891cabf7ecf58d7df6b9da0b098-108",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 02:56:11 GMT",
+      "seconds": 8.656000000000176
+    },
+    {
+      "package": "rocm-sdk-devel",
+      "filename": "rocm_sdk_devel-10.4.0a20270101-py3-none-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-devel/rocm_sdk_devel-10.4.0a20270101-py3-none-win_amd64.whl",
+      "bytes": 251052327,
+      "sha256": "04bd9a824dde07388b3a739ed52908ec69c154611981aeefd0aed7cd7a6652f6",
+      "published_etag": "d76e8acf691e66b978f8f3019caea3fd-30",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 02:56:31 GMT",
+      "seconds": 3.7029999999999745
+    },
+    {
+      "package": "rocm-sdk-libraries",
+      "filename": "rocm_sdk_libraries-10.4.0a20270101-py3-none-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.4.0a20270101-py3-none-win_amd64.whl",
+      "bytes": 138858689,
+      "sha256": "2157d8cb79b6f20c19b483e4cf37cbab71aa8932d80410a3b505729803906e47",
+      "published_etag": "2099b887a1fb366a100cd85dc1de0efc-17",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 02:58:47 GMT",
+      "seconds": 2.9849999999999
+    },
+    {
+      "package": "rocm-sdk-device-gfx1030",
+      "filename": "rocm_sdk_device_gfx1030-10.4.0a20270101-py3-none-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1030/rocm_sdk_device_gfx1030-10.4.0a20270101-py3-none-win_amd64.whl",
+      "bytes": 471540660,
+      "sha256": "61576e2d262b1525114df1ead17b1a132358ee8b87877abcd73b5d7aa98f58c7",
+      "published_etag": "c0ca35e01a5c96be6e9d31d01a132454-57",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 02:56:42 GMT",
+      "seconds": 5.5
+    },
+    {
+      "package": "torch",
+      "filename": "torch-2.13.0+rocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/torch/torch-2.13.0%2Brocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "bytes": 115614602,
+      "sha256": "527d5be1423434004b6b70a0e94ed19abee38234f3977232ec96d6e327a5e360",
+      "published_etag": "1a6846692ded27a5f5551798b5a52706-14",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 05:40:55 GMT",
+      "seconds": 3.578000000000202
+    },
+    {
+      "package": "amd-torch-device-gfx1030",
+      "filename": "amd_torch_device_gfx1030-2.13.0+rocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/amd-torch-device-gfx1030/amd_torch_device_gfx1030-2.13.0%2Brocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "bytes": 37291494,
+      "sha256": "f2c6b88ded11bf6bd361ed9f7b92d087b2a1e5ec5f4671ea335aa206656e79e0",
+      "published_etag": "7fbefafb8faa0ce432bf62634602caac-5",
+      "etag_verified": true,
+      "last_modified": "Fri, 01 Jan 2027 05:40:44 GMT",
+      "seconds": 2.1720000000000255
+    }
+  ],
+  "bootstrap": {
+    "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-bootstrap/rocm_bootstrap-0.3.0-py3-none-any.whl",
+    "filename": "rocm_bootstrap-0.3.0-py3-none-any.whl",
+    "size": 30532,
+    "sha256": "62d0160ecdd86f7132dbab9aec257cb2c96327df2592b0633aa6bb56399cc095",
+    "etag": "92e65be2a5cef7971d486da084a2d827",
+    "record_verified": 17
+  },
+  "wheel_record_verification": [
+    {
+      "filename": "amd_torch_device_gfx1030-2.13.0+rocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "records_verified": 4,
+      "mismatches": []
+    },
+    {
+      "filename": "rocm_sdk_core-10.4.0a20270101-py3-none-win_amd64.whl",
+      "records_verified": 688,
+      "mismatches": []
+    },
+    {
+      "filename": "rocm_sdk_devel-10.4.0a20270101-py3-none-win_amd64.whl",
+      "records_verified": 11116,
+      "mismatches": []
+    },
+    {
+      "filename": "rocm_sdk_device_gfx1030-10.4.0a20270101-py3-none-win_amd64.whl",
+      "records_verified": 237,
+      "mismatches": []
+    },
+    {
+      "filename": "rocm_sdk_libraries-10.4.0a20270101-py3-none-win_amd64.whl",
+      "records_verified": 92,
+      "mismatches": []
+    },
+    {
+      "filename": "torch-2.13.0+rocm10.4.0a20270101-cp312-cp312-win_amd64.whl",
+      "records_verified": 12257,
+      "mismatches": []
+    }
+  ],
+  "integrity_note": "Official HTTPS listed exact artifact, Content-Length and published S3 ETag (8MiB multipart recalc) matched, local SHA256 and wheel RECORD hashes all match (AMD records use hex or URL-safe base64). No separately published SHA256 in index/HTTP headers; local SHA256 not vendor-signed checksum.",
+  "static_abi": {
+    "hip_import_symbol_count": 26,
+    "missing": [],
+    "same_major_file": "amdhip64_7.dll",
+    "imports": [
+      "__hipPopCallConfiguration",
+      "__hipPushCallConfiguration",
+      "__hipRegisterFatBinary",
+      "__hipRegisterFunction",
+      "__hipUnregisterFatBinary",
+      "hipDeviceGetAttribute",
+      "hipDeviceSynchronize",
+      "hipEventCreate",
+      "hipEventDestroy",
+      "hipEventElapsedTime",
+      "hipEventRecord",
+      "hipEventSynchronize",
+      "hipFree",
+      "hipGetDevice",
+      "hipGetDevicePropertiesR0600",
+      "hipGetErrorString",
+      "hipGetLastError",
+      "hipGetStreamDeviceId",
+      "hipLaunchKernel",
+      "hipMalloc",
+      "hipMemGetInfo",
+      "hipMemcpy",
+      "hipMemcpyAsync",
+      "hipMemsetAsync",
+      "hipRuntimeGetVersion",
+      "hipStreamSynchronize"
+    ],
+    "scope": "Static symbol availability is not proof of ABI or device stability"
+  },
+  "smoke": {
+    "probe": {
+      "probe_only": true,
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "arch": "gfx1030",
+      "total_global_bytes": 17163091968
+    },
+    "runtime_only_probe": {
+      "probe_only": true,
+      "runtime": 71926523,
+      "arch": "gfx1030",
+      "total_global_bytes": 17163091968
+    },
+    "runtime_only_single": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 274.3319,
+      "renderer_setup_ms": 1035.1446,
+      "first_sync_draw_ms": 27.8311,
+      "time_to_first_frame_ms": 1337.3076,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 1,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104953266176,
+        "os_available_commit": 121745702912,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "single_frame_only": true
+    },
+    "single": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 297.2731,
+      "renderer_setup_ms": 1809.1131,
+      "first_sync_draw_ms": 11.3511,
+      "time_to_first_frame_ms": 2117.7373,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 1,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104920264704,
+        "os_available_commit": 121833504768,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "single_frame_only": true
+    }
+  },
+  "compiled": {
+    "coffee_martini_fixed_gate": {
+      "psnr_delta_limit_dB": 0.01,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "reference": "oldruntime",
+      "frame_limit": 0.003,
+      "mean_limit": 0.0015
+    },
+    "coffee_martini_fixed_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 498.2149,
+      "renderer_setup_ms": 1396.3091,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104934121472,
+        "os_available_commit": 121298579456,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 2.78288981305234e-07,
+        "max_frame_rmse_vs_hip10": 1.77887658106945e-05,
+        "max_rgb_delta_vs_hip10": 0.0118392109870911,
+        "mean_psnr_db": 28.7588258052563,
+        "hip10_mean_psnr_db": 28.7588257175679,
+        "sample_rgb_sha256": [
+          "c4b9caff86060a2da7b484146ee2778140cdd01b8af7bf93db2c401a415be9b5",
+          "eb3197c2ec1ffefa119220b4d01442b5159b99d57ab22b50adbc8aa00f49807a",
+          "8e23258c4e4f7a13d7bb7ed0215b729961d1ea364ca90b8816433648273642c1"
+        ]
+      }
+    },
+    "coffee_martini_fixed_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 472.2237,
+      "renderer_setup_ms": 1395.5955,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104845463552,
+        "os_available_commit": 121385029632,
+        "allowed_incremental_bytes": 14571864064
+      }
+    },
+    "coffee_martini_fixed_reference_module": {
+      "sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "app_local": true,
+      "version": "10.0.3581.0"
+    },
+    "coffee_martini_fixed_timing": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 497.9168,
+      "renderer_setup_ms": 1328.1202,
+      "first_sync_draw_ms": 12.6986,
+      "time_to_first_frame_ms": 1838.7356,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105065148416,
+        "os_available_commit": 121877110784,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 689.678345474536,
+        "plain_mean_ms": 1.44995128027682,
+        "plain_p95_ms": 1.63,
+        "gpu_stream_fps": 861.228804001664,
+        "gpu_mean_ms": 1.161131624202,
+        "gpu_p95_ms": 1.24539999961853,
+        "event_wall_fps": 701.401424315728,
+        "event_wall_mean_ms": 1.42571709342561,
+        "event_wall_p95_ms": 1.55186,
+        "median_pairs": 747098,
+        "plain_per_pass_fps": [
+          692.521273462753,
+          686.942156618058,
+          687.965179915988,
+          684.477448836495,
+          696.621218359175
+        ],
+        "gpu_per_pass_fps": [
+          860.888211731583,
+          862.839303380678,
+          859.760049581714,
+          862.538005777964,
+          860.127496701621
+        ],
+        "event_wall_per_pass_fps": [
+          702.037195339542,
+          703.548856234052,
+          698.664535377205,
+          702.091942462472,
+          700.683857747114
+        ]
+      }
+    },
+    "coffee_martini_moving_gate": {
+      "psnr_delta_limit_dB": 0.01,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "reference": "oldruntime",
+      "frame_limit": 0.003,
+      "mean_limit": 0.0015
+    },
+    "coffee_martini_moving_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 481.9629,
+      "renderer_setup_ms": 1393.5668,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104984485888,
+        "os_available_commit": 121354997760,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 4.54621012870384e-07,
+        "max_frame_rmse_vs_hip10": 1.92481289184071e-05,
+        "max_rgb_delta_vs_hip10": 0.0122695416212082,
+        "sample_rgb_sha256": [
+          "c4b9caff86060a2da7b484146ee2778140cdd01b8af7bf93db2c401a415be9b5",
+          "6c0cd5a4507e6a0b143483e599bc2b8081462822043ec8cdcdc4e49f2a8fdf85",
+          "8e23258c4e4f7a13d7bb7ed0215b729961d1ea364ca90b8816433648273642c1"
+        ]
+      }
+    },
+    "coffee_martini_moving_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 483.7517,
+      "renderer_setup_ms": 1390.936,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104887767040,
+        "os_available_commit": 121436889088,
+        "allowed_incremental_bytes": 14571864064
+      }
+    },
+    "coffee_martini_moving_reference_module": {
+      "sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "app_local": true,
+      "version": "10.0.3581.0"
+    },
+    "coffee_martini_moving_timing": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 462.8953,
+      "renderer_setup_ms": 1355.9858,
+      "first_sync_draw_ms": 11.2959,
+      "time_to_first_frame_ms": 1830.177,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105103585280,
+        "os_available_commit": 121902669824,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 642.740328059112,
+        "plain_mean_ms": 1.55583826989619,
+        "plain_p95_ms": 1.73908,
+        "gpu_stream_fps": 659.895033824266,
+        "gpu_mean_ms": 1.51539252266339,
+        "gpu_p95_ms": 1.68571996688843,
+        "event_wall_fps": 624.457516037646,
+        "event_wall_mean_ms": 1.60138996539792,
+        "event_wall_p95_ms": 1.78748,
+        "median_pairs": 743916,
+        "plain_per_pass_fps": [
+          645.583993269842,
+          641.919378924121,
+          642.455504954466,
+          640.21833882171,
+          643.549077408933
+        ],
+        "gpu_per_pass_fps": [
+          658.476345574456,
+          657.687826073397,
+          661.402755406572,
+          657.574543326375,
+          664.386147391136
+        ],
+        "event_wall_per_pass_fps": [
+          623.603096696457,
+          622.07474195737,
+          625.983378733374,
+          621.32419019314,
+          629.370340018959
+        ]
+      }
+    },
+    "sear_steak_fixed_gate": {
+      "reference": "oldruntime",
+      "passed": true,
+      "mean_limit": 0.0015,
+      "max_abs_delta_limit": 0.1,
+      "psnr_delta_limit_dB": 0.01,
+      "frame_limit": 0.003
+    },
+    "sear_steak_fixed_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 296.8808,
+      "renderer_setup_ms": 1011.4121,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104842444800,
+        "os_available_commit": 121386467328,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 1.32818641268782e-07,
+        "max_frame_rmse_vs_hip10": 1.38940193744351e-05,
+        "max_rgb_delta_vs_hip10": 0.00625261664390564,
+        "mean_psnr_db": 34.129862550839,
+        "hip10_mean_psnr_db": 34.1298628721542,
+        "sample_rgb_sha256": [
+          "a09a054f854f869c97d00489bbf8c5d16b6c961e8c172aa53d2a82e18c63674b",
+          "2b773dc5d0602afaf04559866ebfb67e722b867c70791c878678f27b9b90c59e",
+          "78e57d2746627a9f4a239ae91c0d1acbeb5ec00ccfae61178c3c232e67f6574b"
+        ]
+      }
+    },
+    "sear_steak_fixed_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 281.6034,
+      "renderer_setup_ms": 993.688,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104776777728,
+        "os_available_commit": 121444646912,
+        "allowed_incremental_bytes": 14666891264
+      }
+    },
+    "sear_steak_fixed_reference_module": {
+      "app_local": true,
+      "sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "version": "10.0.3581.0"
+    },
+    "sear_steak_fixed_timing": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 294.1681,
+      "renderer_setup_ms": 1027.2954,
+      "first_sync_draw_ms": 11.8816,
+      "time_to_first_frame_ms": 1333.3451,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104924704768,
+        "os_available_commit": 121814913024,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 761.734506899997,
+        "plain_mean_ms": 1.31279335640138,
+        "plain_p95_ms": 1.49924,
+        "gpu_stream_fps": 905.381950275543,
+        "gpu_mean_ms": 1.10450622490946,
+        "gpu_p95_ms": 1.18139998912811,
+        "event_wall_fps": 770.223839307321,
+        "event_wall_mean_ms": 1.29832387543253,
+        "event_wall_p95_ms": 1.44026,
+        "median_pairs": 555679,
+        "plain_per_pass_fps": [
+          768.904951641465,
+          752.467977800892,
+          764.022321083949,
+          759.832268998502,
+          763.642378611249
+        ],
+        "gpu_per_pass_fps": [
+          906.87919850314,
+          902.837503071148,
+          905.710240870401,
+          909.20388345017,
+          902.315176571972
+        ],
+        "event_wall_per_pass_fps": [
+          771.514509678503,
+          764.741854639244,
+          769.474084432341,
+          774.303207490754,
+          771.150332154994
+        ]
+      }
+    },
+    "sear_steak_moving_gate": {
+      "psnr_delta_limit_dB": 0.01,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "reference": "oldruntime",
+      "frame_limit": 0.003,
+      "mean_limit": 0.0015
+    },
+    "sear_steak_moving_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 291.8937,
+      "renderer_setup_ms": 1019.8074,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105018507264,
+        "os_available_commit": 121573748736,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 1.28922372029743e-07,
+        "max_frame_rmse_vs_hip10": 1.72199214499237e-05,
+        "max_rgb_delta_vs_hip10": 0.0061793327331543,
+        "sample_rgb_sha256": [
+          "a09a054f854f869c97d00489bbf8c5d16b6c961e8c172aa53d2a82e18c63674b",
+          "da0eb5deb4fd822f7b3dd9d946f6e3b7713dedbb960aebef90b56f6d163aa492",
+          "78e57d2746627a9f4a239ae91c0d1acbeb5ec00ccfae61178c3c232e67f6574b"
+        ]
+      }
+    },
+    "sear_steak_moving_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 275.0905,
+      "renderer_setup_ms": 1049.9216,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104954556416,
+        "os_available_commit": 121638526976,
+        "allowed_incremental_bytes": 14666891264
+      }
+    },
+    "sear_steak_moving_reference_module": {
+      "sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "app_local": true,
+      "version": "10.0.3581.0"
+    },
+    "sear_steak_moving_timing": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 283.4272,
+      "renderer_setup_ms": 1037.387,
+      "first_sync_draw_ms": 13.039,
+      "time_to_first_frame_ms": 1333.8532,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105109106688,
+        "os_available_commit": 121995915264,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 688.135838109685,
+        "plain_mean_ms": 1.4532014532872,
+        "plain_p95_ms": 1.62146,
+        "gpu_stream_fps": 713.375747417471,
+        "gpu_mean_ms": 1.40178581010099,
+        "gpu_p95_ms": 1.54849998950958,
+        "event_wall_fps": 672.658024710151,
+        "event_wall_mean_ms": 1.48663951557093,
+        "event_wall_p95_ms": 1.65448,
+        "median_pairs": 556101,
+        "plain_per_pass_fps": [
+          690.666985950782,
+          690.726247262788,
+          690.726247262788,
+          687.279502780627,
+          681.377022882244
+        ],
+        "gpu_per_pass_fps": [
+          712.441397576201,
+          709.624226841428,
+          716.76036375327,
+          712.666450391818,
+          715.429943414632
+        ],
+        "event_wall_per_pass_fps": [
+          672.318953694904,
+          669.040796903984,
+          676.347405727937,
+          671.040426122281,
+          674.591836925243
+        ]
+      }
+    }
+  },
+  "runtime_only_quality": {
+    "coffee_martini_fixed_gate": {
+      "mean_limit": 0.0015,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "frame_limit": 0.003,
+      "reference": "newruntimeoldexe",
+      "psnr_delta_limit_dB": 0.01
+    },
+    "coffee_martini_fixed_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 478.3727,
+      "renderer_setup_ms": 1382.2385,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104871149568,
+        "os_available_commit": 121171529728,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 2.78288981305234e-07,
+        "max_frame_rmse_vs_hip10": 1.77887658106945e-05,
+        "max_rgb_delta_vs_hip10": 0.0118392109870911,
+        "mean_psnr_db": 28.7588258052563,
+        "hip10_mean_psnr_db": 28.7588257175679,
+        "sample_rgb_sha256": [
+          "c4b9caff86060a2da7b484146ee2778140cdd01b8af7bf93db2c401a415be9b5",
+          "eb3197c2ec1ffefa119220b4d01442b5159b99d57ab22b50adbc8aa00f49807a",
+          "8e23258c4e4f7a13d7bb7ed0215b729961d1ea364ca90b8816433648273642c1"
+        ]
+      }
+    },
+    "coffee_martini_fixed_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 515.1882,
+      "renderer_setup_ms": 1422.5375,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104973221888,
+        "os_available_commit": 121244471296,
+        "allowed_incremental_bytes": 14571864064
+      }
+    },
+    "coffee_martini_fixed_reference_module": {
+      "sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "app_local": true,
+      "version": "10.0.3690.0"
+    },
+    "coffee_martini_moving_gate": {
+      "mean_limit": 0.0015,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "frame_limit": 0.003,
+      "reference": "newruntimeoldexe",
+      "psnr_delta_limit_dB": 0.01
+    },
+    "coffee_martini_moving_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 507.9652,
+      "renderer_setup_ms": 1414.4549,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104977653760,
+        "os_available_commit": 121218060288,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 4.54621012870384e-07,
+        "max_frame_rmse_vs_hip10": 1.92481289184071e-05,
+        "max_rgb_delta_vs_hip10": 0.0122695416212082,
+        "sample_rgb_sha256": [
+          "c4b9caff86060a2da7b484146ee2778140cdd01b8af7bf93db2c401a415be9b5",
+          "6c0cd5a4507e6a0b143483e599bc2b8081462822043ec8cdcdc4e49f2a8fdf85",
+          "8e23258c4e4f7a13d7bb7ed0215b729961d1ea364ca90b8816433648273642c1"
+        ]
+      }
+    },
+    "coffee_martini_moving_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 513.5929,
+      "renderer_setup_ms": 1414.3996,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104875720704,
+        "os_available_commit": 121306615808,
+        "allowed_incremental_bytes": 14571864064
+      }
+    },
+    "coffee_martini_moving_reference_module": {
+      "sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "app_local": true,
+      "version": "10.0.3690.0"
+    },
+    "sear_steak_fixed_gate": {
+      "mean_limit": 0.0015,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "frame_limit": 0.003,
+      "reference": "newruntimeoldexe",
+      "psnr_delta_limit_dB": 0.01
+    },
+    "sear_steak_fixed_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 303.6247,
+      "renderer_setup_ms": 1056.1002,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105018343424,
+        "os_available_commit": 121377865728,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 1.32818641268782e-07,
+        "max_frame_rmse_vs_hip10": 1.38940193744351e-05,
+        "max_rgb_delta_vs_hip10": 0.00625261664390564,
+        "mean_psnr_db": 34.129862550839,
+        "hip10_mean_psnr_db": 34.1298628721542,
+        "sample_rgb_sha256": [
+          "a09a054f854f869c97d00489bbf8c5d16b6c961e8c172aa53d2a82e18c63674b",
+          "2b773dc5d0602afaf04559866ebfb67e722b867c70791c878678f27b9b90c59e",
+          "78e57d2746627a9f4a239ae91c0d1acbeb5ec00ccfae61178c3c232e67f6574b"
+        ]
+      }
+    },
+    "sear_steak_fixed_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 278.4056,
+      "renderer_setup_ms": 1049.0895,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 104951697408,
+        "os_available_commit": 121437925376,
+        "allowed_incremental_bytes": 14666891264
+      }
+    },
+    "sear_steak_fixed_reference_module": {
+      "sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "app_local": true,
+      "version": "10.0.3690.0"
+    },
+    "sear_steak_moving_gate": {
+      "mean_limit": 0.0015,
+      "max_abs_delta_limit": 0.1,
+      "passed": true,
+      "frame_limit": 0.003,
+      "reference": "newruntimeoldexe",
+      "psnr_delta_limit_dB": 0.01
+    },
+    "sear_steak_moving_quality": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "runtime_app_local": true,
+      "model_normalize_ms": 281.0535,
+      "renderer_setup_ms": 1010.8793,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105061421056,
+        "os_available_commit": 121510502400,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "quality": {
+        "frames": 300,
+        "mean_pixel_rmse_vs_hip10": 1.28922372029743e-07,
+        "max_frame_rmse_vs_hip10": 1.72199214499237e-05,
+        "max_rgb_delta_vs_hip10": 0.0061793327331543,
+        "sample_rgb_sha256": [
+          "a09a054f854f869c97d00489bbf8c5d16b6c961e8c172aa53d2a82e18c63674b",
+          "da0eb5deb4fd822f7b3dd9d946f6e3b7713dedbb960aebef90b56f6d163aa492",
+          "78e57d2746627a9f4a239ae91c0d1acbeb5ec00ccfae61178c3c232e67f6574b"
+        ]
+      }
+    },
+    "sear_steak_moving_reference": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 281.8809,
+      "renderer_setup_ms": 1086.1551,
+      "first_sync_draw_ms": 0,
+      "time_to_first_frame_ms": 0,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105061367808,
+        "os_available_commit": 121468493824,
+        "allowed_incremental_bytes": 14666891264
+      }
+    },
+    "sear_steak_moving_reference_module": {
+      "sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "app_local": true,
+      "version": "10.0.3690.0"
+    }
+  },
+  "runtime_only_paired": {
+    "coffee_martini_fixed_runtime100": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 471.8778,
+      "renderer_setup_ms": 1314.8753,
+      "first_sync_draw_ms": 21.5173,
+      "time_to_first_frame_ms": 1808.2704,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105126453248,
+        "os_available_commit": 121860919296,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 671.275378622542,
+        "plain_mean_ms": 1.4897015916955,
+        "plain_p95_ms": 1.68344,
+        "gpu_stream_fps": 831.48962371293,
+        "gpu_mean_ms": 1.20266082880819,
+        "gpu_p95_ms": 1.3435200214386,
+        "event_wall_fps": 670.268023715891,
+        "event_wall_mean_ms": 1.49194048442907,
+        "event_wall_p95_ms": 1.66736,
+        "median_pairs": 747098,
+        "plain_per_pass_fps": [
+          664.714384419278,
+          661.723811135324,
+          678.14284598015,
+          678.951539070373,
+          673.208827747757
+        ],
+        "gpu_per_pass_fps": [
+          835.72145371144,
+          835.663216821371,
+          835.447487650156,
+          837.172064911349,
+          813.9226392618
+        ],
+        "event_wall_per_pass_fps": [
+          678.179288076013,
+          676.447457119317,
+          672.337097257865,
+          675.90939633339,
+          649.343354341501
+        ]
+      }
+    },
+    "coffee_martini_fixed_runtime100_module": {
+      "order": [
+        "100",
+        "104"
+      ],
+      "runtime_dll_sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3581.0"
+    },
+    "coffee_martini_fixed_runtime104": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 479.1715,
+      "renderer_setup_ms": 1343.6752,
+      "first_sync_draw_ms": 19.9878,
+      "time_to_first_frame_ms": 1842.8345,
+      "moving": false,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105078956032,
+        "os_available_commit": 121719812096,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 677.084870831418,
+        "plain_mean_ms": 1.47691972318339,
+        "plain_p95_ms": 1.65902,
+        "gpu_stream_fps": 835.053285261606,
+        "gpu_mean_ms": 1.19752837052395,
+        "gpu_p95_ms": 1.32396001815796,
+        "event_wall_fps": 681.556996913655,
+        "event_wall_mean_ms": 1.46722871972318,
+        "event_wall_p95_ms": 1.63048,
+        "median_pairs": 747098,
+        "plain_per_pass_fps": [
+          681.260893691713,
+          677.681214067067,
+          670.601325191754,
+          675.765415401653,
+          680.221352030555
+        ],
+        "gpu_per_pass_fps": [
+          836.225885510182,
+          836.999917487945,
+          834.524724172065,
+          834.747687639965,
+          832.781029648021
+        ],
+        "event_wall_per_pass_fps": [
+          685.771777999777,
+          686.537615015837,
+          679.246276367213,
+          678.85409428884,
+          677.480410501556
+        ]
+      }
+    },
+    "coffee_martini_fixed_runtime104_module": {
+      "order": [
+        "100",
+        "104"
+      ],
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3690.0"
+    },
+    "coffee_martini_moving_runtime100": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 466.4896,
+      "renderer_setup_ms": 1351.811,
+      "first_sync_draw_ms": 22.0763,
+      "time_to_first_frame_ms": 1840.3769,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105104236544,
+        "os_available_commit": 121815760896,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 633.013507456878,
+        "plain_mean_ms": 1.57974512110727,
+        "plain_p95_ms": 1.76826,
+        "gpu_stream_fps": 648.575467096732,
+        "gpu_mean_ms": 1.54184061952941,
+        "gpu_p95_ms": 1.69244000911713,
+        "event_wall_fps": 613.849028822868,
+        "event_wall_mean_ms": 1.62906505190311,
+        "event_wall_p95_ms": 1.8026,
+        "median_pairs": 743916,
+        "plain_per_pass_fps": [
+          633.571298913239,
+          630.166850301793,
+          636.261582327516,
+          629.764089064767,
+          635.359073510165
+        ],
+        "gpu_per_pass_fps": [
+          647.92293727932,
+          650.268793677331,
+          652.118778926812,
+          646.133339920498,
+          646.473867347168
+        ],
+        "event_wall_per_pass_fps": [
+          613.216144686758,
+          616.132436494654,
+          617.159906986101,
+          611.411563125494,
+          611.371725644294
+        ]
+      }
+    },
+    "coffee_martini_moving_runtime100_module": {
+      "order": [
+        "104",
+        "100"
+      ],
+      "runtime_dll_sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3581.0"
+    },
+    "coffee_martini_moving_runtime104": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 482.9991,
+      "renderer_setup_ms": 1351.2724,
+      "first_sync_draw_ms": 20.3936,
+      "time_to_first_frame_ms": 1854.6651,
+      "moving": true,
+      "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+      "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+      "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+      "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+      "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16719347712,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105085095936,
+        "os_available_commit": 121834450944,
+        "allowed_incremental_bytes": 14571864064
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 627.845126900753,
+        "plain_mean_ms": 1.59274948096886,
+        "plain_p95_ms": 1.76876,
+        "gpu_stream_fps": 646.999524337434,
+        "gpu_mean_ms": 1.54559619038988,
+        "gpu_p95_ms": 1.71664001941681,
+        "event_wall_fps": 612.042773869341,
+        "event_wall_mean_ms": 1.63387273356401,
+        "event_wall_p95_ms": 1.82218,
+        "median_pairs": 743916,
+        "plain_per_pass_fps": [
+          630.589251835309,
+          625.823016817749,
+          626.14341587449,
+          628.048561844854,
+          628.645573323675
+        ],
+        "gpu_per_pass_fps": [
+          644.166890838317,
+          647.091081230668,
+          648.889636249679,
+          648.410801493773,
+          646.460707297767
+        ],
+        "event_wall_per_pass_fps": [
+          610.091161130141,
+          612.717427231325,
+          614.342408098946,
+          613.130150346302,
+          609.957374743459
+        ]
+      }
+    },
+    "coffee_martini_moving_runtime104_module": {
+      "order": [
+        "104",
+        "100"
+      ],
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3690.0"
+    },
+    "sear_steak_fixed_runtime100": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 303.7699,
+      "renderer_setup_ms": 1067.4504,
+      "first_sync_draw_ms": 29.6433,
+      "time_to_first_frame_ms": 1400.8636,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105145966592,
+        "os_available_commit": 121964584960,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 751.898908986879,
+        "plain_mean_ms": 1.32996602076124,
+        "plain_p95_ms": 1.44214,
+        "gpu_stream_fps": 879.047828179747,
+        "gpu_mean_ms": 1.13759452892422,
+        "gpu_p95_ms": 1.23264000415802,
+        "event_wall_fps": 753.115853974745,
+        "event_wall_mean_ms": 1.3278169550173,
+        "event_wall_p95_ms": 1.44608,
+        "median_pairs": 555679,
+        "plain_per_pass_fps": [
+          750.623614982551,
+          751.538508547126,
+          754.027393371656,
+          750.973927432532,
+          752.340847370088
+        ],
+        "gpu_per_pass_fps": [
+          879.855839401948,
+          879.502391892436,
+          879.834949542073,
+          880.100743990868,
+          875.959048443875
+        ],
+        "event_wall_per_pass_fps": [
+          755.595261345759,
+          756.246359419559,
+          756.688907385729,
+          752.320479152653,
+          744.85860702162
+        ]
+      }
+    },
+    "sear_steak_fixed_runtime100_module": {
+      "order": [
+        "100",
+        "104"
+      ],
+      "runtime_dll_sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3581.0"
+    },
+    "sear_steak_fixed_runtime104": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 277.4722,
+      "renderer_setup_ms": 974.7484,
+      "first_sync_draw_ms": 23.37,
+      "time_to_first_frame_ms": 1275.5906,
+      "moving": false,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105079443456,
+        "os_available_commit": 121908383744,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 743.627651379947,
+        "plain_mean_ms": 1.34475903114187,
+        "plain_p95_ms": 1.4561,
+        "gpu_stream_fps": 884.066029408631,
+        "gpu_mean_ms": 1.13113723040452,
+        "gpu_p95_ms": 1.20832004547119,
+        "event_wall_fps": 752.711820138443,
+        "event_wall_mean_ms": 1.32852968858131,
+        "event_wall_p95_ms": 1.43818,
+        "median_pairs": 555679,
+        "plain_per_pass_fps": [
+          741.772168143581,
+          739.165786189774,
+          743.075768016373,
+          747.045293692198,
+          747.143404481723
+        ],
+        "gpu_per_pass_fps": [
+          883.289086671012,
+          883.366575413826,
+          883.221604437418,
+          885.260446504887,
+          885.197536472604
+        ],
+        "event_wall_per_pass_fps": [
+          752.567322224849,
+          752.375906788696,
+          751.948757164003,
+          754.022475087906,
+          752.647875123998
+        ]
+      }
+    },
+    "sear_steak_fixed_runtime104_module": {
+      "order": [
+        "100",
+        "104"
+      ],
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3690.0"
+    },
+    "sear_steak_moving_runtime100": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71526333,
+      "model_normalize_ms": 276.844,
+      "renderer_setup_ms": 958.5028,
+      "first_sync_draw_ms": 21.9255,
+      "time_to_first_frame_ms": 1257.2723,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105148981248,
+        "os_available_commit": 121841643520,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 678.687498224022,
+        "plain_mean_ms": 1.4734321799308,
+        "plain_p95_ms": 1.63846,
+        "gpu_stream_fps": 699.732288156069,
+        "gpu_mean_ms": 1.42911798830263,
+        "gpu_p95_ms": 1.55848004817963,
+        "event_wall_fps": 659.799455667733,
+        "event_wall_mean_ms": 1.51561204152249,
+        "event_wall_p95_ms": 1.67328,
+        "median_pairs": 556101,
+        "plain_per_pass_fps": [
+          680.915310392535,
+          674.615929946388,
+          678.620085933497,
+          683.076092549484,
+          676.278716689764
+        ],
+        "gpu_per_pass_fps": [
+          700.592136434209,
+          701.029568834048,
+          701.653355100628,
+          694.884927702932,
+          700.544925153971
+        ],
+        "event_wall_per_pass_fps": [
+          661.101518657703,
+          661.71487187002,
+          662.443987381015,
+          652.535178194035,
+          661.304683204166
+        ]
+      }
+    },
+    "sear_steak_moving_runtime100_module": {
+      "order": [
+        "104",
+        "100"
+      ],
+      "runtime_dll_sha256": "546fb3d6e2d2194a9526fb94ec2fd3aa5b92a48a7595f04efece80162047ef69",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3581.0"
+    },
+    "sear_steak_moving_runtime104": {
+      "renderer": "HIP mode4 (runtime version reported separately)",
+      "runtime": 71926523,
+      "model_normalize_ms": 283.211,
+      "renderer_setup_ms": 1017.6951,
+      "first_sync_draw_ms": 27.421,
+      "time_to_first_frame_ms": 1328.3271,
+      "moving": true,
+      "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+      "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+      "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+      "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+      "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+      "frames": 300,
+      "memory_budget": {
+        "hip_free_before": 17015111680,
+        "hip_total_before": 17163091968,
+        "hip_free_after": 16814374912,
+        "hip_total_after": 17163091968,
+        "os_available_physical": 105162633216,
+        "os_available_commit": 121990995968,
+        "allowed_incremental_bytes": 14666891264
+      },
+      "timing": {
+        "passes": 5,
+        "discard_first": 11,
+        "frames_included": 1445,
+        "plain_fps": 680.672408244417,
+        "plain_mean_ms": 1.46913550173011,
+        "plain_p95_ms": 1.61736,
+        "gpu_stream_fps": 702.2097902632,
+        "gpu_mean_ms": 1.42407584437862,
+        "gpu_p95_ms": 1.54561996459961,
+        "event_wall_fps": 661.995134221231,
+        "event_wall_mean_ms": 1.51058512110727,
+        "event_wall_p95_ms": 1.65742,
+        "median_pairs": 556101,
+        "plain_per_pass_fps": [
+          678.497407623399,
+          682.535498931087,
+          679.927367758833,
+          683.900000094658,
+          678.536596131731
+        ],
+        "gpu_per_pass_fps": [
+          703.524197097729,
+          701.558650642144,
+          702.719500132754,
+          700.247366195065,
+          703.009075420435
+        ],
+        "event_wall_per_pass_fps": [
+          663.253550127739,
+          661.227517406414,
+          662.117074670539,
+          660.017315748402,
+          663.372300143602
+        ]
+      }
+    },
+    "sear_steak_moving_runtime104_module": {
+      "order": [
+        "104",
+        "100"
+      ],
+      "runtime_dll_sha256": "165c56bb61662d533b9ef23efd412b2a083e3862c7ed598c380f6c0f3ba5c266",
+      "exe_sha256": "42f8a075aaabef0a9474f3103d3e88468cc01d0598637c80d71bc2f009096fdc",
+      "app_local": true,
+      "runtime_file_version": "10.0.3690.0"
+    }
+  },
+  "protocol": "Official same Sear/Coffee checkpoints, 1352x1014, 300 per quality fixed/moving, 5x289 measured per timer; old runtime pipe reference + new native C++ consumer (no concurrent timing). Fixed original GT PSNR, moving RGB comparison only. Same-video data and shader unaffected. Runtime-only same old executable hash (hardlink in isolated sandbox), imported symbols available, actual module path/version confirmed, paired condition order alternated. No driver/system pip changes, no reboot.",
+  "runtime_only_quality_note": "Same new 10.4-recompiled comparator as common reference, with old 10.0-compiled producer using the new runtime; relative quality aggregate matches similarly to old-runtime producer trials. The historical field suffix vs_hip10 denotes the older compiled reference, not runtime version in these trials. No direct old-runtime/new-runtime bit identity claim.",
+  "training_note": "Private 6-step actual RDNA2 refit tested with matched PyTorch2.13.0 + 10.4; quality pass, packet32 backward gain but full-step speed gate failed; no full refit/default change. Details private, not included."
+}
