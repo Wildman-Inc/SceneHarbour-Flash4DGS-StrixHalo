@@ -136,6 +136,10 @@ $stage27=@(
  @('sort_isacompactradix4','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_BITS=4 -DCOMPACT_STREAM'),
  @('sort_isadepthonly','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DDEPTH_ONLY'),
  @('sort_isacompactdepthonly','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DDEPTH_ONLY -DCOMPACT_STREAM'),
+ @('sort_isacompactfused','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DCOMPACT_STREAM -DFUSED_COMPACT_LOAD'),
+ @('sort_isacompactfuseddepth','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DDEPTH_ONLY -DCOMPACT_STREAM -DFUSED_COMPACT_LOAD'),
+ @('sort_isacompactfusedshard','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DCOMPACT_STREAM -DFUSED_COMPACT_LOAD -DFUSED_SHARD_LOAD'),
+ @('sort_isacompactfusedkey','sort_packed_key.comp',''),
  @('sort_isaradixdepth8','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_DEPTH_ONLY -DRADIX_BITS=8'),
  @('sort_isaradixdepth4','sort_isa.comp','-DSOA_KEYS -DQUAD_DPP -DRADIX_LOCAL -DRADIX_DEPTH_ONLY -DRADIX_BITS=4'),
  @('sort_isaadaptive','sort_isa.comp','-DADAPTIVE_LARGE -DSOA_KEYS -DQUAD_DPP'),
@@ -144,7 +148,9 @@ $stage27=@(
  @('compact_scatter','compact_scatter.comp',''),
  @('adaptive_classify','adaptive_classify.comp',''),
  @('adaptive_small','adaptive_small.comp',''),
- @('compose_packedcompact','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCOMPACT_STREAM')
+ @('compose_packedcompact','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCOMPACT_STREAM'),
+ @('compose_packedcompactdone','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DCOMPACT_STREAM -DGROUP_DONE'),
+ @('compose_packedpipebranch32done','compose_packed.comp','-DPIPE4 -DBRANCHLESS -DROW_BATCH=32 -DGROUP_DONE')
 )
 foreach($s in $stage27){
  $dst=Join-Path $out ($s[0]+'32.spv');$a=@('-V','--target-env','vulkan1.3','-Os','-DSHARDS=32','-DTILE_CAP=2048');if($s[2]){$a+=($s[2]-split ' ')}

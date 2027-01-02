@@ -1,0 +1,125 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_KHR_shader_subgroup_shuffle : require
+#extension GL_KHR_shader_subgroup_quad : require
+#include "common_body.glsl"
+// Independently expressed compact-key sorter: coarse depth + tile-local ordinal,
+// then bounded exact FP32 depth/full slot repair. Heavy ties use exact fallback.
+// No global unsorted-pair stream; original shard membership remains immutable.
+layout(local_size_x=256) in;
+layout(std430,binding=9) readonly buffer Meta {uint meta[];};
+layout(std430,binding=10) buffer Pairs {uvec2 pairs[];};
+layout(std430,binding=12) readonly buffer Cache {float cache[];};
+shared uint ends[SHARDS+1],depths[CAP],ids[CAP],keys[CAP],needExact;
+const uint WG=256,TIE_LIMIT=16;
+uint otherKey(uint v,uint stride){
+ if(stride==1u)return subgroupQuadSwapHorizontal(v);
+ if(stride==2u)return subgroupQuadSwapVertical(v);
+ return subgroupShuffleXor(v,stride);
+}
+uint exchangeKey(uint v,uint k,uint size,uint stride){
+ uint other=otherKey(v,stride);bool low=((k&stride)==0)==((k&size)==0);
+ return low?min(v,other):max(v,other);
+}
+bool less(uvec2 a,uvec2 b){return a.x<b.x||(a.x==b.x&&a.y<b.y);}
+uvec2 exchangeExact(uvec2 v,uint k,uint size,uint stride){
+ uvec2 other=uvec2(otherKey(v.x,stride),otherKey(v.y,stride));
+ bool low=((k&stride)==0)==((k&size)==0);
+ return (less(other,v)==low)?other:v;
+}
+void sortPacked(uint m,uint tid){
+ for(uint k=tid;k<m;k+=WG){
+  uint v=keys[k];
+  for(uint size=2u;size<=32u;size*=2u)
+   for(uint stride=size/2;stride>0u;stride/=2u)v=exchangeKey(v,k,size,stride);
+  keys[k]=v;
+ }
+ barrier();
+ for(uint size=64u;size<=m;size*=2u){
+  for(uint stride=size/2;stride>=32u;stride/=2u){
+   for(uint k=tid;k<m/2;k+=WG){uint p=(k/stride)*(2*stride)+(k%stride),q=p+stride;
+    uint a=keys[p],b=keys[q];bool low=(p&size)==0u;
+    keys[p]=low?min(a,b):max(a,b);keys[q]=low?max(a,b):min(a,b);
+   }
+   barrier();
+  }
+  for(uint k=tid;k<m;k+=WG){
+   uint v=keys[k];v=exchangeKey(v,k,size,16);v=exchangeKey(v,k,size,8);
+   v=exchangeKey(v,k,size,4);v=exchangeKey(v,k,size,2);v=exchangeKey(v,k,size,1);keys[k]=v;
+  }
+  barrier();
+ }
+}
+void sortExact(uint m,uint tid){
+ for(uint k=tid;k<m;k+=WG){
+  uvec2 v=uvec2(depths[k],ids[k]);
+  for(uint size=2u;size<=32u;size*=2u)
+   for(uint stride=size/2;stride>0u;stride/=2u)v=exchangeExact(v,k,size,stride);
+  depths[k]=v.x;ids[k]=v.y;
+ }
+ barrier();
+ for(uint size=64u;size<=m;size*=2u){
+  for(uint stride=size/2;stride>=32u;stride/=2u){
+   for(uint k=tid;k<m/2;k+=WG){
+    uint p=(k/stride)*(2*stride)+(k%stride),q=p+stride;
+    uvec2 a=uvec2(depths[p],ids[p]),b=uvec2(depths[q],ids[q]);bool low=(p&size)==0u;
+    if(less(b,a)==low){depths[p]=b.x;ids[p]=b.y;depths[q]=a.x;ids[q]=a.y;}
+   }
+   barrier();
+  }
+  for(uint k=tid;k<m;k+=WG){
+   uvec2 v=uvec2(depths[k],ids[k]);v=exchangeExact(v,k,size,16);v=exchangeExact(v,k,size,8);
+   v=exchangeExact(v,k,size,4);v=exchangeExact(v,k,size,2);v=exchangeExact(v,k,size,1);
+   depths[k]=v.x;ids[k]=v.y;
+  }
+  barrier();
+ }
+}
+void main(){
+ uint tile=gl_WorkGroupID.x,tid=gl_LocalInvocationIndex,nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8;
+ if(meta[2*nt+2*ng]>2097152u)return;
+ uint n=meta[2*tile],off=meta[2*nt+ng+tile/8]+meta[2*tile+1];
+ if(n>CAP){if(tid==0u)atomicAdd(N[nt*SHARDS],1u);return;}
+ if(n==0u){if(tid==0u)N[tile*SHARDS]=0;return;}
+ uint count=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0u,pref=subgroupInclusiveAdd(count);
+ if(tid<SHARDS)ends[tid+1]=pref;
+ if(tid==0u){ends[0]=0u;needExact=0u;}
+ barrier();
+ if(ends[SHARDS]!=n){if(tid==0u)atomicAdd(N[nt*SHARDS],1u);return;}
+ uint m=max(32u,n<=1u?1u:1u<<uint(findMSB(n-1u)+1)),mask=m-1u;
+ for(uint k=tid;k<m;k+=WG){
+  uvec2 value=uvec2(0xffffffffu);
+  if(k<n){
+   uint lo=0u,hi=SHARDS;
+   while(lo+1u<hi){uint mid=(lo+hi)/2u;if(ends[mid]<=k)lo=mid;else hi=mid;}
+   uint id=L[tile*CAP+lo*(CAP/SHARDS)+k-ends[lo]];
+   value=uvec2(floatBitsToUint(cache[4*(G.length()/18)+id]),id);
+  }
+  depths[k]=value.x;ids[k]=value.y;
+  // A genuine depth is a positive finite FP32; its top bits cannot equal a sentinel.
+  keys[k]=k<n?(value.x&~mask)|k:0xffffffffu;
+ }
+ barrier();sortPacked(m,tid);
+ // Any run longer than TIE_LIMIT has its endpoints separated by TIE_LIMIT.
+ // Uniform fallback is selected before any output writes or payload mutation.
+ for(uint k=tid;k+TIE_LIMIT<n;k+=WG)
+  if((keys[k]&~mask)==(keys[k+TIE_LIMIT]&~mask))atomicOr(needExact,1u);
+ barrier();
+ if(needExact!=0u){
+  sortExact(m,tid);
+  for(uint k=tid;k<n;k+=WG)pairs[off+k]=uvec2(depths[k],ids[k]);
+ }else{
+  for(uint k=tid;k<n;k+=WG){
+   uint local=keys[k]&mask,bucket=keys[k]&~mask,first=k,rank=0u;
+   uvec2 value=uvec2(depths[local],ids[local]);
+   while(first>0u&&(keys[first-1u]&~mask)==bucket)--first;
+   for(uint j=first;j<n&&(keys[j]&~mask)==bucket;j++){
+    uint peer=keys[j]&mask;uvec2 pv=uvec2(depths[peer],ids[peer]);rank+=uint(less(pv,value)||(all(equal(pv,value))&&peer<local));
+   }
+   pairs[off+first+rank]=value;
+  }
+ }
+ if(tid==0u)N[tile*SHARDS]=n;
+}

@@ -1,8 +1,12 @@
 #version 450
 #extension GL_GOOGLE_include_directive : require
 #extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
-#ifdef SKIP_ZERO
+#if defined(SKIP_ZERO) || defined(GROUP_DONE)
 #extension GL_KHR_shader_subgroup_vote : require
+#endif
+#ifdef GROUP_DONE
+#extension GL_KHR_shader_subgroup_basic : require
+shared uint liveWaves[4];
 #endif
 #ifdef LOCAL_CULL
 #extension GL_KHR_shader_subgroup_ballot : require
@@ -211,7 +215,16 @@ void main(){
     blend(a.x,j,T,rgb);if(j+1<cnt)blend(a.y,j+1,T,rgb);
    }
   }
+#ifdef GROUP_DONE
+  // The final existing packet barrier also publishes one live bit per wave.
+  // Every lane participates, including edge pixels and lanes whose T is zero.
+  bool live=subgroupAny(inside&&T!=float16_t(0.));
+  if(subgroupElect())liveWaves[gl_SubgroupID]=uint(live);
+#endif
   barrier();
+#ifdef GROUP_DONE
+  if((liveWaves[0]|liveWaves[1]|liveWaves[2]|liveWaves[3])==0u)break;
+#endif
  }
  if(inside){rgb*=1./128.;uint at=3*(y*pc.w+x);RGB[at]=rgb.r;RGB[at+1]=rgb.g;RGB[at+2]=rgb.b;}
 }

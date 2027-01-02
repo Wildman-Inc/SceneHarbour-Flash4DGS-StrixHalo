@@ -111,6 +111,14 @@ void main(){
  uint nt=pc.tilesX*pc.tilesY,ng=(nt+7)/8;
  if(meta[2*nt+2*ng]>2097152)return;
  uint offset=meta[2*nt+ng+tile/8]+meta[2*tile+1],n=meta[2*tile];
+#ifdef FUSED_COMPACT_LOAD
+ uint c=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0;
+ uint pref=subgroupInclusiveAdd(c);
+ if(tid<SHARDS)ends[tid+1]=pref;
+ if(tid==0)ends[0]=0;
+ barrier();
+ if(ends[SHARDS]!=n){if(tid==0)atomicAdd(N[nt*SHARDS],1u);return;}
+#endif
 #else
  uint c=tid<SHARDS?min(N[tile*SHARDS+tid],CAP/SHARDS):0;
  uint pref=subgroupInclusiveAdd(c);
@@ -121,10 +129,22 @@ void main(){
 #endif
  if(n==0){if(tid==0)N[tile*SHARDS]=0;return;}
  uint m=max(32u,n<=1?1u:1u<<uint(findMSB(n-1)+1));
+ #ifdef FUSED_SHARD_LOAD
+ uint shard=tid%SHARDS,stripe=tid/SHARDS;
+ for(uint j=stripe;j<ends[shard+1]-ends[shard];j+=WG/SHARDS){
+  uint id=L[tile*CAP+shard*(CAP/SHARDS)+j];
+  storeKey(ends[shard]+j,uvec2(floatBitsToUint(cache[4*(G.length()/18)+id]),id));
+ }
+ for(uint k=n+tid;k<m;k+=WG)storeKey(k,uvec2(0xffffffffu));
+ barrier();
+ #endif
  for(uint k=tid;k<m;k+=WG){
+#ifdef FUSED_SHARD_LOAD
+  uvec2 v=loadKey(k);
+#else
   uvec2 v=uvec2(0xffffffffu);
   if(k<n){
-#ifdef COMPACT_STREAM
+#if defined(COMPACT_STREAM) && !defined(FUSED_COMPACT_LOAD)
    v=pairs[offset+k];
 #else
    uint lo=0,hi=SHARDS;
@@ -133,6 +153,7 @@ void main(){
    v=uvec2(floatBitsToUint(cache[4*(G.length()/18)+id]),id);
 #endif
   }
+#endif
 #ifdef RADIX_LOCAL
   if(n>32&&n<=256){storeKey(k,v);continue;}
 #endif
