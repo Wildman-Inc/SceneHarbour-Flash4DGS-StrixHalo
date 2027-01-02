@@ -1,4 +1,4 @@
-# Stage32 RX6900XT native comparator (TDR; validation blocked)
+# Stage32 RX6900XT native comparator (post-reboot measured; quality caveats)
 
 The existing Stage29/30 Vulkan renderer defaults to the Radeon 8060S. This branch adds explicit AMD RX 6900 XT selection and a gfx1030 native C++/HIP comparator with WMMA disabled. It must never silently select a different graphics adapter. A new explicit low-memory `-GeometryCache 0` mode leaves the original projection path intact; `-GeometryCache 4` continues to require all 128 temporal-bin geometry entries resident and every frame hit. Discrete VRAM / host-visible BAR behavior is checked at runtime, not assumed from Strix Halo.
 
@@ -46,3 +46,34 @@ $data=<official-Sear-directory>
 ```
 
 Static post-TDR trace changes built successfully (SHA256 `42F8A075AAABEF0A9474F3103D3E88468CC01D0598637C80D71BC2F009096FDC`), do not alter device arithmetic, sorting or compositing; no GPU execution occurred after the timeout.
+
+## Post-reboot qualification and benchmark (2027-01-02 JST)
+
+The user performed a normal reboot (Windows boot14:54:33), explicitly authorized the retry. Same driver/ROCm SDK; no updates. OS available physical ~99.5 GiB before testing, PnP healthy, idle GPU. Diagnostic `--probe-device` returned gfx1030, HIP71526333, 17,163,091,968 graphics bytes. True `--single-frame` passed (25.997ms first draw, 1.400s normalization + render setup + first draw). Vulkan low-memory one-frame gate passed (34.7097dB frame0, no overflow). All post-reboot WER checks through final learning pilot found **zero new GPU WER events**, PnP remained OK. The previously failed pre-reboot run remains recorded; this is a new measured session, not a claimed permanent driver fix.
+
+Official original Sear Steak and Coffee Martini, exactly matching checkpoint/camera/normalized SHA hashes, 1352x1014, 300 fixed and moving quality frames per tested mode. Five passes ×289 retained per timer, 1s warmup, first11 discarded. Current RX HIP10.0 same-native C++ reference; no Python/Torch in rendering. Fixed PSNR against ground truth; moving RGB compared against same-camera HIP, not independent ground-truth PSNR. GPU timestamp intervals and plain synchronized CPU wall reported separately. No display/asset preparation/GT/readback included in timed render passes. Cold includes model normalization/hash, renderer setup (uploads, temporal binning, pipeline creation, optional cache), and first sync draw, not a time-to-display benchmark. See complete JSON quality, cache telemetry, phase timings and pass distributions.
+
+| Scene / mode | Fixed GPU FPS | Fixed sync FPS | Moving GPU FPS | Moving sync FPS | Fixed PSNR dB |
+|---|---:|---:|---:|---:|---:|
+| Sear, fresh HIP10.0 mode4 | 889.086 | 760.291 | 556.998* | 690.068* | 34.12986287 |
+| Sear, Stage25 low-memory | 2689.688 | 2101.678 | 2702.082 | 2136.576 | 34.12314153 |
+| Sear, Stage29 geometry4 | 2728.598 | 2157.138 | 2736.138 | 2164.350 | 34.12314153 |
+| Sear, Stage30 direct compactfused geometry4 | 2787.085 | 2159.060 | 2802.331 | 2223.318 | 34.12314153 |
+| Sear, Stage30 compactfusedkey repair geometry4 | 2458.376 | 1978.425 | 2524.105 | 1869.498 | 34.12314153 |
+| Coffee, fresh HIP10.0 mode4 | 836.690 | 697.002 | 648.013 | 627.976 | 28.75882572 |
+| Coffee, Stage29 geometry4 | 2120.233 | 1732.959 | — rejected | — | 28.75682217 |
+| Coffee, Stage30 direct compactfused geometry4 | 2186.167 | 1807.702 | — rejected | — | 28.75682217 |
+
+\*Sear HIP moving event passes 711.34/711.28/711.72/425.69/414.79 FPS; all are preserved, but this unusually variable event aggregate is not used as a speedup denominator. Plain sync occurred in separate passes, explaining why the aggregate GPU event FPS is lower; immediate post-test GPU idle and WER0 do not establish the cause. Fresh fixed HIP stable (887.61–891.03 GPU). Stage29 fixed is **3.069x GPU and 2.837x synchronized** vs fresh HIP; historical stage19 fixed 857.81/696.21 is not mixed into that ratio.
+
+### Sear quality, memory and selection
+
+All Stage25, Stage29, Stage30 direct and packed-key repair passes have the same fixed PSNR and both 300-frame gates passed; HIP PSNR delta −0.00672134dB (<0.01), mean RMSE fixed0.000235097/moving0.000235201, maximum RGB component fixed0.0341874/moving0.0335042 (<0.1), zero overflow. Each compact variant validated 256,351,377 exact full-depth/ID keys across both paths. `--project big32unrollcached --sort depth256wg --compose packedpipebranch32 --geometry-cache 0` is the low-memory default (no geometry cache); geometry-cache4 duplicates 128 bin-local immutable geometry buffers in 32 allocations, 1,316,740,536 bytes, each at most42,948,936 bytes, 300/300 quality cache hits. Time-to-first-frame fixed Stage25 .832s vs Stage29 2.152s, optional cache setup1.457s. High-memory fixed GPU/sync gain vs low memory only +1.45%/+2.64%; it trades longer initialization and +1.317GB resident VRAM for modest sustained benefit on the RX6900XT. Stage30 direct fixed GPU/sync +2.14%/+0.09%, moving +2.42%/+2.72% vs Stage29; fails existing >3% adoption gate, experimental only, not a new default. It achieves the fastest measured quality-passing fixed GPU interval (2787.085) and moving GPU interval (2802.331); distinguish from accepted configurations. Packed-key repair slower (fixed sort .12110ms vs baseline .07456ms). Stage29 fixed project/sort/compose .09796/.07456/.19396ms; direct fused .09744/.06833/.19303ms. Zen2 CPU feature detection SSE2/AVX2/FMA true, AVX512 false, selected AVX2; GPU/sync gap includes CPU/driver dispatch and synchronization, not proof of CPU bottleneck alone.
+
+### Coffee moving quality rejection (unchanged gate)
+
+Fixed Stage29/Stage30 direct pass 300 frames; fixed PSNR delta −0.00200355dB, mean RMSE0.000287219, max component0.05197996, no overflow, 128 geometry bins resident with 300/300 quality hits, +1,956,954,384 bytes. Fixed direct faster but moving quality gate rejects both Stage29/direct despite low mean RMSE0.000285986 and max frame RMSE0.000351450: a rare maximum RGB component difference0.22500461 > unchanged0.1 threshold. Direct exact compact order gate passed relative to its input, but does not establish exact matching HIP projection/depth order. Two conservative FP32 no-cache routes also fail: Stage25 optimized projection/depth sort + FP32 compose mean RMSE1.84943e-5, max frame0.000195363, max component0.22500581; non-FMA legacy projection/wave sort + FP32 compose mean RMSE1.49893e-5, max frame0.000195039, max component0.22501725. This establishes the outlier is not solely FP16 composition, FMA or geometry cache; exact cause still unisolated. No failed moving Vulkan throughput run or adoption claim. **HIP fallback for arbitrary moving Coffee camera** at measured 648.013 GPU / 627.976 plain sync FPS. Fixed-only Vulkan values may be reported with explicit limitation. No protected assets, raw frames or camera files distributed.
+
+Private RDNA2 Stage31 learning 6-step ABBA completed its gradient/image quality gate but failed the prescribed backward speed gate (packet32 slower than wave atomics), so no full refit or new model adoption. Details live in the private training branch, not here.
+
+`stage32_rdna2_reboot_summary.json` includes all result evidence and rejected quality gates. This follows the user's explicit restart; no additional restart, driver change, or other-process termination was performed. GPU released after successful checks.
