@@ -16,8 +16,11 @@ inline int stage19_wmma_render(const int*,const float*,const float*,const int*,c
 using namespace cps19;
 using Clock=std::chrono::steady_clock;
 constexpr int W19=1352,H19=1014,BINS19=128;constexpr size_t pixels19=3ull*W19*H19;
-static void hc(hipError_t e){if(e!=hipSuccess)throw std::runtime_error(std::string("HIP: ")+hipGetErrorString(e));}
-static void rc(int e){if(e)throw std::runtime_error("render status "+std::to_string(e));}
+// Stage32 diagnostics: preserve exactly one evaluation of each API; no extra GPU operations.
+static void hc_checked(hipError_t e,const char* expr,int line){if(e!=hipSuccess)throw std::runtime_error(std::string("HIP code ")+std::to_string(int(e))+" "+hipGetErrorString(e)+" at "+expr+" (line "+std::to_string(line)+")");}
+static void rc_checked(int e,const char* expr,int line){if(e)throw std::runtime_error("render status "+std::to_string(e)+" at "+expr+" (line "+std::to_string(line)+")");}
+#define hc(expr) hc_checked((expr),#expr,__LINE__)
+#define rc(expr) rc_checked((expr),#expr,__LINE__)
 static double ms(Clock::time_point a,Clock::time_point b){return std::chrono::duration<double,std::milli>(b-a).count();}
 template<class T> struct Dev {
  T* p=nullptr;size_t n=0;Dev()=default;explicit Dev(size_t k){resize(k);}Dev(const Dev&)=delete;Dev& operator=(const Dev&)=delete;

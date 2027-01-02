@@ -1,0 +1,65 @@
+{
+  "status": "aborted_after_gpu_timeout_no_new_performance_or_quality_results",
+  "date_jst": "2027-01-02",
+  "gpu": "AMD Radeon RX 6900 XT (gfx1030, 16GB)",
+  "cpu": "Ryzen Threadripper 3990X, 64 cores/128 threads",
+  "driver": "32.0.21045.35002",
+  "rocm_sdk": "10.0.0",
+  "hip_runtime_file_version": "10.0.3581.0",
+  "hip_runtime_hash_sha256": "546FB3D6E2D2194A9526FB94EC2FD3AA5B92A48A7595F04EFECE80162047EF69",
+  "tested_hip_exe_hash_sha256": "A6C7058314EC809288AC43156D0226763C37675AE397B6B9B8F5BB91C884E74B",
+  "tested_hip_device_bundle_arch": "gfx1030",
+  "tested_hip_device_bundle_bytes": 999656,
+  "vulkan_exe_hash_sha256": "6F8D8590938556159CA60E25A9B060E176C8264C28340CF147D52BA05965B57D",
+  "vulkan_sdk": "1.4.370.0",
+  "spirv_validated": 265,
+  "ctest_budget_policy_pass": true,
+  "hip_smoke": {
+    "frames_option": 1,
+    "passes_option": 1,
+    "warmup_loops_included": true,
+    "exit_code": 1,
+    "error": "HIP: unspecified launch failure",
+    "actual_failing_api": null,
+    "new_report_produced": false
+  },
+  "observed_wer": {
+    "event_id": 1001,
+    "live_kernel_event": "0x141",
+    "graphics_driver": "amdkmdag.sys",
+    "times_jst": [
+      "14:44:17",
+      "14:44:45"
+    ],
+    "certainty": "graphics engine timeout occurred; precise failing API or root cause not established"
+  },
+  "post_event": {
+    "pnp_ok": true,
+    "config_manager_error_code": 0,
+    "os_available_physical_kib": 81188072,
+    "dedicated_gpu_usage_bytes": 7450066944
+  },
+  "vulkan_executed": false,
+  "training_executed": false,
+  "automatic_restart_or_driver_changes": false,
+  "prior_rx_stage19_official_sear": {
+    "gpu_fps": 857.81,
+    "plain_sync_fps": 696.21,
+    "psnr_db": 34.1298628722,
+    "historical_only": true
+  },
+  "prior_rx_stage18_independent_sear": {
+    "gpu_fps": 953.19,
+    "plain_sync_fps": 710.11,
+    "psnr_db": 34.027901,
+    "different_camera_protocol": true,
+    "historical_only": true
+  },
+  "post_tdr_diagnostic_build": {
+    "static_build_pass": true,
+    "exe_sha256": "42F8A075AAABEF0A9474F3103D3E88468CC01D0598637C80D71BC2F009096FDC",
+    "phase_and_api_error_context": true,
+    "probe_and_single_frame_modes": true,
+    "gpu_executed": false
+  }
+}
