@@ -1,0 +1,4298 @@
+{
+  "status": "all full quality gates passed; no candidate meets prior >3% fixed GPU and sync adoption threshold",
+  "device": "AMD Radeon 8060S gfx1151; Ryzen AI Max+395, Windows 64GB dedicated UMA",
+  "driver": "26.12.1 (32.0.32031.5009)",
+  "sdk": "1.4.370.0",
+  "reference": "ROCm10.4 7.19.26504",
+  "protocol": "1352x1014 original official CPS; 300 fixed+300 moving quality each mode; 5x289 measured; plain synchronized/event GPU separate; pilots 10f quality/100f timing 1 pass",
+  "initial_hip_gpu_span_fps": {
+    "sear_steak": 352.209,
+    "coffee_martini": 305.7588656588556
+  },
+  "initial_baseline_caveat": "historical ROCm10.2 interval includes count-readback host stalls; later two-pass mismatch corrected, not directly same timing scope",
+  "previous_stage29": {
+    "sear_steak": {
+      "fixed_gpu": 945.014492,
+      "fixed_sync": 826.362768,
+      "moving_gpu": 948.051203,
+      "moving_sync": 829.094575
+    }
+  },
+  "cpu": {
+    "packed_cases": 1404,
+    "packed_pairs": 550476,
+    "heavy_tie_fallbacks": 743,
+    "group_done_cases": 30,
+    "exact": true,
+    "spirv_validated_variants": 6
+  },
+  "input_guard": "Coffee pinned SHA previously verified from HF; camera, GT, normalized G/C/O and CPU scalar time indices frozen; early Sear-only guard and then temporal fixture exception failed closed; no quality/measurement obtained from those attempts",
+  "scenes": {
+    "sear_steak": {
+      "base_fixed_gate": {
+        "mean_limit": 0.0015,
+        "passed": true,
+        "psnr_delta_limit_dB": 0.01,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003
+      },
+      "base_fixed_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": false,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115224408064,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46705459200,
+          "os_available_commit": 42675666944,
+          "allowed_incremental_bytes": 23352729600
+        }
+      },
+      "base_fixed_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1781.1513,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 645,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          267260,
+          623729,
+          453232,
+          271973,
+          15506,
+          300
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 960.0371,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46711754752,
+          "os_available_commit": 44957679616,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23355877376
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "mean_psnr_db": 34.1231457391111,
+          "mean_rgb8_psnr_db": 34.108545704282,
+          "mean_pixel_rmse_vs_hip": 0.000235025026061191,
+          "max_frame_rmse_vs_hip": 0.000239577642616888,
+          "max_rgb_delta_vs_hip": 0.034193754196167,
+          "hip_mean_psnr_db": 34.129862550839,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "e215a81ea17aaa2b34794ad6718a2fadf3d013a8d4bcc79de9f4768356201ce1",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 188.2007,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_fixed_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1734.1275,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 946.2134,
+          "hits": 11368,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46874271744,
+          "os_available_commit": 45414252544,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23437135872
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 835.159944688716,
+          "event_wall_fps": 850.426814210521,
+          "gpu_fps": 946.029668642666,
+          "gpu_p95_ms": 1.07184,
+          "project_ms": 0.264858851211073,
+          "sort_ms": 0.260486809688581,
+          "compose_ms": 0.531703640138408,
+          "cpu_update_ms": 0.000319515570934251,
+          "cpu_submit_ms": 0.0555658131487889,
+          "cpu_fence_wait_ms": 1.11999480968858,
+          "cpu_query_read_ms": 0.00711307958477511,
+          "plain_pass_fps": [
+            855.846691501027,
+            844.790129577359,
+            846.503194890518,
+            816.081032046005,
+            814.319856950206
+          ],
+          "gpu_pass_fps": [
+            945.570105483743,
+            946.218263544771,
+            945.467897995203,
+            946.205252021933,
+            946.687909164083
+          ],
+          "event_pass_fps": [
+            842.354395107933,
+            857.166669682075,
+            851.23880282246,
+            848.252101698677,
+            853.26826842934
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.397,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_moving_gate": {
+        "mean_limit": 0.0015,
+        "passed": true,
+        "psnr_delta_limit_dB": 0.01,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003
+      },
+      "base_moving_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": true,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115224408064,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46830026752,
+          "os_available_commit": 42848964608,
+          "allowed_incremental_bytes": 23415013376
+        }
+      },
+      "base_moving_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1645.1001,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 649,
+        "max_large_count": 1217,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          264887,
+          621928,
+          468520,
+          262013,
+          14272,
+          380
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 843.4313,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46756388864,
+          "os_available_commit": 45029654528,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23378194432
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "mean_pixel_rmse_vs_hip": 0.000235075720903702,
+          "max_frame_rmse_vs_hip": 0.000251986215762445,
+          "max_rgb_delta_vs_hip": 0.0630603134632111,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "36823c0559a1242ce0314717c7cf5624b0126303f5e5164bf0f815ec81810816",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.5383,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_moving_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1811.0056,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 1217,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 986.3066,
+          "hits": 11497,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46741561344,
+          "os_available_commit": 45291905024,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23370780672
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 855.093034713936,
+          "event_wall_fps": 850.407795549961,
+          "gpu_fps": 948.57066483841,
+          "gpu_p95_ms": 1.07508,
+          "project_ms": 0.265032553633217,
+          "sort_ms": 0.260047806228374,
+          "compose_ms": 0.529137356401385,
+          "cpu_update_ms": 0.000590449826989611,
+          "cpu_submit_ms": 0.059728858131488,
+          "cpu_fence_wait_ms": 1.11558712802768,
+          "cpu_query_read_ms": 0.00716657439446368,
+          "plain_pass_fps": [
+            861.79672988398,
+            855.507961552465,
+            856.799459712341,
+            853.220908931215,
+            848.25508938378
+          ],
+          "gpu_pass_fps": [
+            947.53551586063,
+            948.922864194624,
+            948.846970354606,
+            948.727608551181,
+            948.82179970943
+          ],
+          "event_pass_fps": [
+            854.148902684658,
+            851.086888019936,
+            846.524022975072,
+            848.293682208053,
+            852.02857980987
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 197.357,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2180.9451,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 826.9459,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46159462400,
+          "os_available_commit": 44188889088,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23079731200
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 198.1129,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2085.3188,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1297.779,
+          "hits": 1893,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46173024256,
+          "os_available_commit": 44315418624,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23086512128
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 863.115673016871,
+          "event_wall_fps": 856.545887280486,
+          "gpu_fps": 945.616631292813,
+          "gpu_p95_ms": 1.06932,
+          "project_ms": 0.265563595505618,
+          "sort_ms": 0.260402696629214,
+          "compose_ms": 0.531544719101124,
+          "cpu_update_ms": 0.000262921348314607,
+          "cpu_submit_ms": 0.0534348314606742,
+          "cpu_fence_wait_ms": 1.11378202247191,
+          "cpu_query_read_ms": 0.00707977528089887,
+          "plain_pass_fps": [
+            863.115673016871
+          ],
+          "gpu_pass_fps": [
+            945.616631292813
+          ],
+          "event_pass_fps": [
+            856.545887280486
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.4144,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactdone_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedkey",
+        "compose": "packedcompactdone",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1655.6372,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 779.812,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46661267456,
+          "os_available_commit": 45031669760,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23330633728
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 4265991,
+          "compact_pair_peak": 437808,
+          "compact_pair_total": 4265991,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 183.9655,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactdone_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedkey",
+        "compose": "packedcompactdone",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1622.1223,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 784.9703,
+          "hits": 1754,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46650228736,
+          "os_available_commit": 44994584576,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23325114368
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 794.123840489965,
+          "event_wall_fps": 785.870576829003,
+          "gpu_fps": 863.088888457883,
+          "gpu_p95_ms": 1.16868,
+          "project_ms": 0.258860224719101,
+          "sort_ms": 0.359369438202247,
+          "compose_ms": 0.540399550561798,
+          "cpu_update_ms": 0.00021123595505618,
+          "cpu_submit_ms": 0.0484752808988764,
+          "cpu_fence_wait_ms": 1.22378764044944,
+          "cpu_query_read_ms": 0.0123202247191011,
+          "plain_pass_fps": [
+            794.123840489965
+          ],
+          "gpu_pass_fps": [
+            863.088888457883
+          ],
+          "event_pass_fps": [
+            785.870576829003
+          ],
+          "compact_count_ms": 0.00462786516853933,
+          "compact_prefix_ms": 0.00216988764044944,
+          "compact_scatter_ms": 3.77528089887641e-05,
+          "compact_sort_ms": 0.35253393258427
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 189.0359,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_fixed_gate": {
+        "mean_limit": 0.0015,
+        "passed": true,
+        "psnr_delta_limit_dB": 0.01,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003
+      },
+      "compactfused_fixed_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": false,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115224408064,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46751543296,
+          "os_available_commit": 42754224128,
+          "allowed_incremental_bytes": 23375771648
+        }
+      },
+      "compactfused_fixed_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1656.9873,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 645,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          267260,
+          623729,
+          453232,
+          271973,
+          15506,
+          300
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 845.1461,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46687735808,
+          "os_available_commit": 44946997248,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23343867904
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "compact_checked_frames": 300,
+          "compact_checked_keys": 128474156,
+          "compact_pair_peak": 438003,
+          "compact_pair_total": 128474156,
+          "mean_psnr_db": 34.1231457391111,
+          "mean_rgb8_psnr_db": 34.108545704282,
+          "mean_pixel_rmse_vs_hip": 0.000235025026061191,
+          "max_frame_rmse_vs_hip": 0.000239577642616888,
+          "max_rgb_delta_vs_hip": 0.034193754196167,
+          "hip_mean_psnr_db": 34.129862550839,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "e215a81ea17aaa2b34794ad6718a2fadf3d013a8d4bcc79de9f4768356201ce1",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.8505,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_fixed_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1690.347,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 890.4163,
+          "hits": 11518,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46775173120,
+          "os_available_commit": 45310111744,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23387586560
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 856.956165239179,
+          "event_wall_fps": 857.762447409367,
+          "gpu_fps": 956.688607961268,
+          "gpu_p95_ms": 1.06032,
+          "project_ms": 0.259389287197232,
+          "sort_ms": 0.263304747404844,
+          "compose_ms": 0.52257815916955,
+          "cpu_update_ms": 0.000313771626297573,
+          "cpu_submit_ms": 0.0572802076124567,
+          "cpu_fence_wait_ms": 1.10822996539792,
+          "cpu_query_read_ms": 0.0122941868512111,
+          "plain_pass_fps": [
+            860.523442415349,
+            854.172128393006,
+            852.2883943388,
+            858.500416625202,
+            859.355346706766
+          ],
+          "gpu_pass_fps": [
+            956.563541835058,
+            956.231972214876,
+            956.469073615022,
+            956.974302888922,
+            957.204797709173
+          ],
+          "event_pass_fps": [
+            861.511311434848,
+            850.479770647088,
+            853.779733100775,
+            861.677761140539,
+            861.494875446919
+          ],
+          "compact_count_ms": 0.00464833217993077,
+          "compact_prefix_ms": 0.0022013010380623,
+          "compact_scatter_ms": 3.6955017301037e-05,
+          "compact_sort_ms": 0.25641815916955
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.9788,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_moving_gate": {
+        "mean_limit": 0.0015,
+        "passed": true,
+        "psnr_delta_limit_dB": 0.01,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003
+      },
+      "compactfused_moving_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": true,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115224408064,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46743183360,
+          "os_available_commit": 42755203072,
+          "allowed_incremental_bytes": 23371591680
+        }
+      },
+      "compactfused_moving_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1660.6164,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 649,
+        "max_large_count": 1217,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          264887,
+          621928,
+          468520,
+          262013,
+          14272,
+          380
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 839.1585,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46680887296,
+          "os_available_commit": 44940476416,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23340443648
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "compact_checked_frames": 300,
+          "compact_checked_keys": 127877251,
+          "compact_pair_peak": 436746,
+          "compact_pair_total": 127877251,
+          "mean_pixel_rmse_vs_hip": 0.000235075720903702,
+          "max_frame_rmse_vs_hip": 0.000251986215762445,
+          "max_rgb_delta_vs_hip": 0.0630603134632111,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "36823c0559a1242ce0314717c7cf5624b0126303f5e5164bf0f815ec81810816",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 187.5434,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_moving_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1721.5411,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "9acd00df0279aee8e62cb90e002761f8ec60a039976ecc53432467402ad85af0",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 1217,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 914.0584,
+          "hits": 11518,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46795210752,
+          "os_available_commit": 45334081536,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23397605376
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 861.200931288979,
+          "event_wall_fps": 843.252541180924,
+          "gpu_fps": 957.070519075309,
+          "gpu_p95_ms": 1.06464,
+          "project_ms": 0.260765453287197,
+          "sort_ms": 0.263699764705883,
+          "compose_ms": 0.520389868512111,
+          "cpu_update_ms": 0.000757716262975775,
+          "cpu_submit_ms": 0.0691785467128028,
+          "cpu_fence_wait_ms": 1.11594809688581,
+          "cpu_query_read_ms": 0.0123114878892733,
+          "plain_pass_fps": [
+            869.45821922321,
+            860.805898992619,
+            866.533978026618,
+            860.465538652916,
+            849.027613668345
+          ],
+          "gpu_pass_fps": [
+            958.641995047436,
+            958.543809432203,
+            959.219560378722,
+            957.960452475549,
+            951.035555961565
+          ],
+          "event_pass_fps": [
+            859.032984488658,
+            858.05078769953,
+            853.646073021299,
+            851.071849900374,
+            797.794663664676
+          ],
+          "compact_count_ms": 0.00463546020761245,
+          "compact_prefix_ms": 0.00228600692041523,
+          "compact_scatter_ms": 3.67889273356391e-05,
+          "compact_sort_ms": 0.256741508650519
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 186.1692,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2243.0451,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1238.2418,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46105149440,
+          "os_available_commit": 44218617856,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23052574720
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 4265991,
+          "compact_pair_peak": 437808,
+          "compact_pair_total": 4265991,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 192.9925,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2037.9194,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1244.4137,
+          "hits": 1883,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46100873216,
+          "os_available_commit": 44200230912,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23050436608
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 871.790049447148,
+          "event_wall_fps": 843.967481648448,
+          "gpu_fps": 963.048791730852,
+          "gpu_p95_ms": 1.0486,
+          "project_ms": 0.261135280898876,
+          "sort_ms": 0.263540224719101,
+          "compose_ms": 0.513693483146067,
+          "cpu_update_ms": 0.000547191011235955,
+          "cpu_submit_ms": 0.0671528089887641,
+          "cpu_fence_wait_ms": 1.1171797752809,
+          "cpu_query_read_ms": 0.0111078651685393,
+          "plain_pass_fps": [
+            871.790049447148
+          ],
+          "gpu_pass_fps": [
+            963.048791730852
+          ],
+          "event_pass_fps": [
+            843.967481648448
+          ],
+          "compact_count_ms": 0.00457797752808989,
+          "compact_prefix_ms": 0.00216044943820225,
+          "compact_scatter_ms": 3.59550561797753e-05,
+          "compact_sort_ms": 0.256765842696629
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 185.0973,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfuseddepth_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfuseddepth",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2209.9969,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1318.6516,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46091501568,
+          "os_available_commit": 44213866496,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23045750784
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 4265991,
+          "compact_pair_peak": 437808,
+          "compact_pair_total": 4265991,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 185.6326,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfuseddepth_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfuseddepth",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2180.2671,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1385.355,
+          "hits": 1908,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46106492928,
+          "os_available_commit": 44348022784,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23053246464
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 817.812507753138,
+          "event_wall_fps": 859.601898078259,
+          "gpu_fps": 955.555708253596,
+          "gpu_p95_ms": 1.06116,
+          "project_ms": 0.260471460674157,
+          "sort_ms": 0.263061123595506,
+          "compose_ms": 0.522978876404495,
+          "cpu_update_ms": 0.000279775280898876,
+          "cpu_submit_ms": 0.0531730337078652,
+          "cpu_fence_wait_ms": 1.10987640449438,
+          "cpu_query_read_ms": 0.0127258426966292,
+          "plain_pass_fps": [
+            817.812507753138
+          ],
+          "gpu_pass_fps": [
+            955.555708253596
+          ],
+          "event_pass_fps": [
+            859.601898078259
+          ],
+          "compact_count_ms": 0.00460404494382022,
+          "compact_prefix_ms": 0.00218067415730337,
+          "compact_scatter_ms": 3.5056179775281e-05,
+          "compact_sort_ms": 0.256241348314607
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 186.3181,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedkey_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedkey",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1776.8787,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 862.1457,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46146486272,
+          "os_available_commit": 44254531584,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23073243136
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 4265991,
+          "compact_pair_peak": 437808,
+          "compact_pair_total": 4265991,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.0407,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedkey_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedkey",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1664.9858,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 868.1269,
+          "hits": 1738,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46129053696,
+          "os_available_commit": 44354236416,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23064526848
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 775.164090915425,
+          "event_wall_fps": 792.719803833023,
+          "gpu_fps": 875.320524673024,
+          "gpu_p95_ms": 1.15324,
+          "project_ms": 0.259767191011236,
+          "sort_ms": 0.359544269662921,
+          "compose_ms": 0.523127191011236,
+          "cpu_update_ms": 0.000251685393258427,
+          "cpu_submit_ms": 0.0562415730337079,
+          "cpu_fence_wait_ms": 1.20498651685393,
+          "cpu_query_read_ms": 0.0123202247191011,
+          "plain_pass_fps": [
+            775.164090915425
+          ],
+          "gpu_pass_fps": [
+            875.320524673024
+          ],
+          "event_pass_fps": [
+            792.719803833023
+          ],
+          "compact_count_ms": 0.00461932584269663,
+          "compact_prefix_ms": 0.00218157303370786,
+          "compact_scatter_ms": 3.68539325842697e-05,
+          "compact_sort_ms": 0.352706516853933
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.9867,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedshard_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedshard",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2250.4179,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 1334.3578,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46133538816,
+          "os_available_commit": 44267409408,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23066769408
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 4265991,
+          "compact_pair_peak": 437808,
+          "compact_pair_total": 4265991,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 184.7729,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedshard_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedshard",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1725.9466,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 932.4948,
+          "hits": 1921,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46135517184,
+          "os_available_commit": 44391325696,
+          "heap_budget": 75924226048,
+          "heap_usage": 234499436,
+          "allowed_bytes": 23067758592
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 862.757567062437,
+          "event_wall_fps": 865.243648722745,
+          "gpu_fps": 961.978294310882,
+          "gpu_p95_ms": 1.05056,
+          "project_ms": 0.259883595505618,
+          "sort_ms": 0.256601797752809,
+          "compose_ms": 0.523039101123596,
+          "cpu_update_ms": 0.000267415730337078,
+          "cpu_submit_ms": 0.0558224719101124,
+          "cpu_fence_wait_ms": 1.09965393258427,
+          "cpu_query_read_ms": 0.0122685393258427,
+          "plain_pass_fps": [
+            862.757567062437
+          ],
+          "gpu_pass_fps": [
+            961.978294310882
+          ],
+          "event_pass_fps": [
+            865.243648722745
+          ],
+          "compact_count_ms": 0.00463101123595506,
+          "compact_prefix_ms": 0.00218022471910112,
+          "compact_scatter_ms": 3.82022471910113e-05,
+          "compact_sort_ms": 0.249752359550562
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 183.7355,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "done_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32done",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1847.1188,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 642,
+        "max_large_count": 1183,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          8979,
+          20746,
+          15195,
+          8980,
+          490,
+          10
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 974.9234,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46172106752,
+          "os_available_commit": 44301090816,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23086053376
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "mean_psnr_db": 34.1361129684126,
+          "mean_rgb8_psnr_db": 34.1216343683906,
+          "sample_rgb_sha256": [
+            "76d3a004e97723caebe6d1632af5ddc8f5e975f83774d9970ff0f06674f43c55",
+            "",
+            "e690ef4da02c9c3c7d1d8f5b9ff65f1987db993034b329d2c515f9e54c2ab923"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 186.389,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "done_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32done",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 1759.1957,
+        "model_sha256": "99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077",
+        "G_sha256": "b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643",
+        "C_sha256": "03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf",
+        "O_sha256": "68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501",
+        "camera_sha256": "8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052",
+        "camera_path_sha256": "98d4e8b6b332baaebba1fe65ef00735d320ea6f1499ae3f20ca4eb7cad6c1367",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 1187,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1316740536,
+          "max_block_bytes": 42948936,
+          "setup_ms": 973.4863,
+          "hits": 1842,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46176198656,
+          "os_available_commit": 44443328512,
+          "heap_budget": 75924226048,
+          "heap_usage": 219476804,
+          "allowed_bytes": 23088099328
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 844.554521213501,
+          "event_wall_fps": 832.089095238674,
+          "gpu_fps": 925.476474803955,
+          "gpu_p95_ms": 1.0902,
+          "project_ms": 0.266130786516854,
+          "sort_ms": 0.260762696629213,
+          "compose_ms": 0.553631011235955,
+          "cpu_update_ms": 0.000469662921348315,
+          "cpu_submit_ms": 0.0565415730337079,
+          "cpu_fence_wait_ms": 1.14478314606742,
+          "cpu_query_read_ms": 0.00712471910112359,
+          "plain_pass_fps": [
+            844.554521213501
+          ],
+          "gpu_pass_fps": [
+            925.476474803955
+          ],
+          "event_pass_fps": [
+            832.089095238674
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 186.3364,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "decision": {
+        "all_gates": true,
+        "fixed_gpu_ratio": 1.0112670243565354,
+        "fixed_sync_ratio": 1.0260982590090415,
+        "moving_gpu_ratio": 1.0089606969221918,
+        "moving_sync_ratio": 1.007142961440548,
+        "accepted": false,
+        "exact_pairs": 256351407
+      }
+    },
+    "coffee_martini": {
+      "base_fixed_gate": {
+        "mean_limit": 0.0015,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003,
+        "psnr_delta_limit_dB": 0.01,
+        "passed": true
+      },
+      "base_fixed_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": false,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115129380864,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46562492416,
+          "os_available_commit": 42531033088,
+          "allowed_incremental_bytes": 23281246208
+        }
+      },
+      "base_fixed_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2714.3121,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 612,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          305625,
+          415232,
+          414323,
+          380624,
+          115561,
+          635
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1451.4782,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46557286400,
+          "os_available_commit": 44654350336,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23278643200
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "mean_psnr_db": 28.7568260533543,
+          "mean_rgb8_psnr_db": 28.7528138752294,
+          "mean_pixel_rmse_vs_hip": 0.000286886496023349,
+          "max_frame_rmse_vs_hip": 0.000298096287779014,
+          "max_rgb_delta_vs_hip": 0.0494886636734009,
+          "hip_mean_psnr_db": 28.7588258052563,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "8b13ff32735c44f289ade87b8d80038d57a9d714d99c900360d3255ea0648485",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 282.6861,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_fixed_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2510.1921,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1312.9395,
+          "hits": 9573,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46703316992,
+          "os_available_commit": 45118406656,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23351658496
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 661.822249932753,
+          "event_wall_fps": 658.705282629467,
+          "gpu_fps": 726.812425235143,
+          "gpu_p95_ms": 1.38652,
+          "project_ms": 0.401563515570934,
+          "sort_ms": 0.28873046366782,
+          "compose_ms": 0.685576830449828,
+          "cpu_update_ms": 0.000383460207612453,
+          "cpu_submit_ms": 0.072413633217993,
+          "cpu_fence_wait_ms": 1.44533252595156,
+          "cpu_query_read_ms": 0.0074644982698962,
+          "plain_pass_fps": [
+            663.873802414158,
+            661.400181896493,
+            659.98928031252,
+            663.497490418315,
+            660.369619615674
+          ],
+          "gpu_pass_fps": [
+            726.698281310789,
+            726.664587416945,
+            727.131024783745,
+            726.870965866139,
+            726.697477298625
+          ],
+          "event_pass_fps": [
+            659.932463105436,
+            657.979515663327,
+            656.541240785705,
+            657.094161365955,
+            662.009691913517
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 271.8836,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_moving_gate": {
+        "mean_limit": 0.0015,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003,
+        "psnr_delta_limit_dB": 0.01,
+        "passed": true
+      },
+      "base_moving_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": true,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115129380864,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46530748416,
+          "os_available_commit": 42449047552,
+          "allowed_incremental_bytes": 23265374208
+        }
+      },
+      "base_moving_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2651.7987,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 696,
+        "max_large_count": 2053,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          311194,
+          410531,
+          413556,
+          391508,
+          104640,
+          571
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1423.7987,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46554869760,
+          "os_available_commit": 44655407104,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23277434880
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "mean_pixel_rmse_vs_hip": 0.000285656337333045,
+          "max_frame_rmse_vs_hip": 0.000311799651794629,
+          "max_rgb_delta_vs_hip": 0.0372802838683128,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "aaab7e67dc9f24ef447d46ffc0f0d380fad7e45569f702d1cc724697a2bd2caa",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 274.7327,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_moving_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2549.7348,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 2053,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1347.0019,
+          "hits": 9650,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46701916160,
+          "os_available_commit": 45117124608,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23350958080
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 664.617742920429,
+          "event_wall_fps": 665.500819763449,
+          "gpu_fps": 732.521063960028,
+          "gpu_p95_ms": 1.38028,
+          "project_ms": 0.399132152249134,
+          "sort_ms": 0.287026463667819,
+          "compose_ms": 0.678989840830451,
+          "cpu_update_ms": 0.000657993079584765,
+          "cpu_submit_ms": 0.0680242214532872,
+          "cpu_fence_wait_ms": 1.43394553633218,
+          "cpu_query_read_ms": 0.00715439446366782,
+          "plain_pass_fps": [
+            665.468516316068,
+            665.345644760219,
+            665.679894117739,
+            663.277448956899,
+            663.326013029651
+          ],
+          "gpu_pass_fps": [
+            732.477292950466,
+            732.67145805068,
+            732.469347298338,
+            732.633790591461,
+            732.353523720246
+          ],
+          "event_pass_fps": [
+            660.466810628625,
+            665.059324902652,
+            667.706039297157,
+            664.067535438573,
+            670.287611368634
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 271.6596,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2573.2564,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 607,
+        "max_large_count": 2002,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          10181,
+          13832,
+          13861,
+          12721,
+          3784,
+          21
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1367.6428,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46710067200,
+          "os_available_commit": 45122699264,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23355033600
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "mean_psnr_db": 28.676267809111,
+          "mean_rgb8_psnr_db": 28.6722277092145,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 270.235,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "base_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "depth256wg",
+        "compose": "packedpipebranch32",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2389.7684,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1202.4472,
+          "hits": 1526,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46716227584,
+          "os_available_commit": 45128318976,
+          "heap_budget": 75924226048,
+          "heap_usage": 309765932,
+          "allowed_bytes": 23358113792
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 635.042954590862,
+          "event_wall_fps": 656.154433687116,
+          "gpu_fps": 726.525393123707,
+          "gpu_p95_ms": 1.38452,
+          "project_ms": 0.401966741573034,
+          "sort_ms": 0.288636404494382,
+          "compose_ms": 0.685811235955056,
+          "cpu_update_ms": 0.000568539325842697,
+          "cpu_submit_ms": 0.0793921348314607,
+          "cpu_fence_wait_ms": 1.44407078651685,
+          "cpu_query_read_ms": 0.00715280898876404,
+          "plain_pass_fps": [
+            635.042954590862
+          ],
+          "gpu_pass_fps": [
+            726.525393123707
+          ],
+          "event_pass_fps": [
+            656.154433687116
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 271.5689,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_fixed_gate": {
+        "mean_limit": 0.0015,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003,
+        "psnr_delta_limit_dB": 0.01,
+        "passed": true
+      },
+      "compactfused_fixed_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": false,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115129380864,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46485012480,
+          "os_available_commit": 42240245760,
+          "allowed_incremental_bytes": 23242506240
+        }
+      },
+      "compactfused_fixed_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2589.9125,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 612,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          305625,
+          415232,
+          414323,
+          380624,
+          115561,
+          635
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1339.6962,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46479695872,
+          "os_available_commit": 44567457792,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23239847936
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "compact_checked_frames": 300,
+          "compact_checked_keys": 170472253,
+          "compact_pair_peak": 572863,
+          "compact_pair_total": 170472253,
+          "mean_psnr_db": 28.7568260533543,
+          "mean_rgb8_psnr_db": 28.7528138752294,
+          "mean_pixel_rmse_vs_hip": 0.000286886496023349,
+          "max_frame_rmse_vs_hip": 0.000298096287779014,
+          "max_rgb_delta_vs_hip": 0.0494886636734009,
+          "hip_mean_psnr_db": 28.7588258052563,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "8b13ff32735c44f289ade87b8d80038d57a9d714d99c900360d3255ea0648485",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 270.699,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_fixed_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2507.87,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1297.0029,
+          "hits": 9595,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46505537536,
+          "os_available_commit": 44861022208,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23252768768
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 661.491650396031,
+          "event_wall_fps": 662.649558170955,
+          "gpu_fps": 729.030671334426,
+          "gpu_p95_ms": 1.38176,
+          "project_ms": 0.403771321799308,
+          "sort_ms": 0.291089384083045,
+          "compose_ms": 0.676823695501731,
+          "cpu_update_ms": 0.000371349480968854,
+          "cpu_submit_ms": 0.0711573702422145,
+          "cpu_fence_wait_ms": 1.43756456747405,
+          "cpu_query_read_ms": 0.0124152941176471,
+          "plain_pass_fps": [
+            665.694000968366,
+            663.411892932207,
+            658.102378869312,
+            663.991859321952,
+            656.357240029161
+          ],
+          "gpu_pass_fps": [
+            728.937833154856,
+            729.024330341962,
+            729.045075065912,
+            728.755270867491,
+            729.391141627871
+          ],
+          "event_pass_fps": [
+            668.276697075954,
+            665.610748531108,
+            656.736388286186,
+            663.032605603429,
+            659.718393839098
+          ],
+          "compact_count_ms": 0.00467825605536331,
+          "compact_prefix_ms": 0.00220528719723186,
+          "compact_scatter_ms": 3.65951557093415e-05,
+          "compact_sort_ms": 0.28416924567474
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 266.4612,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_moving_gate": {
+        "mean_limit": 0.0015,
+        "max_abs_delta_limit": 0.1,
+        "frame_limit": 0.003,
+        "psnr_delta_limit_dB": 0.01,
+        "passed": true
+      },
+      "compactfused_moving_hip": {
+        "renderer": "ROCm10.4 HIP mode4",
+        "runtime": 71926504,
+        "moving": true,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "memory_budget": {
+          "hip_free_before": 115427176448,
+          "hip_total_before": 115585384448,
+          "hip_free_after": 115129380864,
+          "hip_total_after": 115585384448,
+          "os_available_physical": 46377050112,
+          "os_available_commit": 42085224448,
+          "allowed_incremental_bytes": 23188525056
+        }
+      },
+      "compactfused_moving_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2610.2514,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "passes": 0,
+        "max_tile_count": 696,
+        "max_large_count": 2053,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          311194,
+          410531,
+          413556,
+          391508,
+          104640,
+          571
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1356.5622,
+          "hits": 300,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46372052992,
+          "os_available_commit": 44413407232,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23186026496
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 300,
+          "hip_reference_frames": 300,
+          "compact_checked_frames": 300,
+          "compact_checked_keys": 168942528,
+          "compact_pair_peak": 572625,
+          "compact_pair_total": 168942528,
+          "mean_pixel_rmse_vs_hip": 0.000285656337333045,
+          "max_frame_rmse_vs_hip": 0.000311799651794629,
+          "max_rgb_delta_vs_hip": 0.0372802838683128,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "aaab7e67dc9f24ef447d46ffc0f0d380fad7e45569f702d1cc724697a2bd2caa",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 269.8321,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_moving_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": true,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2430.5581,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "a2863f35cc4a89e83ffe41a7fa3054bdd5daf94b5ad7041d89764048a891fef0",
+        "frames": 300,
+        "passes": 5,
+        "max_tile_count": 0,
+        "max_large_count": 2053,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1213.1862,
+          "hits": 9629,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46511296512,
+          "os_available_commit": 44870029312,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23255648256
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 668.940075329596,
+          "event_wall_fps": 651.263055965131,
+          "gpu_fps": 734.393383340251,
+          "gpu_p95_ms": 1.37704,
+          "project_ms": 0.402923294117647,
+          "sort_ms": 0.290325508650519,
+          "compose_ms": 0.668419238754326,
+          "cpu_update_ms": 0.0156279584775086,
+          "cpu_submit_ms": 0.0722066435986159,
+          "cpu_fence_wait_ms": 1.44764325259516,
+          "cpu_query_read_ms": 0.0118213148788927,
+          "plain_pass_fps": [
+            669.512286940456,
+            669.567973428577,
+            671.6149271414,
+            666.75479826976,
+            667.27344681138
+          ],
+          "gpu_pass_fps": [
+            734.359315457181,
+            734.723073467121,
+            733.560329219846,
+            734.348492623939,
+            734.977268094072
+          ],
+          "event_pass_fps": [
+            663.460629006591,
+            668.510738503119,
+            660.682574257063,
+            600.365038562548,
+            668.87882716148
+          ],
+          "compact_count_ms": 0.00470759861591693,
+          "compact_prefix_ms": 0.00219908650519033,
+          "compact_scatter_ms": 3.66505190311408e-05,
+          "compact_sort_ms": 0.28338217301038
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 270.3406,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2423.1432,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 607,
+        "max_large_count": 2002,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          10181,
+          13832,
+          13861,
+          12721,
+          3784,
+          21
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1226.6236,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46641225728,
+          "os_available_commit": 45037948928,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23320612864
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 5667636,
+          "compact_pair_peak": 571102,
+          "compact_pair_total": 5667636,
+          "mean_psnr_db": 28.676267809111,
+          "mean_rgb8_psnr_db": 28.6722277092145,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 267.9784,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfused_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfused",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2438.4593,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1243.2093,
+          "hits": 1524,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46641119232,
+          "os_available_commit": 45037899776,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23320559616
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 668.791268742124,
+          "event_wall_fps": 661.65395646763,
+          "gpu_fps": 728.868226521107,
+          "gpu_p95_ms": 1.38004,
+          "project_ms": 0.404056179775281,
+          "sort_ms": 0.291084943820225,
+          "compose_ms": 0.676848988764045,
+          "cpu_update_ms": 0.000432584269662921,
+          "cpu_submit_ms": 0.0727213483146068,
+          "cpu_fence_wait_ms": 1.43821011235955,
+          "cpu_query_read_ms": 0.0122011235955056,
+          "plain_pass_fps": [
+            668.791268742124
+          ],
+          "gpu_pass_fps": [
+            728.868226521107
+          ],
+          "event_pass_fps": [
+            661.65395646763
+          ],
+          "compact_count_ms": 0.00468134831460674,
+          "compact_prefix_ms": 0.00220089887640449,
+          "compact_scatter_ms": 3.64044943820225e-05,
+          "compact_sort_ms": 0.284166292134831
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 266.9824,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedshard_pilot_quality": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedshard",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2415.0696,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 10,
+        "passes": 0,
+        "max_tile_count": 607,
+        "max_large_count": 2002,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          10181,
+          13832,
+          13861,
+          12721,
+          3784,
+          21
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1214.5614,
+          "hits": 10,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46640242688,
+          "os_available_commit": 45037096960,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23320121344
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 10,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 10,
+          "compact_checked_keys": 5667636,
+          "compact_pair_peak": 571102,
+          "compact_pair_total": 5667636,
+          "mean_psnr_db": 28.676267809111,
+          "mean_rgb8_psnr_db": 28.6722277092145,
+          "sample_rgb_sha256": [
+            "b06c16210b8b80bc7e3ed477c3d44124ba3a3d450ea3447e401ef497a7543e38",
+            "",
+            "14c98df1ec3c0172965cde10ead548879f6ccbfc334856805add831d4b453894"
+          ]
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 268.9979,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "compactfusedshard_pilot_timing": {
+        "renderer": "Vulkan Stage21",
+        "project": "big32unrollcached",
+        "sort": "isacompactfusedshard",
+        "compose": "packedcompact",
+        "shards": 32,
+        "moving": false,
+        "wave_project": true,
+        "wave_compose": false,
+        "device": "AMD Radeon(TM) 8060S Graphics",
+        "setup_ms": 2450.5226,
+        "model_sha256": "6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85",
+        "G_sha256": "af9fa97ee68332928176d8f600e6245ad9ae604916825d00342bf5dcf52592ef",
+        "C_sha256": "3298a3c30f6b9a1ecbf8b3072f9b9b62e611090fdf7fa2f0ebe084998746f8b7",
+        "O_sha256": "862fbeee3e531089b1f8c3f1909591242ebaaac3e2e64f52114da852547fe343",
+        "camera_sha256": "18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7",
+        "camera_path_sha256": "b79e4ee55edf15c7ee6fbc39fda411bd056607ff2d3c3427179367e094535ffe",
+        "frames": 100,
+        "passes": 1,
+        "max_tile_count": 0,
+        "max_large_count": 2003,
+        "capacity_overflows": 0,
+        "tile_count_histogram_0_32_64_128_256_512_over": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "geometry_cache": {
+          "bins_per_block": 4,
+          "reason": "ready",
+          "resident_bins": 128,
+          "allocated_bytes": 1956954384,
+          "max_block_bytes": 62616312,
+          "setup_ms": 1222.0329,
+          "hits": 1527,
+          "misses": 0,
+          "max_storage_range": 4294967295,
+          "max_allocation": 2147483648,
+          "max_stage_storage_descriptors": 4294967295,
+          "max_set_storage_descriptors": 4294967295,
+          "os_available_physical": 46625935360,
+          "os_available_commit": 45026213888,
+          "heap_budget": 75924226048,
+          "heap_usage": 323931644,
+          "allowed_bytes": 23312967680
+        },
+        "memory_cache": {
+          "components": 0,
+          "reason": "disabled",
+          "ready": false,
+          "requested_bytes": 0,
+          "allocated_bytes": 0,
+          "resident_timestamps": 0,
+          "build_ms": 0,
+          "hits": 0,
+          "misses": 0,
+          "os_available_physical": 0,
+          "os_total_physical": 0,
+          "os_available_commit": 0,
+          "heap_budget": 0,
+          "heap_usage": 0,
+          "policy_limit_bytes": 18446744073709551615,
+          "allowed_bytes": 0
+        },
+        "quality": {
+          "frames": 0,
+          "hip_reference_frames": 0,
+          "compact_checked_frames": 0,
+          "compact_checked_keys": 0,
+          "compact_pair_peak": 0,
+          "compact_pair_total": 0,
+          "sample_rgb_sha256": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "timing": {
+          "plain_sync_fps": 678.571401341436,
+          "event_wall_fps": 663.12107994856,
+          "gpu_fps": 729.85014946347,
+          "gpu_p95_ms": 1.37984,
+          "project_ms": 0.404455280898876,
+          "sort_ms": 0.288229213483146,
+          "compose_ms": 0.677459775280899,
+          "cpu_update_ms": 0.00050561797752809,
+          "cpu_submit_ms": 0.0708348314606742,
+          "cpu_fence_wait_ms": 1.4366797752809,
+          "cpu_query_read_ms": 0.0123797752808989,
+          "plain_pass_fps": [
+            678.571401341436
+          ],
+          "gpu_pass_fps": [
+            729.85014946347
+          ],
+          "event_pass_fps": [
+            663.12107994856
+          ],
+          "compact_count_ms": 0.00463460674157303,
+          "compact_prefix_ms": 0.00220629213483146,
+          "compact_scatter_ms": 3.82022471910113e-05,
+          "compact_sort_ms": 0.281350112359551
+        },
+        "cpu_temporal": {
+          "sse2": true,
+          "avx2": true,
+          "avx512": true,
+          "fma": true,
+          "selected": "AVX512-FMA-bounds",
+          "indices_sha256": "a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed",
+          "variants": [
+            {
+              "name": "AVX512-FMA-bounds",
+              "setup_ms": 287.3613,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "decision": {
+        "all_gates": true,
+        "fixed_gpu_ratio": 1.003052020056709,
+        "fixed_sync_ratio": 0.9995004708035191,
+        "moving_gpu_ratio": 1.0025559939124498,
+        "moving_sync_ratio": 1.0065034863351285,
+        "accepted": false,
+        "exact_pairs": 339414781
+      }
+    }
+  }
+}

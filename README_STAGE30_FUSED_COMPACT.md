@@ -71,3 +71,92 @@ overflow), 5x289 measured timings; stage times plus synchronized wall
 reported separately, same-session Stage29 comparison. Compare Sear Steak
 and Coffee Martini independently. No noncommercial checkpoints/data, raw
 renders, private training code or compiled binaries in the public repo.
+
+## Hardware results (Radeon 26.12.1, 64GB dedicated UMA)
+
+Windows rebooted 2027-01-02; driver 32.0.32031.5009, OS visible physical
+66,739,012 KiB, free45,301,508 KiB and available commit43,862,124 KiB before
+testing. Three 1s GPU utilization samples peaked 0.02%; no active GPU compute
+training process. Existing agent/browser processes were not stopped.
+No further driver or allocation-limit change, no over-limit allocation.
+All results are from original official checkpoints, not independent learned
+models, with quality against HIP 10.4 and 300 fixed+300 moving per mode.
+
+### Sear Steak pilots, fixed 100 samples/one pass
+
+| Variant | GPU FPS | Sync FPS |
+|---|---:|---:|
+| Same-session Stage29 baseline | 945.62 | 863.12 |
+| compactfused | 963.05 | 871.79 |
+| compactfuseddepth | 955.56 | 817.81 |
+| compactfusedshard | 961.98 | 862.76 |
+| compactfusedkey | 875.32 | 775.16 |
+| done | 925.48 | 844.55 |
+| compactdone | 863.09 | 794.12 |
+
+Every 10-frame fixed quality pilot had the same 34.1361dB. All compact routes
+passed exact key checks for those 10 frames. Packed-key repair is slower
+despite reduced key width; extra shared memory and bounded repair overhead
+make it unsuitable here. All-done check slows the compositor on this
+checkpoint; most tiles do not gain enough from early group termination.
+The measured reductions do not imply those techniques are inherently slower
+on other workloads or upstream hardware.
+
+### Coffee Martini fixture extension
+
+Inherited C++ Stage19 was intentionally Sear-only. Early Coffee attempts
+failed closed at checkpoint/temporal identity gates before a frame submission.
+The optional Stage30 caller now accepts exactly the historical Coffee LFS SHA
+6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85 (665,116
+points, recorded independently in RESULTS_OFFICIAL_CPS_JA.md). Freeze the
+local original camera JSON, GT SHA, normalized G/C/O, scalar double temporal
+index SHA, point count and verify all inputs across HIP and Vulkan; Stage19
+default remains Sear-only. test_stage30_input is CPU-only, no driver linkage.
+Coffee temporal bin peak 217,533 candidates. No duplicated dataset created.
+
+Coffee 100-frame pilots: base 726.53GPU/635.04sync, direct fused
+728.87/668.79, stripe 729.85/678.57; same 10-frame quality28.6763dB.
+The 100-frame results do not establish stable speedups.
+
+### Full benchmark: 5 passes x289 measured, 600 quality frames per mode
+
+| Official scene | Mode | Fixed GPU FPS | Fixed sync FPS | Moving GPU FPS | Moving sync FPS | Fixed PSNR |
+|---|---|---:|---:|---:|---:|---:|
+| Sear Steak | Stage29 fresh | 946.029669 | 835.159945 | 948.570665 | 855.093035 | 34.12314574 |
+| Sear Steak | compactfused | 956.688608 | 856.956165 | 957.070519 | 861.200931 | 34.12314574 |
+| Coffee Martini | Stage29 fresh | 726.812425 | 661.822250 | 732.521064 | 664.617743 | 28.75682605 |
+| Coffee Martini | compactfused | 729.030671 | 661.491650 | 734.393383 | 668.940075 | 28.75682605 |
+
+All eight 300-frame trajectory/mode checks (2 scenes ×2 modes ×2 paths)
+pass the predeclared reference quality gate. HIP fixed PSNR Sear34.12986255,
+Coffee28.75882581. Candidate fixed mean RMSE against HIP0.0002350250 and
+0.0002868865 respectively; moving0.0002350757 and0.0002856563. No overflow,
+finite pixels and matching normalized model, camera path, 300 HIP frames.
+Candidate exact compact key/order validation: Sear256,351,407 keys,
+Coffee339,414,781, total595,766,188. Both variants maintain full 128-bin
+geometry residency: Sear1,316,740,536 bytes, max block42,948,936;
+Coffee1,956,954,384 bytes, max block62,616,312, under the 128MiB per-block
+policy and 2GiB single-allocation implementation cap.
+
+The compactfused fixed GPU/sync change is +1.127%/+2.610% for Sear and
++0.305%/-0.050% for Coffee. Moving +0.896%/+0.714% and
++0.256%/+0.650%. **Both fail the existing >3% fixed GPU and synchronized
+adoption gate.** Stage29 remains accepted. Keep experimental variants
+explicit, do not claim a production speedup. The timing reference here is
+the fresh same-session Stage29; compared to the prior Stage29 Sear result
+945.014492/826.362768, GPU variation is +0.107% and sync +1.06%.
+Do not attribute this change solely to the 64GB UMA setting.
+
+Sear fixed project/sort/compose ms: 0.264859/0.260487/0.531704 baseline
+versus 0.259389/0.263305/0.522578 fused. Coffee fixed:
+0.401564/0.288730/0.685577 versus0.403771/0.291089/0.676824.
+The eliminated intermediate scatter does not beat the accepted sharded
+sort itself: prefix plus fused sort costs about the same, while compact
+compositor slightly reduces bandwidth/locality cost. Later optimization
+requires structural, measured projection/compose changes rather than
+another arbitrary short-key or packet tweak. Actual per-stage GPU timestamps
+and all pass timings are in stage30_vulkan_summary.json.
+
+No noncommercial source footage, model checkpoint, binary, raw render, or
+private learning code is distributed. GPU was released after the two-scene
+gate; no further GPU experiments launched.

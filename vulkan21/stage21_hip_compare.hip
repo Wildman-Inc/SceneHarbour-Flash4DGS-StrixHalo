@@ -2,6 +2,7 @@
 #include "../stage19_native.hip"
 #undef main
 #include "camera21.hpp"
+#include "stage21_identity.hpp"
 #include "resident_budget.hpp"
 static void exact_write(HANDLE h,const void* src,size_t size){
  const char* p=(const char*)src;while(size){DWORD got=0,k=(DWORD)std::min<size_t>(size,1u<<20);req(WriteFile(h,p,k,&got,nullptr)!=0&&got>0,"reference pipe write");p+=got;size-=got;}
@@ -27,7 +28,7 @@ int main(int argc,char** argv){try{
  for(int i=3;i<argc;i++){std::string a=argv[i];if(a=="--moving")moving=true;else if(a=="--frames"&&i+1<argc)count=std::stoi(argv[++i]);else if(a=="--passes"&&i+1<argc)passes=std::stoi(argv[++i]);else if(a=="--pipe"&&i+1<argc)pipe=argv[++i];else throw std::runtime_error("unknown argument");}
  req(count>=1&&count<=300&&passes>=1&&passes<=5,"bounds");
  hipDeviceProp_t prop{};hc(hipGetDeviceProperties(&prop,0));req(std::string(prop.gcnArchName).find("gfx1151")!=std::string::npos,"expected gfx1151");int runtime=0;hc(hipRuntimeGetVersion(&runtime));
- auto m=model(data/"cps_export.npz");auto c=camera(data/"cameras.json");auto g=hash(m.G),h=hash(m.C),o=hash(m.O);req(g=="b60bba0ab4d7c1727df8610fd9bafe1798714559fb9323b3855d91eddf774643"&&h=="03b9e997b08d5d5971e9a4bcc29ec3a73a156f53265f941e849e154cf2f752bf"&&o=="68fcebb432a58362c833dc7a685ce0a5697ecbb818fbbe9a9c5548aa514f3501","normalized hash");
+ auto m=model(data/"cps_export.npz",true);auto c=camera(data/"cameras.json",0,true);auto g=hash(m.G),h=hash(m.C),o=hash(m.O);auto gtSha=verify_stage21_identity(m,c.second,g,h,o);
  size_t hipFreeBefore=0,hipTotalBefore=0,hipFreeAfter=0,hipTotalAfter=0;hc(hipMemGetInfo(&hipFreeBefore,&hipTotalBefore));
  Inputs19 in(m,c.first);Render19 r(in,4);Samples19 s;hc(hipMemGetInfo(&hipFreeAfter,&hipTotalAfter));MEMORYSTATUSEX mem{};mem.dwLength=sizeof(mem);req(GlobalMemoryStatusEx(&mem),"OS memory status");resident28::Budget b{mem.ullAvailPhys,mem.ullTotalPhys,mem.ullAvailPageFile,hipTotalAfter,hipTotalAfter>hipFreeAfter?hipTotalAfter-hipFreeAfter:0,true};
  if(!pipe.empty()){

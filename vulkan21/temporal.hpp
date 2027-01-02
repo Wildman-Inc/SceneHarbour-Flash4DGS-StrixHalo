@@ -60,8 +60,9 @@ inline Bins fast(const Model& m,Profile& p){
  else if(p.cpu.avx2){b=precomputed(m,scan_avx2);p.selected="AVX2";}
  else if(p.cpu.sse2){b=precomputed(m,scan_sse2);p.selected="SSE2";}
  else{b=precomputed(m,scan_scalar);p.selected="precompute-scalar";}
- p.sha=cps19::hash(b.idx);bool exact=p.sha=="b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7";
- if(!exact){b=reference(m);p.sha=cps19::hash(b.idx);p.selected="scalar-fallback";exact=p.sha=="b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7";}
+ const char* expected=m.npz_sha=="6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85"?"a6d6ae7e2452ecd8660635c1d2b471f9f510e863b56333fd7c941c59a95e21ed":"b312abe1cc0dc95bd161bcd7d177881bb2f77c0864f5a5505f0569a481241cc7";
+ p.sha=cps19::hash(b.idx);bool exact=p.sha==expected;
+ if(!exact){b=reference(m);p.sha=cps19::hash(b.idx);p.selected="scalar-fallback";exact=p.sha==expected;}
  cps19::req(exact,"temporal index fixture checksum");p.rows.push_back({p.selected,std::chrono::duration<double,std::milli>(Clock::now()-start).count(),exact});return b;
 }
 }

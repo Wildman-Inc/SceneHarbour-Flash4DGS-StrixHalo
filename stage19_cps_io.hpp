@@ -85,8 +85,8 @@ struct Model {std::vector<float> G,C;std::vector<int> O;size_t n;std::string npz
 // Keep host normalization FP64 multiply/add order explicit; GPU kernel compilation
 // retains original contraction behavior. Exact normalized hash is checked before render.
 #pragma clang fp contract(off)
-inline Model model(const std::filesystem::path& p){
- Bytes b=read(p);Model m;m.npz_sha=hash(b);req(m.npz_sha=="99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077","unexpected official CPS SHA");
+inline Model model(const std::filesystem::path& p,bool coffee_ok=false){
+ Bytes b=read(p);Model m;m.npz_sha=hash(b);req(m.npz_sha=="99c37ad94337f1b78d855dd3261706b9bb0dcd180f2762e01f063b8d160ab077"||(coffee_ok&&m.npz_sha=="6db0935bb1efd0f5a773b2ee3c3bc799d36af4974b2d83a4421d9ce133d13c85"),"unexpected official CPS SHA");
  auto z=zip_stored(b);auto e=z.at("levels.npy");Npy a=npy_header(b.data()+e.pos,e.size);req(a.shape.size()==1,"levels dims");m.n=a.shape[0];const size_t n=m.n;req(n>0&&n<=1048576,"point count");
  auto chain=arr<int16_t>(b,z,"chain","<i2",{5});req(chain==std::vector<int16_t>({3,5,7,16,16}),"CPS chain");
  auto levels=arr<uint8_t>(b,z,"levels","|u1",{n});m.O.resize(n+1);m.O[0]=0;const int bands[]={1,4,9,16,32,48};for(size_t i=0;i<n;i++){req(levels[i]<6,"SH level");m.O[i+1]=m.O[i]+bands[levels[i]];}
@@ -144,8 +144,8 @@ inline std::vector<double> json_numbers(const std::string& o,const char* key,siz
  req(v.size()==count,"camera field count");return v;
 }
 inline Camera parse_camera(const std::string& o){auto p=json_numbers(o,"position",3),r=json_numbers(o,"rotation",9),fy=json_numbers(o,"fy",1),fx=json_numbers(o,"fx",1),h=json_numbers(o,"height",1);req(fy[0]==fx[0]&&h[0]>0,"focal assumption");Camera c;for(int i=0;i<3;i++)c.pos[i]=float(p[i]);for(int i=0;i<3;i++)for(int j=0;j<3;j++)c.R[i*3+j]=float(r[j*3+i])*(i==1?-1.f:1.f);c.focal=float(2*fy[0]/h[0]);return c;}
-inline std::pair<Camera,std::string> camera(const std::filesystem::path& p,int cam=0){
- auto b=read(p);auto h=hash(b);req(h=="8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052","official camera JSON SHA");std::string s((char*)b.data(),b.size());
+inline std::pair<Camera,std::string> camera(const std::filesystem::path& p,int cam=0,bool coffee_ok=false){
+ auto b=read(p);auto h=hash(b);req(h=="8e4c31672af8e3e884f3d45ee1c0b057083eb3ff6324c3d79e1a3826b275b052"||(coffee_ok&&h=="18696e320193f8e5c504edaec64f4f19471e2ec9ee9d00a3ae6ef4f7b2c698a7"),"official camera JSON SHA");std::string s((char*)b.data(),b.size());
  Camera base{};for(int i=0;i<300;i++){char name[32];snprintf(name,sizeof(name),"cam%02d_%04d",cam,i);auto k=s.find(std::string("\"")+name+"\"");req(k!=std::string::npos,"camera frame absent");auto a=s.rfind('{',k),e=s.find('}',k);req(a!=std::string::npos&&e!=std::string::npos,"camera object");Camera c=parse_camera(s.substr(a,e-a+1));if(i==0)base=c;else req(c.pos==base.pos&&c.R==base.R&&c.focal==base.focal,"camera not fixed");}return {base,h};
 }
 struct Ground {std::ifstream f;size_t offset;size_t frame_bytes=1352ull*1014*3;Ground(const std::filesystem::path& p):f(p,std::ios::binary){req(bool(f),"GT open");Bytes b(65536);f.read((char*)b.data(),b.size());req(bool(f),"GT read header");auto a=npy_header(b.data(),b.size());req(a.dtype=="|u1"&&a.shape==std::vector<size_t>({300,1014,1352,3}),"GT dtype/shape");offset=a.offset;f.seekg(0,std::ios::end);req(uint64_t(f.tellg())==offset+300*frame_bytes,"GT bytes");}
